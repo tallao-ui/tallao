@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **`StatusBar`** (new, Admin pages): a thin bar of live readings at the edge of an app (API,
+  database, queue, last sync, environment). `items` (`StatusBarItem`: `id`, `label`, `value`,
+  `status`, `statusLabel`, `live`, `href`, `title`), `ariaLabel` (default the labels'
+  `statusBar`), the `end` snippet, `class` and any other attribute on the root. A verdict has its
+  glyph and its word for screen readers; `live` adds a pulsing dot, still under reduced motion.
+  It never wraps (narrow screens scroll it sideways) and draws on the floating level. New label
+  `statusBar` (en "Status", es "Estado").
+- **AppShell `footer`** (new snippet): drawn under `<main>`, outside its scroll, the full width of
+  the content column, for a StatusBar that is always in view.
 - **`StatusTile`** (new, Charts and BI): one watched thing and its verdict, for a wall of health
   tiles. Props: `label`, `status` (`"ok" | "warn" | "down" | "unknown"`), `value` (a figure next to
   the verdict; `0` is shown), `description`, `statusLabel` (replaces the verdict's word), `href`
@@ -14,6 +23,138 @@
   minutes); a regular label closer than one and a half steps now gives way.
 - **Labels:** `statusOk`, `statusWarn`, `statusDown`, `statusUnknown` (en "OK" / "Check" / "Down" /
   "Unknown", es "Bien" / "Revisar" / "Caído" / "Desconocido").
+- **Depth tokens** (new, `tallao/tokens.css`): three levels (page `--ta-bg`, cards
+  `--ta-surface`, and what floats over them). The floating level reads `--ta-float` (colour,
+  default `--ta-surface`), `--ta-float-alpha` (default `1`), `--ta-float-blur` (default `0px`),
+  `--ta-float-edge` / `--ta-float-edge-alpha` (its 1px border, default `--ta-border` at `1`) and
+  `--ta-float-ring` (an extra shadow drawn first, for an inner luminous line; default none). The
+  defaults keep today's opaque card; setting them gives glass panels with a luminous edge.
+- **`--ta-glow`** (new token): the halo of what is active or selected, for an app's focus ring,
+  current row or chosen card. No component draws it on its own.
+- **Floating panels on the depth tokens:** Popover, DropdownMenu, ContextMenu, Combobox's list,
+  Dialog, Toaster, DatePicker's calendar and MegaMenu's panel. Each token has a fallback in the
+  component, so a view inside a shadow DOM without `tokens.css` still draws an opaque card.
+- **Tabular figures** in `TableCell` (`font-variant-numeric: tabular-nums`), and two utilities
+  in `tallao/base.css`: `.ta-num` (tabular figures) and `.ta-data` (monospace and tabular, for
+  IDs, slugs, keys and dates).
+- **Motion by what it does** (new tokens): `--ta-duration-enter` (200 ms), `--ta-duration-exit`
+  (150 ms), `--ta-duration-move` (240 ms), with `--ta-ease-enter` (decelerates),
+  `--ta-ease-exit` (accelerates) and `--ta-ease-move` (both ends). Reduced motion zeroes them
+  like the others. `DURATION` and `EASE` (`tallao/motion`) carry the same values, plus
+  `easeIn`.
+- **`fade`, `rise`, `scaleIn`, `slide`, `collapse`** pick `enter` or `exit` from their
+  direction (Svelte's third argument) when no `duration` is given: things arrive a little
+  slower and settle, and leave quicker. `crossfade` uses `move`. Dialog, Sheet, DropdownMenu,
+  Popover, DateRangePicker, Toaster and TableRow now enter and leave with these instead of
+  fixed `fast` / `base` / `slow`.
+- **DiffView** keeps each change by its place: two changes naming the same field (a record's
+  own field and a column, as an audit log can list them) threw Svelte's
+  `each_key_duplicate` and broke the page around it; "Show more" now unfolds only its row.
+- **DataTable `keyboard`** (new prop, off by default): row keys. `true` listens inside the table,
+  `"page"` anywhere on the page (not in a text field, with a modifier or while a dialog is
+  open). j / ↓ and k / ↑ move the focus to the next or previous row (its link, else its checkbox,
+  else the row), which carries `data-active`; Enter opens it (`onRowOpen`, new, else its link),
+  x toggles its selection, e calls `onRowEdit` (new), Escape lets it go. Every key the table acts
+  on is `preventDefault`ed, so a page handler that skips `defaultPrevented` events does not act
+  twice. Rows carry `data-ta-row`; the active one gets an accent bar. A control of its own (a
+  row's "⋯" button, a header's sort button, a button elsewhere on the page) keeps Enter and the
+  arrows: they open its menu, not the row; j and k still move.
+- **DataTable selection checkboxes**: each sits in a 24 px label (`.ta-datatable-hit`, WCAG
+  2.5.8), so a click beside the 16 px box toggles it; the header's "Select all" was the one
+  target in the admin's lists under 24 px with no room around it. Row height is unchanged.
+- **SelectionBar `floating`** (new prop): sticky at the bottom of the scroll, on the floating level
+  (`--ta-float*`), centred and only as wide as it needs, so checking a row does not push the
+  list down. It rises in, still under reduced motion. Put it after the list.
+- **Dialog / Sheet `canClose`** (new prop): asked before every close (Escape, the X, the
+  backdrop); `false`, or a promise of it, keeps the dialog open, for a form with unsaved changes.
+  A second Escape in a row cannot be cancelled (the browser closes a `<dialog>` itself unless
+  the user did something in between): the dialog is shown again with the focus where it was.
+  The `close` event the dialog fires itself (on closing or unmounting) is no longer treated as
+  a request to close.
+- **`viewTransition`**: a transition a newer one skips no longer leaves its `ready` promise
+  rejected with nobody listening (an "Uncaught (in promise) AbortError" on every quick
+  repeat, such as moving through records with j).
+Parts of the KTG Studio bot builder (kon-dc) that any builder can use.
+
+- **`FlowNode`** (new, Generative UI): one editable step of a flow you build or watch run. Props:
+  `label`, `description`, `index`, `status` (`FlowNodeStatus`: Steps' `pending`, `running`,
+  `done`, `failed`, `skipped`, plus `stopped`), `statusLabel`, `selected`, `invalid`, `color`
+  (any CSS colour for the icon and its tint), `onclick` (makes the body one button with
+  `aria-pressed`), `ref` (bindable root, e.g. for a Beam), `class`, and the `icon`, `children`
+  (text under the description) and `actions` (controls beside the body) snippets. Every run state
+  but `pending` shows its word; `running` sets `aria-current="step"`. Tokens
+  `--ta-flow-node-glow` and `--ta-flow-node-tone`, read with a fallback, so an ancestor can set them. Exports `FlowNodeStatus`.
+- **`Field` fix: `required` now reaches the control as `aria-required="true"`** (and leaves when
+  `required` turns false). The asterisk is `aria-hidden`, so a screen reader never heard that the
+  field must be filled; every `SchemaForm` required field goes through `Field` and gets it too.
+  Tested in `tests/dom/field.test.ts` (fails without the fix).
+- **`FlowNode` `change`** (`FlowNodeChange`: `added`, `changed`, `removed`) and `changeLabel`: an
+  edit under review, such as an AI's proposal. A coloured edge on the leading side and the change's
+  word (the kit's "Added", "Changed", "Removed" by default); a removed node is dashed, faded and
+  struck through. `data-change` on the root. Exports `FlowNodeChange`.
+- **`TaskList`**: two states, `skipped` (a condition passed the task over) and `stopped` (the run
+  ended there on purpose), with their words from the kit's labels; and `current`, the id of the row
+  being looked at while a finished run is replayed (`aria-current="step"` and a highlight).
+  `TaskStatus` gains `"skipped" | "stopped"`: a `Record<TaskStatus, …>` of your own needs both.
+- **`PromptInput` mentions**: `mentions` (`PromptMentionSource[]`: a `trigger` character, its
+  `items` as `PromptMention` `{ id, label, hint?, color? }`, and the list's `label`), `maxMentions`
+  (default 8) and `onMention(trigger, item)`. A trigger at the start of a word opens a listbox of
+  matches above the box (names that start with what was typed first); the field keeps focus with
+  `aria-activedescendant`; arrows move, Enter or Tab insert `trigger + label + space`, Escape
+  closes, and Enter with the list closed still sends. Exports `PromptMention` and
+  `PromptMentionSource`.
+- **`ThemeToggle`** (new, Navigation and layout): the dark/light button. It sets
+  `data-tallao-theme` on `<html>`, remembers the choice in localStorage (`storageKey`, default
+  `"tallao-theme"`; `null` remembers nothing) and reveals it with `themeTransition` from the click
+  (`transition`: `"circle"` default, `"ink"`, `"fade"`, `"none"`). Props: bindable `theme`,
+  `variant`, `size`, `lightLabel`, `darkLabel`, `onchange`. On mount it takes the stored choice,
+  else the attribute already on `<html>`, else dark. Exports `Theme`.
+- **`SortableList` `variant="bare"`**: rows draw no card of their own, for content that is its own
+  card (FlowNode). The grabbed and drop-target states mark the content; the handle rests dimmed
+  until the row is hovered or focused, and stays full on touch. New token `--ta-sortable-gap` sets
+  the gap between rows in both variants.
+- **`AppShell` `flush`**: the content fills the main area edge to edge, with no padding and no
+  scroll of its own, for a page that lays itself out to the full height (an editor, a canvas, a
+  map).
+- **Icon**: 13 new strokes: `message`, `hash`, `coin`, `branch`, `chip`, `slash`, `pill`, `form`,
+  `bolt`, `play`, `sun`, `moon` and `more`.
+- **Labels**: new keys `stopped`, `themeToLight`, `themeToDark` and `categories`, in English and
+  Spanish. A `Labels` object of your own (another language) needs them.
+- **`GlassPanel`** (new, Effects): a pane of liquid glass. Props: `as` (the element, default
+  `div`), `liquid` (an SVG feTurbulence + feDisplacementMap through `backdrop-filter: url()`,
+  Chromium only; other engines drop that value and keep the frosted blur), `strength` (px, 24),
+  `follow` (the rim's highlight follows the pointer: one passive window listener, at most once a
+  frame, writing `--mx`/`--my`), `tint` (sets `--ta-glass-tint`), `class`, `children`, and any
+  attribute. Token `--ta-glass-blur`. Purely presentational: no role. A solid surface where
+  `backdrop-filter` is unsupported.
+- **`CategoryNav`** (new, Navigation): the categories of a catalogue, one open at a time. Props:
+  `items` (`CategoryNavItem`: `id`, `label`, `href` or `onclick`, `icon` by name or snippet,
+  `count`, `lit`, `current`), `current` (id or href; `null` marks none, e.g. while a search spans
+  every category), `ariaLabel` (default: the new `categories` label), `chipsBelow` (px, default
+  900; `0` = always a rail) and `linkProps` (extra attributes for every link). A vertical rail of
+  44px links that becomes a row of chips scrolling sideways, scrolled so the open chip is in view.
+  Exports `CategoryNavItem`.
+- **SyncStatus** (new): the status line of a data view. It says whether the data is in sync and how
+  long ago it was read ("Synced 12 s ago", ticking once a second in the browser), `Syncing`, or
+  the error in words, in a polite live region. It has a pulsing Live badge (`live`), a Refresh
+  button (`onRefresh`, disabled while reading) that shows its key (`refreshKey`, also in
+  `aria-keyshortcuts`), and an `actions` snippet. Props: `status`, `updatedAt`, `live`,
+  `onRefresh`, `refreshKey`, `variant` (`bare`: no frame, one 2rem line at 12px, for inside
+  another bar such as a StatusBar's `end`), `text`, `actions`, `class`, rest.
+- **ShortcutList** (new): a view's keys and what each does, as description lists of Kbd. `keys` is
+  one combination (`["Mod", "S"]`), or separate alternatives with `alternatives`; `group` lists
+  items under a heading. It does not listen to the keys. Type `ShortcutItem`.
+- **Card `tone`**: `accent`, `live`, `success`, `warning` or `danger` lights the card's leading
+  edge for a section that matters now (new classes `ta-card--tone`, `ta-card--<tone>`).
+- **Field `hint`**: a quiet line under the control. It is the control's accessible description
+  (`aria-describedby`, next to an error's id) and stays out of its name.
+- **Stat `rolling`**: a number `value` rolls to each new value with RollingCounter, for a reading
+  that keeps changing (a queue, people online), in the variant's colour; `locale` and `format`
+  format it. A screen reader gets the plain number.
+- **UsageMeter `format` and `locale`**: how `used` and `max` are written (`Intl.NumberFormat`
+  options, whole numbers by default). With a currency the symbol replaces `unit`: "$4.20 / $5.00".
+- New labels: `synced`, `syncing`, `syncFailed`, `syncReady`, `justNow`, `secondsAgo`,
+  `minutesAgo`, `refresh`, `live`, `keyboardShortcuts` (English and Spanish).
 
 ## 0.8.0 — 2026-11-26
 

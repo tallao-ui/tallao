@@ -59,8 +59,8 @@ Requires Svelte 5.29 or later.
 | PasswordInput | a password or secret-key field with a show / hide button (`aria-pressed`); password managers, paste and `name` keep working; `revealed` is bindable |
 | Input · Textarea · Select · Checkbox | native controls styled with the kit's tokens (for a number bound as `number \| null`, use NumberInput) |
 | Label | a standalone `<label>`: `for`, `required` (a visible "*" plus a hidden "Required" for screen readers), `disabled` styling; passes any attribute |
-| Field | label + control + error, required marker |
-| Card | container + header / title (`level`) / content / footer |
+| Field | label + control + error, required marker; `hint` adds a description under the control |
+| Card | container + header / title (`level`) / content / footer; `tone` lights its leading edge (accent, live, success, warning, danger) |
 | Table | scrolling container + header / body / row / head / cell (`colspan`); `density="compact"` (less padding and smaller text, headers without uppercase) and `stickyFirstColumn` (first column fixed while scrolling, background from `--ta-table-sticky-bg`) for matrices with many columns; every part passes any attribute to its element |
 | DocumentTabs | editor-style tabs for open documents or conversations: a close button beside each tab (a sibling, never nested), an add button, Delete / middle click close, `busy` and `dirty` marks said in words, scrolls sideways, long names cut with the full text in `title`; the parent decides what closing means |
 | Tabs | accessible tablist: arrows, Home and End, counter, stable ids in SSR; `panels={false}` renders only the tablist, with `controls` (and `tabId`) per tab pointing at the panels the page renders |
@@ -102,6 +102,8 @@ Requires Svelte 5.29 or later.
 | CodeDiff · diffLines | a line diff of two code texts, unified or split (two columns aligned row by row, unified on a narrow container): `+A −R` counts in text, a sign and a hidden word on every changed line, the changed characters in `<ins>` / `<del>`, long unchanged runs folded into a button (`context`, `aria-expanded`), `normalize` to ignore trailing spaces, an `actions` snippet; `diffLines` is the pure Myers diff behind it |
 | DiffView | before and after of a record as a list of field changes: added / removed / changed by sign, word and `<ins>` / `<del>`, text that wraps, indented JSON, long values folded; `compact` for one line per change; `redacted` for a secret that changed, its values hidden |
 | DescriptionList | a record's label / value pairs as a `<dl>`: copyable values, links, monospace, your own `value` snippet; side by side or stacked by its own width, or in `columns` |
+| SyncStatus | the status line of a data view: "Synced 12 s ago" (ticking), Syncing, an error in words, a Live badge and a Refresh button with its key |
+| ShortcutList | a view's keys and what each does, as a description list of Kbd, with optional groups |
 | Kbd | a keyboard shortcut hint (`<kbd>` per key); `Mod` is ⌘ on Apple devices and Ctrl elsewhere, with the key names for screen readers |
 | Pagination | Previous / numbers with "…" / Next, `aria-current="page"` |
 | Calendar · DatePicker | pick a day with the keyboard (APG pattern), ISO dates, `min`/`max`, localized names; the DatePicker can also be typed into |
@@ -112,10 +114,11 @@ Requires Svelte 5.29 or later.
 | Icon | the kit's own icons by name (`check`, `search`, `bot`…) or your own drawing; decorative unless it has a `label` |
 | Sidebar | side navigation with groups, badges and expandable branches; marks the current page and opens its branch; collapses to icons with a Tooltip per item; your own icons (`icon` snippet), tinted and pulsing badges, `persistKey` to remember the collapsed state, a `footer(collapsed)` for the current user |
 | TreeView | a hierarchy to move through and pick from (APG tree view): arrows open, close and move, Home/End, `*` opens the siblings, type-ahead; one tab stop; `selected` and `expanded` are bindable; badges, descriptions, disabled nodes, or your own `node` snippet |
-| SortableList | rows you put in another order: drag by the handle, or press the handle and move with the arrows or the Move up / Move down buttons (touch); Escape puts it back; every step announced; it calls `onReorder(from, to)` and your data moves |
+| SortableList | rows you put in another order: drag by the handle, or press the handle and move with the arrows or the Move up / Move down buttons (touch); Escape puts it back; every step announced; it calls `onReorder(from, to)` and your data moves; `variant="bare"` for rows that are their own card (FlowNode) |
 | NavMenu | a disclosure menu for a site header: a trigger opens a panel of grouped links (icon, label, one-line description, badge, "coming soon" entries) in 1–3 columns; native `<details>`, so it works with no JavaScript; with JavaScript, Escape and a click outside close it and the panel stays inside the viewport |
 | MegaMenu | a wide header menu: a featured tile (art, title, one line and a call to action) next to columns of grouped links with an icon, label and one-line description, and an optional footer link; same contract as NavMenu (native `<details>`, works with no JavaScript, opens on click or tap, never on hover), a list of links rather than an ARIA `menu` |
 | BottomNav | a mobile tab bar fixed to the bottom, above the safe area: up to 5 links with icon and visible label, the current one marked, badges, an optional raised central `action`; `hideAbove` keeps desktop untouched; works with no JavaScript |
+| CategoryNav | the categories of a catalogue, one open at a time: a vertical rail of links with icon and count (`3/7`, `lit` in the accent) that becomes a row of chips scrolling sideways at `chipsBelow` px, keeping the open chip in view; `aria-current="page"`, 44px targets, works with no JavaScript |
 | SplitPane | two panes with an accessible separator (APG "window splitter" pattern): arrows, Home/End, Enter collapses |
 | BarChart · LineChart | bar and line charts with the kit's series colours: a legend with two or more series, a tooltip on hover **or when stepping through with the keyboard**, a table with all the data, a labelled empty state. BarChart: grouped or `stacked`, columns or `orientation="horizontal"`, negative values below zero (money in and out). LineChart: `area`, `stacked` areas, `domain` for a scale that does not start at zero, `compare` for a dashed previous period. `hideTitle` inside a ChartCard |
 | DonutChart | parts of a whole as a ring, or a pie with `innerRadius={0}`: the total in the centre, a legend with every label, value and percentage in text, the slices past `maxSlices` grouped into "Other" |
@@ -148,9 +151,11 @@ Requires Svelte 5.29 or later.
 | Beam | a pulse of light along a line between two elements (an agent and its tools), drawn as an SVG inside their container, edge to edge; `curvature`, `reverse`, tones; `aria-hidden`, only the line under reduced motion |
 | ScenePlayer | a "video" drawn with components: timed scenes from data, play / pause, seek bar (`role="slider"`), chapters and captions read aloud; Space, K, ← →, N / P; never autoplays under reduced motion |
 | ProgressiveBlur | a blur that grows toward one edge of its positioned parent (`side`, `size`, `strength`): three stacked backdrop-filter layers with shorter masks, one layer on touch screens, nothing without `backdrop-filter`; `aria-hidden`, no JavaScript |
+| GlassPanel | a pane of liquid glass over an image or a 3D scene: tinted, saturated blur, a light inner edge and a specular rim that follows the pointer; `liquid` bends what is behind through an SVG displacement in Chromium (frosted glass elsewhere, a solid surface without `backdrop-filter`); `as` for the element, no role of its own |
 | ReadingProgress | a thin accent bar that fills as the reader scrolls: the whole page with CSS alone (scroll-driven animation), or one `target` element measured once per frame; `fixed` at the top or `absolute` under a sticky header; `aria-hidden`, fills from the start edge in RTL too |
 | ThemeScope | tokens on a container: Shadow DOM and a bridge to `--kitsuden-*` |
-| PromptInput · ToolCallCard | chat input, and a tool call with approve / reject |
+| ThemeToggle | the dark/light switch: sets `data-tallao-theme` on `<html>`, remembers it, reveals it with `themeTransition` |
+| PromptInput · ToolCallCard | chat input with # and @ mentions, and a tool call with approve / reject |
 | Thinking | a model's reasoning as one quiet line: a soft shimmer, a live `summary` and the elapsed time while `running`, "Thought for 12 s" when done, and the trace (`steps`, content) behind a disclosure; the end is announced once |
 | StreamingText | an answer drawn as it arrives (`text` that grows, or an async iterable in `stream`): new words fade in, a caret follows, no layout jump; screen readers get it sentence by sentence from a hidden live region, never from the start again |
 | ToolChips | a run of tool calls as compact chips (icon, verb, target, `+74 −41` for files) under a "4 tool calls, 2 messages" disclosure; a chip with a tool `name` unfolds a ToolCallCard |
@@ -159,6 +164,7 @@ Requires Svelte 5.29 or later.
 | ContextCards | what the model was given (files, records, links) as small cards with a type icon, a note and a remove button that hands the focus on |
 | RecommendationCard · InsightCard | a suggestion with its reasons, a confidence in bars and words and one primary action; and something noticed in the data: a sentence, the figure with its change and sparkline (a KpiCard without its frame) and a link |
 | Steps · SuggestionChips · CodeBlock · Sources · UsageMeter | an agent's plan step by step, single-use suggestions, code with a copy button, cited sources and quota usage |
+| FlowNode | one editable step of a flow you build or watch run (a bot command, a workflow): number, tinted icon, detail, actions, and run states in words |
 | GameMap (`tallao/map`) | Leaflet with the kit's theme |
 | CodeEditor (`tallao/code`) | CodeMirror 6 with the kit's theme (Markdown, JSON, JS/TS); before it loads, and without JavaScript, it is a `<textarea>` submitted with the form |
 
