@@ -184,6 +184,7 @@ Props:
 - `class?: string`
 - `onClose?: () => void`
 - `onOpenChange?: (v: boolean) => void`
+- `canClose?: () => boolean | Promise<boolean>` — Asked before closing; `false` (or a promise of it) keeps the dialog open.
 - `children?: import("svelte").Snippet`
 - `footer?: import("svelte").Snippet`
 
@@ -322,8 +323,11 @@ Props:
 - `ariaLabel?: string` — Accessible name of the field (defaults to the placeholder).
 - `sendLabel?: string`
 - `attachLabel?: string`
+- `mentions?: PromptMentionSource[]` — What a trigger character mentions; a list of matches opens as the person types.
+- `maxMentions?: number` — How many matches the list shows at most (default 8).
 - `onSend?: (text: string) => void`
 - `onAttach?: () => void`
+- `onMention?: (trigger: string, item: PromptMention) => void` — A mention was inserted (the text holds its trigger and label; keep the id from here).
 - `class?: string`
 
 ### ToolCallCard
@@ -406,6 +410,7 @@ Label + control + error.
 Props:
 - `label: string`
 - `error?: string` — Error message under the control; it also marks the field.
+- `hint?: string` — Help under the control: its accessible description, not part of its name.
 - `required?: boolean`
 - `class?: string`
 - `children: import("svelte").Snippet`
@@ -484,6 +489,9 @@ Props:
 - `label: string`
 - `value: string | number`
 - `variant?: "default" | "success" | "warning" | "error"`
+- `rolling?: boolean` — A number `value` rolls to each new value (RollingCounter).
+- `locale?: string`
+- `format?: Intl.NumberFormatOptions` — Options for `Intl.NumberFormat` when `rolling`.
 - `class?: string`
 
 ### ConfirmDialog
@@ -519,6 +527,26 @@ Props:
 - `source?: "kitsuden" | "tallao"`
 - `class?: string`
 - `children?: import("svelte").Snippet`
+
+### ThemeToggle
+
+The button that switches the page between the dark and the light theme.
+
+```svelte
+<ThemeToggle />                                   remembered as "tallao-theme"
+<ThemeToggle storageKey="my-app-theme" transition="ink" bind:theme />
+```
+
+Props:
+- `theme?: Theme` — The current theme; bind it to follow or set it.
+- `storageKey?: string | null` — Where the choice is remembered in localStorage; `null` remembers nothing.
+- `transition?: ThemeTransitionStyle | "none"` — How the new theme appears; `"none"` switches at once.
+- `variant?: "ghost" | "outline" | "soft" | "secondary"`
+- `size?: "sm" | "icon"`
+- `lightLabel?: string` — Name of the button while the theme is dark.
+- `darkLabel?: string` — Name of the button while the theme is light.
+- `onchange?: (theme: Theme) => void` — Called after the theme changed.
+- `class?: string`
 
 ### Popover
 
@@ -703,6 +731,7 @@ Props:
 - `ariaLabel?: string`
 - `class?: string`
 - `onClose?: () => void`
+- `canClose?: () => boolean | Promise<boolean>` — Asked before closing; `false` (or a promise of it) keeps the panel open.
 - `children?: import("svelte").Snippet`
 - `footer?: import("svelte").Snippet`
 
@@ -849,6 +878,7 @@ Props:
 - `selectAllLabel?: string`
 - `countLabel?: (selected: number) => string` — Text of the counter.
 - `ariaLabel?: string` — Name of the group for screen readers.
+- `floating?: boolean` — Sticky at the bottom of the scroll, on the floating level.
 - `class?: string`
 - `actions?: Snippet` — The bulk actions; rendered only when something is checked.
 
@@ -1027,6 +1057,9 @@ Props:
 - `columnChooser?: boolean` — Shows the column menu in the toolbar.
 - `rowHref?: (row: T) => string | undefined` — Where a row leads: its first cell (or `linkColumn`) becomes a link.
 - `linkColumn?: string` — Key of the column that carries the row's link; the first one shown by default.
+- `keyboard?: boolean | "page"` — Row keys (j/k, ↑/↓, Enter, x, e, Escape): inside the table, or anywhere on the page.
+- `onRowOpen?: (row: T) => void` — Enter on a row (by default it follows the row's link).
+- `onRowEdit?: (row: T) => void` — e on a row.
 - `loadingRows?: number` — How many skeleton rows `loading` draws (by default the page size, 5 at most).
 - `error?: string | null` — The load failed: this message replaces the rows.
 - `onRetry?: () => void` — Adds "Retry" to the error state.
@@ -1165,6 +1198,42 @@ Props:
 - `ariaLabel?: string`
 - `separator?: string`
 - `class?: string`
+
+### CategoryNav
+
+The categories of a catalogue, one open at a time.
+
+```svelte
+<CategoryNav current="levels" items={[
+  { id: "welcome", label: "Welcome and roles", href: "?g=welcome", icon: "user", count: "3/7" },
+  { id: "levels", label: "Levels and economy", href: "?g=levels", icon: "coin", count: "2/7", lit: true },
+]} />
+```
+
+Props:
+- `items: CategoryNavItem[]`
+- `current?: string | null` — Id or href of the open category; null marks none.
+- `ariaLabel?: string` — Accessible name of the <nav>.
+- `chipsBelow?: number` — At this viewport width (px) or less, a row of chips; 0 = always a rail.
+- `linkProps?: Record<string, unknown>` — Extra attributes for every link (data-sveltekit-noscroll…).
+- `class?: string`
+
+### GlassPanel
+
+A pane of liquid glass over whatever is behind it (an image, a 3D scene, a gradient).
+
+```svelte
+<GlassPanel class="chip">Agente IA</GlassPanel>
+```
+
+Props:
+- `as?: string` — The element to render (div, section, li, aside…).
+- `liquid?: boolean` — Bends what is behind through an SVG displacement (Chromium; elsewhere frosted glass).
+- `strength?: number` — How far the liquid displacement bends, in pixels.
+- `follow?: boolean` — The rim's highlight follows the pointer.
+- `tint?: string` — Any CSS colour laid over the blur (sets --ta-glass-tint).
+- `class?: string`
+- `children?: Snippet`
 
 ### Icon
 
@@ -1512,6 +1581,32 @@ Props:
 - `orientation?: "vertical" | "horizontal"` — Vertical (default) or a row that scrolls on narrow screens.
 - `class?: string`
 
+### FlowNode
+
+One step of a flow you build or watch run.
+
+```svelte
+<FlowNode label="…">…</FlowNode>
+```
+
+Props:
+- `label: string` — What the step is ("Give coins").
+- `description?: string` — What it does with its settings ("100 coins to the member").
+- `index?: number | string` — The number drawn at the start; the list around the nodes gives the order to screen readers.
+- `status?: FlowNodeStatus`
+- `statusLabel?: string` — The status word; defaults to the kit's label for `status`.
+- `selected?: boolean`
+- `change?: FlowNodeChange` — An edit under review: the node is new, changed or removed.
+- `changeLabel?: string` — The change's word; defaults to the kit's "Added", "Changed", "Removed".
+- `invalid?: boolean` — Marks the node as having a problem (danger border); say what in `children`.
+- `color?: string` — Any CSS colour for the icon and its tint, e.g. `rgb(var(--ta-series-3))`.
+- `onclick?: (event: MouseEvent) => void` — Makes the body a button.
+- `icon?: Snippet` — The step's icon (decorative: the label names it).
+- `children?: Snippet` — Text under the description: a condition, a problem. No controls.
+- `actions?: Snippet` — Controls beside the body: a menu, a remove button.
+- `ref?: HTMLElement` — The root element, e.g. to anchor a Beam between nodes.
+- `class?: string`
+
 ### SuggestionChips
 
 A row of suggestions above a PromptInput.
@@ -1577,6 +1672,8 @@ Props:
 - `warnAt?: number` — Percentage from which to warn (default 80).
 - `cost?: string` — Cost in currency, if known (shown as is, e.g. "$0.42").
 - `compact?: boolean` — Only the numbers, no bar.
+- `format?: Intl.NumberFormatOptions` — How `used` and `max` are written (`Intl.NumberFormat` options; whole numbers by default). A currency (`{ style: "currency", currency: "USD" }`) leaves `unit` out: the symbol says it.
+- `locale?: string`
 - `class?: string`
 
 ### InputOTP
@@ -1893,6 +1990,20 @@ Props:
 - `href?: string` — Makes the whole tile a link to the detail.
 - `icon?: Snippet` — The thing's own icon.
 - `span?: 1 | 2 | 3 | 4 | "full"` — Columns it takes inside a DashboardGrid (`"full"`: the whole row).
+- `class?: string`
+
+### StatusBar
+
+A thin bar of live readings at the edge of an app (API, database, queue, last sync, environment), like an editor's status bar.
+
+```svelte
+<StatusBar {items} />
+```
+
+Props:
+- `items: StatusBarItem[]`
+- `ariaLabel?: string` — The region's name; by default the labels' `statusBar`.
+- `end?: Snippet` — Drawn at the far end of the bar.
 - `class?: string`
 
 ### Gauge
@@ -2292,6 +2403,44 @@ Props:
 - `class?: string`
 - `children?: import("svelte").Snippet` — A single key as content, instead of `keys`.
 
+### ShortcutList
+
+The keys of a view and what each does, as a description list.
+
+```svelte
+<ShortcutList shortcuts={[
+  { keys: ["R"], label: "Refresh" },
+  { keys: ["J", "K"], label: "Next / previous row", alternatives: true },
+  { keys: ["Mod", "S"], label: "Save draft" },
+]} />
+```
+
+Props:
+- `shortcuts: ShortcutItem[]`
+- `ariaLabel?: string` — Accessible name of the list; "Keyboard shortcuts" by default.
+- `class?: string`
+
+### SyncStatus
+
+The instrument line of a data view.
+
+```svelte
+<SyncStatus status={phase} updatedAt={load.updatedAt} live={onAir} onRefresh={reload} refreshKey="R">
+  {#snippet actions()}<Button size="sm" variant="ghost">Shortcuts</Button>{/snippet}
+</SyncStatus>
+```
+
+Props:
+- `status?: "loading" | "syncing" | "ready" | "error"`
+- `updatedAt?: number | Date | null` — When the data on screen was read (ms since the epoch, or a Date); null: not yet.
+- `live?: boolean | string` — The view drives something on air: a pulsing badge (`true` says "Live", a string says that).
+- `onRefresh?: () => unknown` — Draws the Refresh button.
+- `refreshKey?: string` — The key the page binds to refresh: shown on the button and in `aria-keyshortcuts`.
+- `variant?: "default" | "bare"` — `bare`: no frame of its own, one 2rem line, for inside another bar.
+- `text?: string` — Overrides the state text.
+- `actions?: import("svelte").Snippet` — Buttons after Refresh, on the right.
+- `class?: string`
+
 ### DescriptionList
 
 Label / value pairs of a record (its "About" panel.
@@ -2366,6 +2515,7 @@ Props:
 - `height?: string` — Height of the frame (a CSS length), or "auto" to let the document scroll.
 - `landmarks?: boolean` — `false`: no <header> / <main> / skip link, for a shell inside a page that has them.
 - `mainId?: string` — Id of the content region (the skip link's target).
+- `flush?: boolean` — The content fills the main area edge to edge: no padding, no scroll of its own.
 - `menuLabel?: string` — Accessible name of the menu button.
 - `navLabel?: string` — Accessible name of the phone sheet.
 - `skipLabel?: string`
@@ -2376,7 +2526,8 @@ Props:
 - `command?: Snippet` — End of the top bar: the button that opens the command palette.
 - `user?: Snippet` — End of the top bar, last: the user menu.
 - `topbar?: Snippet` — Anything else in the top bar, between the command button and the user.
-- `children?: Snippet` — The page.
+- `footer?: Snippet` — Below the content, outside its scroll (a StatusBar): always in view.
+- `children?: Snippet`
 
 ### Thinking
 
@@ -2459,6 +2610,7 @@ Props:
 - `labels?: Partial<Record<TaskStatus, string>>` — Word per status, read by screen readers; the kit's labels by default.
 - `class?: string`
 - `details?: Snippet<[TaskItem]>` — Draws a row's details yourself; gets the task.
+- `current?: string` — The id of the row being looked at (a replay): marked like a running row.
 
 ### ApprovalCard
 
@@ -2791,6 +2943,7 @@ Props:
 - `moveUpLabel?: string`
 - `moveDownLabel?: string`
 - `instructions?: string`
+- `variant?: "card" | "bare"` — `card` (default): each row is a card. `bare`: the row draws nothing; the content is the card.
 - `class?: string`
 
 ### TreeView

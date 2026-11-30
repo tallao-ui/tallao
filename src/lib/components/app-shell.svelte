@@ -30,6 +30,10 @@
   - `height` (100dvh by default) is the frame's height: the page scrolls inside `<main>`, so
     a sticky SaveBar stays at the bottom of the window. `height="auto"` lets the document
     scroll instead.
+  - `footer` is drawn under `<main>`, outside its scroll, the full width of the content column:
+    the place for a StatusBar that is always in view.
+  - `flush`: the content fills `<main>` edge to edge, with no padding and no scroll of its own,
+    for a page that lays itself out to the full height (an editor, a canvas, a map).
 -->
 <script lang="ts">
   import type { Snippet } from "svelte";
@@ -51,6 +55,8 @@
     landmarks?: boolean;
     /** Id of the content region (the skip link's target). */
     mainId?: string;
+    /** The content fills the main area edge to edge: no padding, no scroll of its own. */
+    flush?: boolean;
     /** Accessible name of the menu button. */
     menuLabel?: string;
     /** Accessible name of the phone sheet. */
@@ -69,6 +75,8 @@
     /** Anything else in the top bar, between the command button and the user. */
     topbar?: Snippet;
     /** The page. */
+    /** Below the content, outside its scroll (a StatusBar): always in view. */
+    footer?: Snippet;
     children?: Snippet;
   }
 
@@ -79,6 +87,7 @@
     sidebarOpen = $bindable(false),
     height = "100dvh",
     landmarks = true,
+    flush = false,
     mainId = `${generated}-main`,
     menuLabel = L.openNavigation,
     navLabel = L.navigation,
@@ -90,6 +99,7 @@
     command,
     user,
     topbar,
+    footer,
     children,
   }: Props = $props();
 
@@ -134,9 +144,10 @@
         {@render user?.()}
       </div>
     </svelte:element>
-    <svelte:element this={landmarks ? "main" : "div"} id={mainId} class="ta-shell-main" tabindex={landmarks ? -1 : undefined}>
+    <svelte:element this={landmarks ? "main" : "div"} id={mainId} class={cn("ta-shell-main", flush && "ta-shell-main--flush")} tabindex={landmarks ? -1 : undefined}>
       {@render children?.()}
     </svelte:element>
+    {#if footer}<div class="ta-shell-foot">{@render footer()}</div>{/if}
   </div>
   {#if sidebar}
     <Dialog bind:open={sidebarOpen} placement="left" ariaLabel={navLabel} {closeLabel} showCloseAlone class="ta-shell-sheet">
@@ -212,6 +223,7 @@
   .ta-shell-trail :global(li:last-child > span) { overflow: hidden; text-overflow: ellipsis; }
   .ta-shell-tools { display: flex; align-items: center; flex: 0 0 auto; gap: 0.5rem; }
 
+  .ta-shell-foot { flex: none; min-width: 0; }
   .ta-shell-main {
     flex: 1 1 auto;
     min-width: 0;
@@ -219,6 +231,11 @@
     padding: 1.5rem;
     overflow: auto;
     outline: none;
+  }
+
+  .ta-shell-main--flush {
+    padding: 0;
+    overflow: hidden;
   }
 
   /* The phone sheet: the sidebar fills it. */
@@ -229,6 +246,7 @@
   @media (max-width: 480px) {
     .ta-shell-top { padding: 0.5rem 0.75rem; }
     .ta-shell-main { padding: 1rem; }
+    .ta-shell-main--flush { padding: 0; }
   }
 
   @media (min-width: 640px) {
