@@ -199,8 +199,9 @@ and plays a burst on one shared canvas over the page on click: `flavor: "manga"`
 Everything else is 120–240 ms, on opacity and transform, interruptible and safe to import on the
 server (a reveal lasts 650 ms by default, an impact about a second). Reduced motion is one switch: the system setting, or `data-tallao-motion="reduce"` on
 `<html>` (an app setting; `"full"` overrides the system). The tokens drop to no duration, the
-library stops moving, and the kit's own components (dialogs, sheets, menus, toasts, the Tabs
-underline, the Accordion, new DataTable rows) follow.
+library stops moving, and the kit's own components (dialogs, sheets, menus, popovers, tooltips,
+the Combobox list, toasts, the Tabs underline, the Accordion, new DataTable rows, FlowNode's
+running ring) follow.
 
 ## How an app uses it
 
@@ -280,6 +281,42 @@ Popover, Tooltip, DropdownMenu and Combobox share `src/lib/internal/`:
   and repositions on scroll or resize.
 - **A layer stack**: Escape closes only the top layer (and not the `<dialog>` that contains it);
   a click outside closes the layers that do not contain it.
+- **Enter and exit**: each layer (DropdownMenu, ContextMenu, Popover, Tooltip, the Combobox list,
+  DatePicker's calendar, toasts, and Dialog, Sheet and Command through Dialog) fades in from
+  `@starting-style` with a small scale or lift, and fades out when it closes: `display` and
+  `overlay` transition with `allow-discrete`, so the browser keeps it painted in the top layer
+  until it has gone. `--ta-duration-enter` / `--ta-duration-exit` and `--ta-ease-enter` /
+  `--ta-ease-exit` set the timing; under reduced motion nothing moves.
+
+### Glass or solid: the floating surface tokens
+
+Every floating surface (menus, context menus, popovers, the Combobox list, DatePicker's calendar,
+dialogs, sheets, the Command palette, toasts, MegaMenu's panel, SelectionBar, StatusBar) reads
+these tokens, each with a fallback in the component, so leaving them unset keeps today's solid
+card (also inside a Shadow DOM without `tokens.css`):
+
+| Token | What it is | Default |
+| --- | --- | --- |
+| `--ta-float` | surface colour, as an RGB triplet (`24 24 27`) | `var(--ta-surface)` |
+| `--ta-float-alpha` | its opacity, 0 to 1 | `1` |
+| `--ta-float-blur` | a length, applied as `backdrop-filter: blur(…)` | `0px` |
+| `--ta-float-edge` / `--ta-float-edge-alpha` | the 1px border's colour (RGB triplet) and opacity | `var(--ta-border)` / `1` |
+| `--ta-float-ring` | an extra shadow drawn first (an inner luminous line) | none |
+
+```css
+/* Glass, for the whole app (or any ancestor of the layers). */
+:root {
+  --ta-float-alpha: 0.78;
+  --ta-float-blur: 16px;
+  --ta-float-edge: 255 255 255;
+  --ta-float-edge-alpha: 0.1;
+  --ta-float-ring: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+```
+
+Keep `--ta-float` a colour text reads on without the blur: a browser without `backdrop-filter`
+draws only the colour. Tooltip is not a surface but an inverted label (text colour as its
+background), so it does not read them.
 
 ## SvelteKit
 
