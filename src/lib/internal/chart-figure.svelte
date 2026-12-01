@@ -116,7 +116,7 @@
   .ta-chart :global(.ta-chart-grid) { stroke: rgb(var(--ta-border)); stroke-width: 1; shape-rendering: crispEdges; }
   .ta-chart :global(.ta-chart-base) { stroke: rgb(var(--ta-muted)); stroke-width: 1; shape-rendering: crispEdges; }
   .ta-chart :global(.ta-chart-ref) { stroke: rgb(var(--ta-subtle)); stroke-width: 1; stroke-dasharray: 4 3; }
-  .ta-chart :global(.ta-chart-axis) { fill: rgb(var(--ta-text-dim)); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .ta-chart :global(.ta-chart-axis) { fill: rgb(var(--ta-text-dim)); font-size: 12px; font-variant-numeric: tabular-nums; }
   .ta-chart :global(.ta-chart-crosshair) { stroke: rgb(var(--ta-muted)); stroke-width: 1; }
   /* Ring in the surface color: the point stays readable even where it crosses another mark. */
   .ta-chart :global(.ta-chart-dot) { stroke: rgb(var(--ta-surface)); stroke-width: 2; }

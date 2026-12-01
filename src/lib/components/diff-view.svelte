@@ -314,7 +314,7 @@
   .ta-diff-side {
     display: block;
     margin-bottom: 0.125rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: uppercase;

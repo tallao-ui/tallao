@@ -323,7 +323,7 @@
   .ta-daterange-months { display: flex; flex-wrap: wrap; gap: 0.75rem; min-width: 0; }
   .ta-daterange-caption {
     margin: 0 0 0.25rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;

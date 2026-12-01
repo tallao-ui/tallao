@@ -148,7 +148,7 @@
   }
 
   .ta-sources-domain {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     color: rgb(var(--ta-text-dim));
   }
 
@@ -172,10 +172,10 @@
   }
   .ta-sources--compact .ta-sources-favicon,
   .ta-sources--compact .ta-sources-initial {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.25rem;
+    height: 1.25rem;
     border-radius: 50%;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
   }
   @media (pointer: coarse) {
     .ta-sources-card { min-height: 2.75rem; }

@@ -105,7 +105,7 @@
   .ta-funnel-track { display: flex; height: 1.5rem; border-radius: var(--ta-radius-sm); background: rgb(var(--ta-elevated) / 0.5); }
   .ta-funnel--center .ta-funnel-track { justify-content: center; }
   .ta-funnel-bar { display: block; height: 100%; min-width: 3px; border-radius: var(--ta-radius-sm); background: var(--ta-funnel-color); }
-  .ta-funnel-kept { font-size: 0.6875rem; color: rgb(var(--ta-text-dim)); }
+  .ta-funnel-kept { font-size: 0.75rem; color: rgb(var(--ta-text-dim)); }
   .ta-funnel--center .ta-funnel-kept { text-align: center; }
 
   .ta-funnel-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

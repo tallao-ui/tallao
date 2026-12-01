@@ -115,7 +115,7 @@
   .ta-barlist-link { text-decoration: underline; text-decoration-color: rgb(var(--ta-muted)); text-underline-offset: 2px; }
   .ta-barlist-link:hover { text-decoration-color: currentColor; }
   .ta-barlist-link:focus-visible { outline: 2px solid rgb(var(--ta-accent) / 0.6); outline-offset: 2px; border-radius: 2px; }
-  .ta-barlist-note { font-size: 0.6875rem; color: rgb(var(--ta-text-dim)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ta-barlist-note { font-size: 0.75rem; color: rgb(var(--ta-text-dim)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ta-barlist-value { flex-shrink: 0; min-width: 2.5rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 
   @media (pointer: coarse) {

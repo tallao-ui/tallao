@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+  import { useFieldLabel } from "$lib/internal/field";
   import { cn } from "$lib/utils";
 
   let {
@@ -40,9 +41,13 @@
     children?: import("svelte").Snippet;
     [key: string]: unknown;
   } = $props();
+
+  // Inside a Field: named by the label text alone, unless it is given a name of its own.
+  const fieldLabel = useFieldLabel();
+  const labelledby = $derived(rest["aria-label"] || rest["aria-labelledby"] ? undefined : fieldLabel);
 </script>
 
-<select bind:this={ref} bind:value {disabled} class={cn("ta-select", `ta-select--${size}`, width === "auto" && "ta-select--auto", className)} {...rest}>
+<select bind:this={ref} bind:value {disabled} class={cn("ta-select", `ta-select--${size}`, width === "auto" && "ta-select--auto", className)} aria-labelledby={labelledby} {...rest}>
   {#if placeholder !== undefined}
     <option value="">{placeholder}</option>
   {/if}

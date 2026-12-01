@@ -575,7 +575,7 @@
     border-bottom: 1px solid rgb(var(--ta-border));
     background: rgb(var(--ta-surface));
     font-family: var(--ta-font-sans);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;

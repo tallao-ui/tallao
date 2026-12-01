@@ -284,7 +284,7 @@
   .ta-sidebar-title {
     margin: 0 0 0.25rem;
     padding: 0 0.5rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -325,7 +325,7 @@
   .ta-sidebar-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ta-sidebar-badge {
     padding: 0 0.4rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     line-height: 1.25rem;
     border-radius: 9999px;
     background: rgb(var(--ta-elevated));

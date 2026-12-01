@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+- **Field: the control is named by the label text alone.** Field wraps its control in a
+  `<label>`, and a wrapping label lends the control all of its text: Chrome named a PasswordInput
+  "Password Show password" and an Input next to a Button "Name Save". Field now gives the label
+  text an id and the control `aria-labelledby` points at it, so the name is exactly the label
+  (the hint and the error stay in `aria-describedby`; a click on the label still focuses the
+  control). Input, Textarea, Select, PasswordInput, NumberInput, SearchInput and a Checkbox with no
+  text of its own get the id through context, so the server's HTML already has it; any other
+  first control gets it when the page hydrates. A control with its own name (`aria-label`,
+  `aria-labelledby`, `ariaLabel`, a Checkbox with `label` or children) keeps it. No prop changed;
+  the label text span now has an `id`.
+- **No text under 12px.** Every font-size under 0.75rem in the kit is now 0.75rem (12px in SVG):
+  Sidebar's titles and badges, Kbd keys (also `size="sm"`) and separators, the axes of
+  BarChart, LineChart and ScatterChart (and RadarChart, SankeyChart, ScatterChart's point labels),
+  table, calendar and month-view headings, menu and command group labels, badges and counters
+  (Tabs, BottomNav, NavMenu, MegaMenu, Avatar), captions in cards and feeds. Boxes that hold that
+  text grew where it needed room: Kbd `sm` keys 1.25rem, BottomNav's badge 1.125rem, NavMenu's
+  tag line 1.25rem, Sources' compact initial 1.25rem, RadarChart's two-line axis names 14px apart.
+  `.ta-data` is `max(0.75rem, 0.92em)` and FloatingScene's tile captions are clamped to 0.75rem.
+  DonutChart's centre label grows in its 200-unit drawing so it stays 12px on screen at any
+  `size` (it was 10.2px at 170px).
+  `tests/ssr/text-size.test.ts` fails on any new size under 12px.
+- **Avatar contrast:** the fallback fill is `hsl(<tone> 45% 32%)` (was 40%), so the white initials
+  reach 4.5:1 on every hue (yellow gave 3.2:1). `tests/ssr/avatar-contrast.test.ts` checks hues 0
+  to 359.
 - **`StatusBar`** (new, Admin pages): a thin bar of live readings at the edge of an app (API,
   database, queue, last sync, environment). `items` (`StatusBarItem`: `id`, `label`, `value`,
   `status`, `statusLabel`, `live`, `href`, `title`), `ariaLabel` (default the labels'

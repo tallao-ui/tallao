@@ -205,7 +205,7 @@
     flex: none;
     align-self: center;
     padding: 0.0625rem 0.375rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: rgb(var(--change));
     background: rgb(var(--change) / 0.12);

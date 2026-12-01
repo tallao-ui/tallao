@@ -106,6 +106,13 @@ describe("DatePicker and Calendar", () => {
   });
 
   it("Calendar: arrows, PageDown to next month, min disables, Enter picks", async () => {
+    // With no value the calendar opens on today's month: pin today to November 2026, or the
+    // test only passed in that month. Only Date is faked; user-event keeps the real timers.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 10, 15, 12));
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
     render(Forms);
     const grid = screen.getAllByRole("grid")[0];
     const day = (iso: string) => grid.querySelector<HTMLButtonElement>(`[data-day="${iso}"]`)!;

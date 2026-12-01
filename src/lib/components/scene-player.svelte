@@ -397,7 +397,7 @@
     place-items: center;
     width: 1.25rem;
     height: 1.25rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     border-radius: 999px;
     background: rgb(var(--ta-border));
