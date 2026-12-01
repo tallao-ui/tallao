@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- **Floating layers leave as they enter.** DropdownMenu, ContextMenu, Popover, Tooltip, the
+  Combobox list and DatePicker's calendar fade in from `@starting-style` on `:popover-open` (with
+  a 2px lift and 0.98 scale, a scale alone on ContextMenu and Tooltip) instead of the
+  `ta-menu-enter` / `ta-popover-enter` / `ta-tooltip-enter` keyframes, which are gone. When they
+  close, `display` and `overlay` transition with `allow-discrete`, so the browser keeps them
+  painted in the top layer while they fade out: until now `hidePopover()` dropped them at once and
+  the Svelte `out:` played on an invisible node. ContextMenu, the Combobox list and DatePicker gain
+  an `out:scaleIn`. Toasts enter from `@starting-style` and leave with `out:rise` (was `out:fade`),
+  and the region stays painted while the last one goes. Reduced motion: no movement, and the
+  duration tokens drop to nothing. Dialog, Sheet and Command (a Dialog) already did this.
+- **FlowNode status glyphs:** beside the status word, a turning ring (running; still under
+  reduced motion), a check (done), a cross (failed), a skip arrow (skipped) and a square (stopped),
+  `aria-hidden`, so a state is never told by colour alone. `pending` still shows nothing.
+- **Docs:** the floating surface tokens (`--ta-float`, `--ta-float-alpha`, `--ta-float-blur`,
+  `--ta-float-edge`, `--ta-float-edge-alpha`, `--ta-float-ring`) are in the README with a glass
+  example; Beam's `active={false}` already draws only the static line.
 - **Field: the control is named by the label text alone.** Field wraps its control in a
   `<label>`, and a wrapping label lends the control all of its text: Chrome named a PasswordInput
   "Password Show password" and an Input next to a Button "Name Save". Field now gives the label

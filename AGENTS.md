@@ -112,6 +112,12 @@ transition library; `llms.txt` is generated from the component sources by `scrip
 - **Controls inside a Field:** a control that renders a native field takes `useFieldLabel()` from
   `$lib/internal/field` and renders it as `aria-labelledby` unless it has a name of its own, so a
   Field names it by the label text alone (a wrapping `<label>` would add a button's text).
+- **Floating layers:** a component that floats (`popover="manual"`) reads the surface tokens with
+  their fallbacks (`rgb(var(--ta-float, var(--ta-surface)) / var(--ta-float-alpha, 1))`,
+  `backdrop-filter: blur(var(--ta-float-blur, 0px))`, the `--ta-float-edge*` border and
+  `--ta-float-ring`) and never declares them. It enters from `@starting-style` on `:popover-open`
+  and leaves with `display` / `overlay` `allow-discrete` transitions (plus a Svelte `out:` when it
+  sits in an `{#if}`), as DropdownMenu does; `kit-check/tests/floating.spec.ts` samples it.
 - **Motion:** durations and easings from the tokens (`var(--ta-duration-base, 180ms)`,
   `var(--ta-ease-out, ease-out)`), 120–240 ms, opacity and transform; a component that animates
   has a `prefers-reduced-motion` rule (`tests/dom/motion.test.ts` checks it).

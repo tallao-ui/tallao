@@ -14,6 +14,7 @@
   import { tick } from "svelte";
   import { createAttachmentKey } from "svelte/attachments";
 
+  import { scaleIn } from "$lib/motion";
   import { cn } from "$lib/utils";
   import { restoreFocus } from "$lib/internal/focus";
   import { pushLayer } from "$lib/internal/layers";
@@ -106,6 +107,7 @@
     popover="manual"
     class={cn("ta-menu", className)}
     onkeydown={(e) => keyboard(e, menuEl)}
+    out:scaleIn={{ from: 0.98 }}
   >
     {@render children?.()}
   </div>
@@ -131,5 +133,31 @@
     border-radius: var(--ta-radius);
     box-shadow: var(--ta-float-ring, 0 0 #0000), 0 12px 32px -8px rgb(0 0 0 / 0.45);
     font: inherit;
+  }
+
+  /* Enter and exit. It fades in from @starting-style when it opens; when it closes, the browser
+     keeps it painted in the top layer (display and overlay, allow-discrete) while it fades out.
+     Reduced motion: no movement, and the duration tokens drop to nothing. */
+  .ta-menu {
+    transition:
+      opacity var(--ta-duration-enter, 200ms) var(--ta-ease-enter, ease-out),
+      transform var(--ta-duration-enter, 200ms) var(--ta-ease-enter, ease-out),
+      display var(--ta-duration-exit, 150ms) allow-discrete,
+      overlay var(--ta-duration-exit, 150ms) allow-discrete;
+  }
+  .ta-menu:not(:popover-open) {
+    opacity: 0;
+    transform: scale(0.98);
+    transition-duration: var(--ta-duration-exit, 150ms);
+    transition-timing-function: var(--ta-ease-exit, ease-in);
+  }
+  @starting-style {
+    .ta-menu:popover-open { opacity: 0; transform: scale(0.98); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ta-menu:not(:popover-open) { transform: none; }
+    @starting-style {
+      .ta-menu:popover-open { transform: none; }
+    }
   }
 </style>
