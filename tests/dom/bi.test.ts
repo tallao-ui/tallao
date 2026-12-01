@@ -6,6 +6,7 @@ import { es } from "$lib/i18n";
 import { arcPath, niceDomain } from "$lib/internal/chart";
 import { axeViolations } from "../axe";
 import Bi from "../fixtures/Bi.svelte";
+import DonutChart from "$lib/components/donut-chart.svelte";
 
 /** The `<figure>` whose caption is `title`. */
 const figure = (title: string) => screen.getByText(title, { selector: "figcaption" }).closest("figure") as HTMLElement;
@@ -127,6 +128,15 @@ describe("DonutChart", () => {
     expect(donut.textContent).toContain("Total: 100");
     expect(donut.querySelectorAll("svg path")).toHaveLength(4);
     expect(donut.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("keeps the centre label at 12px on screen when the drawing is scaled down", () => {
+    const { container } = render(DonutChart, {
+      props: { data: [{ label: "A", value: 1 }], size: 120, centerLabel: "Total", title: "Small donut" },
+    });
+    const label = container.querySelector<SVGTextElement>(".ta-donut-label")!;
+    // 200 units drawn in 120px: 20 units are 12px.
+    expect(parseFloat(label.style.fontSize) * (120 / 200)).toBeGreaterThanOrEqual(12);
   });
 
   it("groups what does not fit into Other, and draws a pie with no centre text", () => {

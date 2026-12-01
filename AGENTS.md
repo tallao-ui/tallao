@@ -44,6 +44,9 @@ not your memory of other kits. Do not invent props, variants or snippets.
   switches them (per request, through context). With no common root (Astro islands),
   `setDefaultLabels(es)`, only in the browser when a server serves several languages. An explicit
   prop (`closeLabel`, `emptyText`, ToolCallCard's `labels`…) wins over both.
+- **Field.** Put the control in `<Field label="…">`: it is named by the label text alone, even
+  with a button beside it (PasswordInput's toggle, an Input and a Button); `hint` and `error`
+  describe it. Do not add an `aria-label` that repeats the label.
 - **Forms.** With `name`, Switch, Combobox, KeyValueEditor, DatePicker, FileUpload and CodeEditor
   submit in a plain `<form method="POST">`, also without JavaScript. SchemaForm is the `<form>`.
 - **Shadow DOM.** `:root` tokens do not reach inside a Shadow DOM: wrap the view in
@@ -103,7 +106,12 @@ transition library; `llms.txt` is generated from the component sources by `scrip
 - **SSR:** nothing touches `window` or `document` on import or during server render; ids come from
   `$props.id()`, never `Math.random()`.
 - **Accessibility:** follow the matching WAI-ARIA APG pattern; colour is never the only cue;
-  respect `prefers-reduced-motion`.
+  respect `prefers-reduced-motion`. No font-size under 0.75rem (12px in SVG); one that scales is
+  clamped with `max(0.75rem, …)` (`tests/ssr/text-size.test.ts`). Text on a coloured fill reaches
+  4.5:1.
+- **Controls inside a Field:** a control that renders a native field takes `useFieldLabel()` from
+  `$lib/internal/field` and renders it as `aria-labelledby` unless it has a name of its own, so a
+  Field names it by the label text alone (a wrapping `<label>` would add a button's text).
 - **Motion:** durations and easings from the tokens (`var(--ta-duration-base, 180ms)`,
   `var(--ta-ease-out, ease-out)`), 120–240 ms, opacity and transform; a component that animates
   has a `prefers-reduced-motion` rule (`tests/dom/motion.test.ts` checks it).

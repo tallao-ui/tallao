@@ -59,7 +59,7 @@ Requires Svelte 5.29 or later.
 | PasswordInput | a password or secret-key field with a show / hide button (`aria-pressed`); password managers, paste and `name` keep working; `revealed` is bindable |
 | Input · Textarea · Select · Checkbox | native controls styled with the kit's tokens (for a number bound as `number \| null`, use NumberInput) |
 | Label | a standalone `<label>`: `for`, `required` (a visible "*" plus a hidden "Required" for screen readers), `disabled` styling; passes any attribute |
-| Field | label + control + error, required marker; `hint` adds a description under the control |
+| Field | label + control + error, required marker; `hint` adds a description under the control; the control is named by the label text alone, never by a button beside it |
 | Card | container + header / title (`level`) / content / footer; `tone` lights its leading edge (accent, live, success, warning, danger) |
 | Table | scrolling container + header / body / row / head / cell (`colspan`); `density="compact"` (less padding and smaller text, headers without uppercase) and `stickyFirstColumn` (first column fixed while scrolling, background from `--ta-table-sticky-bg`) for matrices with many columns; every part passes any attribute to its element |
 | DocumentTabs | editor-style tabs for open documents or conversations: a close button beside each tab (a sibling, never nested), an add button, Delete / middle click close, `busy` and `dirty` marks said in words, scrolls sideways, long names cut with the full text in `title`; the parent decides what closing means |
@@ -85,7 +85,7 @@ Requires Svelte 5.29 or later.
 | Accordion | collapsible sections on native `<details>`; `single` makes them exclusive |
 | Progress | a bar with a value, or indeterminate |
 | Skeleton | a loading placeholder (rectangle, circle or text lines) |
-| Avatar | a photo with fallback initials (`initials={1}` for one letter), a stable colour per name, a badge; an explicit `aria-label` replaces the name and other attributes go to the root |
+| Avatar | a photo with fallback initials (`initials={1}` for one letter), a stable colour per name (white initials at 4.5:1 on every hue), a badge; an explicit `aria-label` replaces the name and other attributes go to the root |
 | SelectionBar | "select all" (with a partial state) and bulk actions that appear when something is selected |
 | KeyValueEditor | an editable list of key → value pairs; free keys or keys from a list, text or number values |
 | TagInput | a list of short values typed one after another (ids, emails, tags) as removable chips: Enter or the separator adds, a pasted list is split, Backspace takes the last one back; `pattern` (with `patternMessage`), `maxItems` and no repeats are checked before adding, and the reason shows under the field; with `name` each value is submitted |
@@ -337,6 +337,9 @@ the control grows (fields, list items, buttons) or, where growing would change t
 widens only the hit area. Fields switch to 16px text so iOS does not zoom on focus.
 `tests/dom/touch-targets.test.ts` compiles every component that renders its own control and
 fails if its CSS has no such rule, so a new component cannot ship without one.
+
+No text the kit draws is under 12px (0.75rem), captions, badges and chart axes included;
+`tests/ssr/text-size.test.ts` fails on a smaller font-size.
 
 On phones, Dialog (and Sheet, Command, ConfirmDialog) uses `dvh` heights, less padding and a
 footer that wraps; floating lists (Combobox, DropdownMenu, ContextMenu) flip, shift and cap

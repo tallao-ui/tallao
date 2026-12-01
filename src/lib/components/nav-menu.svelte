@@ -261,7 +261,7 @@
   .ta-navmenu-title {
     margin: 0 0 0.25rem;
     padding: 0 0.5rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -309,9 +309,9 @@
 
   .ta-navmenu-tag {
     padding: 0 0.375rem;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    line-height: 1.125rem;
+    line-height: 1.25rem;
     color: rgb(var(--ta-text-dim));
     background: rgb(var(--ta-elevated));
     border-radius: 9999px;

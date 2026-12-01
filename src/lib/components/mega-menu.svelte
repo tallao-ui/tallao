@@ -382,7 +382,7 @@
 
   .ta-megamenu-title {
     padding: 0.25rem 0.625rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -442,7 +442,7 @@
     padding: 0.05rem 0.4rem;
     border-radius: 999px;
     background: rgb(var(--ta-elevated));
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
