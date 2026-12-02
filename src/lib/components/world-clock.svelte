@@ -232,15 +232,15 @@
     column-gap: 0.75rem;
   }
   .ta-world-clock-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    letter-spacing: var(--ta-label-tracking, 0.04em);
+    text-transform: var(--ta-label-case, uppercase);
     color: rgb(var(--ta-text-dim));
   }
   .ta-world-clock-time {
     font-size: 1.375rem;
-    font-weight: 700;
+    font-weight: var(--ta-weight-bold, 700);
     font-variant-numeric: tabular-nums;
     line-height: 1.15;
   }
@@ -248,7 +248,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 0.625rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
   .ta-world-clock--list .ta-world-clock-meta { grid-column: 1 / -1; }

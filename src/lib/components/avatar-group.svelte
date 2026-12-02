@@ -136,8 +136,8 @@
     height: var(--ta-avatar-group-size);
     padding-inline: 0.25rem;
     box-sizing: border-box;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
     font-variant-numeric: tabular-nums;
     color: rgb(var(--ta-text));
     background: rgb(var(--ta-elevated));

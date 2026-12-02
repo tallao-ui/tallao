@@ -231,7 +231,7 @@
     backface-visibility: hidden;
     user-select: none;
   }
-  .ta-wheel-item--selected { color: rgb(var(--ta-text)); font-weight: 600; text-shadow: 0 0 12px rgb(var(--ta-accent) / 0.45); }
+  .ta-wheel-item--selected { color: rgb(var(--ta-text)); font-weight: var(--ta-weight-strong, 600); text-shadow: 0 0 12px rgb(var(--ta-accent) / 0.45); }
   /* The lens: a glass band over the centre row. */
   .ta-wheel-lens {
     position: absolute;

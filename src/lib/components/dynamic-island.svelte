@@ -272,7 +272,7 @@
   @keyframes ta-island-swap {
     from { opacity: 0; transform: translateY(4px); }
   }
-  .ta-island-label { font-weight: 600; }
+  .ta-island-label { font-weight: var(--ta-weight-strong, 600); }
   .ta-island-detail {
     font-variant-numeric: tabular-nums;
     color: rgb(var(--ta-text-dim));
@@ -286,7 +286,7 @@
     min-width: 16rem;
   }
   .ta-island-panel[hidden] { display: none; }
-  .ta-island-title { margin: 0; font-weight: 600; }
+  .ta-island-title { margin: 0; font-weight: var(--ta-weight-strong, 600); }
 
   .ta-island-bar {
     height: 0.375rem;
@@ -309,13 +309,13 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
   .ta-island-next {
     padding: 0.25rem 0.625rem;
     font: inherit;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text));
     background: rgb(var(--ta-text) / 0.08);
     border: 1px solid rgb(var(--ta-border));

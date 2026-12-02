@@ -303,7 +303,7 @@
     width: 2.5rem;
     height: 2.5rem;
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     background: rgb(var(--ta-float, var(--ta-surface)) / var(--ta-float-alpha, 1));
     -webkit-backdrop-filter: blur(var(--ta-float-blur, 0px));
     backdrop-filter: blur(var(--ta-float-blur, 0px));
@@ -324,7 +324,7 @@
   .ta-radial-label {
     max-width: 8rem;
     padding: 0.125rem 0.4rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     line-height: 1.3;
     white-space: nowrap;
     overflow: hidden;

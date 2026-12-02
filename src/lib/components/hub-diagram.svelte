@@ -342,8 +342,8 @@
     color: rgb(var(--ta-accent-hover));
   }
   .ta-hub-center-label {
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-bold, 700);
     color: rgb(var(--ta-text));
     overflow-wrap: anywhere;
   }
@@ -427,8 +427,8 @@
 
   .ta-hub-node-label {
     max-width: 100%;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
     line-height: 1.25;
     overflow-wrap: anywhere;
   }
