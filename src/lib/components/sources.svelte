@@ -128,8 +128,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-bold, 700);
   }
 
   .ta-sources-text {
@@ -148,7 +148,7 @@
   }
 
   .ta-sources-domain {
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
 
@@ -175,7 +175,7 @@
     width: 1.25rem;
     height: 1.25rem;
     border-radius: 50%;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
   }
   @media (pointer: coarse) {
     .ta-sources-card { min-height: 2.75rem; }

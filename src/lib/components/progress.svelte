@@ -53,7 +53,7 @@
   .ta-progress-header {
     display: flex;
     justify-content: space-between;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
   .ta-progress-value { font-variant-numeric: tabular-nums; }

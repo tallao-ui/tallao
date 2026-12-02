@@ -82,7 +82,7 @@
   }
 
   .ta-select--md { padding: 0.5rem 2rem 0.5rem 0.75rem; font-size: 0.875rem; }
-  .ta-select--sm { padding: 0.3rem 1.75rem 0.3rem 0.5rem; font-size: 0.75rem; }
+  .ta-select--sm { padding: 0.3rem 1.75rem 0.3rem 0.5rem; font-size: var(--ta-text-xs, 0.75rem); }
 
   .ta-select:focus {
     border-color: rgb(var(--ta-accent) / 0.5);

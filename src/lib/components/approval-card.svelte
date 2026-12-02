@@ -233,15 +233,15 @@
     flex-wrap: wrap;
     gap: 0 0.5rem;
     margin: 0;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    letter-spacing: var(--ta-label-tracking, 0.04em);
+    text-transform: var(--ta-label-case, uppercase);
     color: rgb(var(--ta-text-dim));
   }
   .ta-approval-who { font-weight: 500; letter-spacing: 0; text-transform: none; }
   .ta-approval-who::before { content: "·"; margin-right: 0.5rem; }
-  .ta-approval-title { margin: 0.125rem 0 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .ta-approval-title { margin: 0.125rem 0 0; font-size: 0.9375rem; font-weight: var(--ta-weight-strong, 600); line-height: 1.35; overflow-wrap: anywhere; }
   .ta-approval--rejected .ta-approval-title,
   .ta-approval--expired .ta-approval-title { color: rgb(var(--ta-text-dim)); }
 
@@ -253,14 +253,14 @@
     display: block;
     padding: 0.375rem 0.75rem;
     font-family: var(--ta-font-mono);
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     background: rgb(var(--ta-elevated) / 0.4);
   }
   .ta-approval-args {
     margin: 0;
     padding: 0.5rem 0.75rem;
     font-family: var(--ta-font-mono);
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     line-height: 1.5;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -281,7 +281,7 @@
     border-radius: var(--ta-radius);
   }
   .ta-approval-risk :global(svg) { flex-shrink: 0; margin-top: 0.125rem; color: rgb(var(--ta-warning)); }
-  .ta-approval-risk strong { font-weight: 600; color: rgb(var(--ta-text)); }
+  .ta-approval-risk strong { font-weight: var(--ta-weight-strong, 600); color: rgb(var(--ta-text)); }
   .ta-approval-risk--high { background: rgb(var(--ta-danger) / 0.08); }
   .ta-approval-risk--high :global(svg) { color: rgb(var(--ta-danger)); }
   .ta-approval-risk--low { background: rgb(var(--ta-elevated) / 0.5); }

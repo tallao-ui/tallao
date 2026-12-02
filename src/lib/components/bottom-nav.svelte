@@ -176,7 +176,7 @@
     min-height: 2.75rem;
     padding: 0.25rem 0.125rem;
     font: inherit;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     font-weight: 500;
     line-height: 1.2;
     color: rgb(var(--ta-text-dim));
@@ -208,7 +208,7 @@
   }
 
   /* Current: icon and label in the accent colour, with a pill behind the icon. */
-  .ta-bottom-nav-item[aria-current="page"] { color: rgb(var(--ta-accent-hover)); font-weight: 600; }
+  .ta-bottom-nav-item[aria-current="page"] { color: rgb(var(--ta-accent-hover)); font-weight: var(--ta-weight-strong, 600); }
   .ta-bottom-nav-item[aria-current="page"] .ta-bottom-nav-icon { background: rgb(var(--ta-accent) / 0.18); }
 
   .ta-bottom-nav-badge {
@@ -218,8 +218,8 @@
     min-width: 1.125rem;
     height: 1.125rem;
     padding: 0 0.25rem;
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-bold, 700);
     line-height: 1.125rem;
     text-align: center;
     color: rgb(var(--ta-on-accent-2, 255 255 255));
@@ -270,7 +270,7 @@
   }
 
   @media (pointer: coarse) {
-    .ta-bottom-nav-item { min-width: 2.75rem; min-height: 2.75rem; font-size: 0.75rem; }
+    .ta-bottom-nav-item { min-width: 2.75rem; min-height: 2.75rem; font-size: var(--ta-text-xs, 0.75rem); }
   }
 
   @media (prefers-reduced-motion: reduce) {

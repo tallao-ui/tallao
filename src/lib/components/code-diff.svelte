@@ -436,7 +436,7 @@
     padding: 0.375rem 0.5rem 0.375rem 0.75rem;
     border-bottom: 1px solid rgb(var(--ta-border));
     background: rgb(var(--ta-surface));
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
   .ta-cd-title {
@@ -448,7 +448,7 @@
   }
   .ta-cd-counts {
     font-family: var(--ta-font-mono);
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
   }
   .ta-cd-count--add { color: color-mix(in srgb, rgb(var(--ta-success)), rgb(var(--ta-text)) var(--ta-tone-ink, 0%)); }
   .ta-cd-count--del { color: color-mix(in srgb, rgb(var(--ta-danger)), rgb(var(--ta-text)) var(--ta-tone-ink, 0%)); }
@@ -511,7 +511,7 @@
     width: 2ch;
     text-align: center;
     user-select: none;
-    font-weight: 700;
+    font-weight: var(--ta-weight-bold, 700);
   }
   .ta-cd-text {
     flex: 1 1 auto;
@@ -549,7 +549,7 @@
   .ta-cd ins,
   .ta-cd del {
     color: inherit;
-    font-weight: 700;
+    font-weight: var(--ta-weight-bold, 700);
     border-radius: 2px;
   }
   .ta-cd ins {
@@ -575,10 +575,10 @@
     border-bottom: 1px solid rgb(var(--ta-border));
     background: rgb(var(--ta-surface));
     font-family: var(--ta-font-sans);
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    text-transform: var(--ta-label-case, uppercase);
+    letter-spacing: var(--ta-label-tracking, 0.05em);
     color: rgb(var(--ta-text-dim));
   }
   .ta-cd-heads > span {
@@ -594,7 +594,7 @@
     width: 100%;
     padding: 0.125rem 0.75rem;
     font: inherit;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     text-align: start;
     color: rgb(var(--ta-text-dim));
     background: none;
