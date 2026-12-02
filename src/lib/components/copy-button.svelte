@@ -75,7 +75,7 @@
     padding: 0.25rem 0.5rem;
     font: inherit;
     font-family: var(--ta-font-mono);
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     text-align: left;
     color: rgb(var(--ta-text-dim));
     background: rgb(var(--ta-surface));

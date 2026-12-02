@@ -88,13 +88,13 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 0.75rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
   }
 
   .ta-usage-label {
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-weight: var(--ta-weight-strong, 600);
+    text-transform: var(--ta-label-case, uppercase);
+    letter-spacing: var(--ta-label-tracking, 0.05em);
     color: rgb(var(--ta-text-dim));
   }
 

@@ -209,7 +209,7 @@
     to { transform: rotate(360deg); }
   }
 
-  .ta-toolchips-verb { flex-shrink: 0; font-weight: 600; color: rgb(var(--ta-text)); white-space: nowrap; }
+  .ta-toolchips-verb { flex-shrink: 0; font-weight: var(--ta-weight-strong, 600); color: rgb(var(--ta-text)); white-space: nowrap; }
   .ta-toolchips-target {
     min-width: 0;
     padding: 0.0625rem 0.375rem;
@@ -217,14 +217,14 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     font-family: var(--ta-font-mono);
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
     background: rgb(var(--ta-elevated) / 0.7);
     border-radius: var(--ta-radius-sm);
   }
-  .ta-toolchips-failed { flex-shrink: 0; font-size: 0.75rem; color: rgb(var(--ta-danger)); }
+  .ta-toolchips-failed { flex-shrink: 0; font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-danger)); }
 
-  .ta-toolchips-stats { display: inline-flex; flex-shrink: 0; gap: 0.375rem; font-family: var(--ta-font-mono); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  .ta-toolchips-stats { display: inline-flex; flex-shrink: 0; gap: 0.375rem; font-family: var(--ta-font-mono); font-size: var(--ta-text-xs, 0.75rem); font-variant-numeric: tabular-nums; }
   .ta-toolchips-added { color: rgb(var(--ta-success)); }
   .ta-toolchips-removed { color: rgb(var(--ta-danger)); }
 

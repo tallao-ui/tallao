@@ -140,7 +140,7 @@
   .ta-popover-title {
     margin: 0 0 0.5rem;
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
   }
 
   @keyframes ta-popover-enter {

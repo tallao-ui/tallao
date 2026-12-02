@@ -77,15 +77,15 @@
 
 <style>
   .ta-versus { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; color: rgb(var(--ta-text)); }
-  .ta-versus-title { margin: 0; font-size: 0.875rem; font-weight: 600; }
+  .ta-versus-title { margin: 0; font-size: 0.875rem; font-weight: var(--ta-weight-strong, 600); }
 
   .ta-versus-sides { display: flex; justify-content: space-between; gap: 1rem; }
   .ta-versus-side { display: flex; flex-direction: column; min-width: 0; margin: 0; font-size: 0.8125rem; }
   .ta-versus-side--right { align-items: flex-end; text-align: right; }
   .ta-versus-label { color: rgb(var(--ta-text-dim)); overflow-wrap: anywhere; }
   .ta-versus-value { font-size: 1.125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .ta-versus-side--lead .ta-versus-value { font-weight: 800; }
-  .ta-versus-share { font-size: 0.75rem; font-weight: 500; color: rgb(var(--ta-text-dim)); }
+  .ta-versus-side--lead .ta-versus-value { font-weight: var(--ta-weight-bold, 800); }
+  .ta-versus-share { font-size: var(--ta-text-xs, 0.75rem); font-weight: 500; color: rgb(var(--ta-text-dim)); }
 
   .ta-versus-bar { display: flex; gap: 2px; height: 0.75rem; }
   .ta-versus-segment { min-width: 3px; background: var(--ta-versus-color); }

@@ -133,12 +133,12 @@
 
 <style>
   .ta-heatmap { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; color: rgb(var(--ta-text)); --ta-heatmap-ink: var(--ta-heatmap-color, rgb(var(--ta-series-1))); }
-  .ta-heatmap-title { font-size: 0.875rem; font-weight: 600; }
+  .ta-heatmap-title { font-size: 0.875rem; font-weight: var(--ta-weight-strong, 600); }
   .ta-heatmap-empty { margin: 0; padding: 2rem 1rem; text-align: center; font-size: 0.8125rem; color: rgb(var(--ta-text-dim)); border: 1px dashed rgb(var(--ta-border)); border-radius: var(--ta-radius); }
 
   .ta-heatmap-scroll { overflow-x: auto; max-width: 100%; border-radius: var(--ta-radius-sm); outline: none; }
   .ta-heatmap-scroll:focus-visible { box-shadow: 0 0 0 2px rgb(var(--ta-accent) / 0.6); }
-  .ta-heatmap-table { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  .ta-heatmap-table { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: var(--ta-text-xs, 0.75rem); font-variant-numeric: tabular-nums; }
   .ta-heatmap-table th { padding: 0.25rem 0.375rem; font-weight: 500; color: rgb(var(--ta-text-dim)); white-space: nowrap; text-align: center; }
   .ta-heatmap-table tbody th { position: sticky; left: 0; z-index: 1; text-align: left; color: rgb(var(--ta-text)); background: var(--ta-heatmap-sticky-bg, rgb(var(--ta-bg))); }
   .ta-heatmap-table th.ta-heatmap-corner { text-align: left; }
@@ -153,7 +153,7 @@
   }
   .ta-heatmap-cell--none { color: rgb(var(--ta-text-dim)); background: rgb(var(--ta-elevated) / 0.4); }
 
-  .ta-heatmap-scale { display: flex; align-items: center; gap: 2px; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); font-variant-numeric: tabular-nums; }
+  .ta-heatmap-scale { display: flex; align-items: center; gap: 2px; font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); font-variant-numeric: tabular-nums; }
   .ta-heatmap-scale > span:first-child { margin-right: 0.375rem; }
   .ta-heatmap-scale > span:last-child { margin-left: 0.375rem; }
   .ta-heatmap-step { width: 1.25rem; height: 0.5rem; border-radius: 2px; background: color-mix(in srgb, var(--ta-heatmap-ink) calc(var(--ta-heat) * 100%), transparent); }

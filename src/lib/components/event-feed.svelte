@@ -158,14 +158,14 @@
     overflow-wrap: anywhere;
   }
   .ta-feed-detail {
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
     overflow-wrap: anywhere;
   }
   .ta-feed-time {
     flex: none;
     font-family: var(--ta-font-mono);
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
     white-space: nowrap;
     margin-top: 0.1875rem;

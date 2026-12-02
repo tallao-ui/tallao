@@ -42,13 +42,13 @@
   }
 
   .ta-stat-label {
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
 
   .ta-stat-value {
     font-size: 1.375rem;
-    font-weight: 700;
+    font-weight: var(--ta-weight-bold, 700);
     font-variant-numeric: tabular-nums;
     color: rgb(var(--ta-text));
     overflow: hidden;
