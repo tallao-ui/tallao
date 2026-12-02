@@ -19,6 +19,7 @@
     shimmer,
     slide,
     stagger,
+    tilt,
     viewTransition,
     impact,
     themeTransition,
@@ -163,6 +164,21 @@
     </div>
     <div class="motion-stage motion-stage--top">
       <Tabs ariaLabel="Motion tabs" panels={false} bind:value={tab} items={[{ id: "overview", label: "Overview" }, { id: "matches", label: "Matches" }, { id: "builds", label: "Builds" }]} />
+    </div>
+  </article>
+
+  <article class="motion-card">
+    <div class="motion-head">
+      <div>
+        <h3>tilt</h3>
+        <p>The card leans to the pointer; its layers drift by depth</p>
+      </div>
+    </div>
+    <div class="motion-stage">
+      <div class="motion-tilt" {@attach tilt()}>
+        <span class="motion-tilt-layer" style="--depth: 2">Glass</span>
+        <span class="motion-tilt-layer motion-tilt-layer--far" style="--depth: 0.8">Depth</span>
+      </div>
     </div>
   </article>
 
@@ -339,6 +355,10 @@
 
   .motion-figure { font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 
+  .motion-tilt { position: relative; display: grid; place-items: center; width: 10rem; height: 6rem; border: 1px solid rgb(var(--ta-border)); border-radius: var(--ta-radius-lg); background: linear-gradient(135deg, rgb(var(--ta-elevated)), rgb(var(--ta-surface))); transition: transform var(--ta-duration-slow) var(--ta-ease-out); }
+  .motion-tilt:global(.ta-tilting) { transform: perspective(600px) rotateY(calc(var(--ta-tilt-x) * 10deg)) rotateX(calc(var(--ta-tilt-y) * -8deg)); }
+  .motion-tilt-layer { translate: calc(var(--ta-tilt-x, 0) * var(--depth) * -8px) calc(var(--ta-tilt-y, 0) * var(--depth) * -6px); transition: translate var(--ta-duration-slow) var(--ta-ease-out); font-weight: 600; }
+  .motion-tilt-layer--far { position: absolute; right: 0.75rem; bottom: 0.5rem; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); }
   .motion-skeleton { position: relative; height: 0.875rem; overflow: hidden; background-color: rgb(var(--ta-elevated)); border-radius: var(--ta-radius-sm); }
   .motion-skeleton--short { width: 60%; }
 

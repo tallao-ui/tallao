@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **`tilt()`** (new, `tallao/motion`): depth under the pointer. As a mouse or pen moves over the
+  element (or anywhere in the window, `area: "window"`), it sets `--ta-tilt-x` and `--ta-tilt-y`
+  from -1 to 1 and the class `ta-tilting`; the CSS decides what they move (a card that leans, layers
+  with a `--depth` that drift, a light that follows). Touch is ignored, it writes once a frame,
+  leaving resets to 0, and under reduced motion nothing is set. In the Motion demo.
 - **Field: the control is named by the label text alone.** Field wraps its control in a
   `<label>`, and a wrapping label lends the control all of its text: Chrome named a PasswordInput
   "Password Show password" and an Input next to a Button "Name Save". Field now gives the label
