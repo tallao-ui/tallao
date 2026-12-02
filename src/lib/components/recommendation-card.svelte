@@ -154,7 +154,7 @@
     height: 1.375rem;
     color: color-mix(in srgb, rgb(var(--ta-accent)) 70%, rgb(var(--ta-text)));
   }
-  .ta-reco-title { flex: 1 1 auto; margin: 0; min-width: 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+  .ta-reco-title { flex: 1 1 auto; margin: 0; min-width: 0; font-size: 0.9375rem; font-weight: var(--ta-weight-strong, 600); line-height: 1.4; overflow-wrap: anywhere; }
   .ta-reco-close {
     position: relative;
     display: inline-flex;
@@ -178,10 +178,10 @@
 
   .ta-reco-label {
     margin: 0 0 0.25rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    letter-spacing: var(--ta-label-tracking, 0.04em);
+    text-transform: var(--ta-label-case, uppercase);
     color: rgb(var(--ta-text-dim));
   }
   .ta-reco-reasons ul { display: flex; flex-direction: column; gap: 0.25rem; margin: 0; padding: 0; list-style: none; font-size: 0.8125rem; }
@@ -198,7 +198,7 @@
   }
 
   .ta-reco-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 0.75rem; margin-top: 0.25rem; }
-  .ta-reco-confidence { display: inline-flex; align-items: center; gap: 0.4375rem; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); }
+  .ta-reco-confidence { display: inline-flex; align-items: center; gap: 0.4375rem; font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); }
   .ta-reco-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 0.75rem; }
   .ta-reco-bar { width: 3px; border-radius: 1px; background: rgb(var(--ta-muted)); }
   .ta-reco-bar:nth-child(1) { height: 45%; }

@@ -193,7 +193,7 @@
 
   .ta-sankey-label {
     fill: rgb(var(--ta-text));
-    font-size: 12px;
+    font-size: var(--ta-text-xs, 12px);
     font-weight: 500;
     paint-order: stroke;
     stroke: rgb(var(--ta-bg) / 0.8);
@@ -202,7 +202,7 @@
     pointer-events: none;
   }
   .ta-sankey-value { fill: rgb(var(--ta-text-dim)); font-weight: 400; font-variant-numeric: tabular-nums; }
-  .ta-sankey-note { margin: 0; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); }
+  .ta-sankey-note { margin: 0; font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); }
 
   /* A finger gets a wider strip around each node (the bar itself is 12px). */
   @media (pointer: coarse) {

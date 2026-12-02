@@ -407,7 +407,7 @@
     align-items: center;
     gap: 0.25rem;
     padding: 0.125rem 0.25rem 0.125rem 0.5rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text));
     background: rgb(var(--ta-elevated));
     border-radius: 9999px;
@@ -500,7 +500,7 @@
   }
 
   .ta-combobox-option[aria-selected="true"] {
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-accent-hover));
   }
 

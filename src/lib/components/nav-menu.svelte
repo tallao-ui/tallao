@@ -261,10 +261,10 @@
   .ta-navmenu-title {
     margin: 0 0 0.25rem;
     padding: 0 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    letter-spacing: var(--ta-label-tracking, 0.04em);
+    text-transform: var(--ta-label-case, uppercase);
     color: rgb(var(--ta-text-dim));
   }
 
@@ -303,14 +303,14 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
 
   .ta-navmenu-tag {
     padding: 0 0.375rem;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
     line-height: 1.25rem;
     color: rgb(var(--ta-text-dim));
     background: rgb(var(--ta-elevated));

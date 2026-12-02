@@ -160,7 +160,7 @@
 
   .ta-steps-title {
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-text));
   }
   .ta-steps-step--pending .ta-steps-title,
@@ -173,16 +173,16 @@
   }
 
   .ta-steps-description {
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
 
   .ta-steps-status {
     flex-shrink: 0;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    text-transform: var(--ta-label-case, uppercase);
+    letter-spacing: var(--ta-label-tracking, 0.05em);
     color: rgb(var(--ta-text-dim));
     padding-top: 0.1875rem;
   }

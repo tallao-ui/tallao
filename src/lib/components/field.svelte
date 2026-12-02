@@ -118,7 +118,7 @@
   }
 
   .ta-field-label {
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     font-weight: 500;
     color: rgb(var(--ta-text-dim));
   }
@@ -128,12 +128,12 @@
   }
 
   .ta-field-hint {
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
 
   .ta-field-error {
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-danger));
   }
 

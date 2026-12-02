@@ -120,7 +120,7 @@
 
   .ta-code-filename {
     font-family: var(--ta-font-mono);
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text));
     min-width: 0;
     overflow: hidden;
@@ -129,10 +129,10 @@
   }
 
   .ta-code-language {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    text-transform: var(--ta-label-case, uppercase);
+    letter-spacing: var(--ta-label-tracking, 0.05em);
     color: rgb(var(--ta-text-dim));
   }
 
@@ -149,7 +149,7 @@
     gap: 0.375rem;
     padding: 0.25rem 0.5rem;
     font: inherit;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
     background: none;
     border: none;

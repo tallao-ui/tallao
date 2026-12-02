@@ -42,6 +42,15 @@
   --ta-font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --ta-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
 
+  /* Type voice (optional, not declared here). Each component reads these with its own
+     current value as the fallback, so leaving them unset changes nothing. A calmer
+     product UI sets, for example:
+       --ta-weight-strong: 500;  replaces 600 (titles, active items, buttons)
+       --ta-weight-bold: 500;    replaces 700/800 (figures and values: size carries them)
+       --ta-label-case: none;    the small labels drawn in capitals (table headers, menu
+       --ta-label-tracking: 0;   labels, eyebrows) become sentence case, untracked
+       --ta-text-xs: 0.8125rem;  the smallest text (badges, hints, axis labels): 13px */
+
   /* Layout: height of BottomNav (without the safe area), for the page's bottom padding:
        padding-bottom: calc(var(--ta-bottom-nav-height) + env(safe-area-inset-bottom)); */
   --ta-bottom-nav-height: 3.75rem;

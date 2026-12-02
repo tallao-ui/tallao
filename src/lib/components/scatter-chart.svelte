@@ -234,8 +234,8 @@
 </ChartFigure>
 
 <style>
-  .ta-scatter-axis { font-weight: 600; }
-  .ta-scatter-label { fill: rgb(var(--ta-text)); font-size: 12px; paint-order: stroke; stroke: rgb(var(--ta-bg) / 0.85); stroke-width: 3px; stroke-linejoin: round; }
+  .ta-scatter-axis { font-weight: var(--ta-weight-strong, 600); }
+  .ta-scatter-label { fill: rgb(var(--ta-text)); font-size: var(--ta-text-xs, 12px); paint-order: stroke; stroke: rgb(var(--ta-bg) / 0.85); stroke-width: 3px; stroke-linejoin: round; }
   .ta-scatter-dim { opacity: 0.45; }
 
   @media (pointer: coarse) {
