@@ -7,6 +7,7 @@
     <ThemeToggle />                                   remembered as "tallao-theme"
     <ThemeToggle storageKey="my-app-theme" transition="ink" bind:theme />
     <ThemeToggle storageKey={null} transition="none" />   remembers nothing, no reveal
+    <ThemeToggle transition="pour" />                 the new theme pours out of the button
 
   - A plain button whose name says what it does ("Switch to light theme"); the icon shows the
     theme it switches to (sun, moon). The name comes from the kit's labels or the props.
@@ -14,6 +15,9 @@
     default). On the server it renders for `theme` (default "dark"). To avoid a flash of the wrong
     theme on load, set the attribute before paint with an inline script in your page's <head>:
     `document.documentElement.dataset.tallaoTheme = localStorage.getItem("tallao-theme") ?? "dark"`.
+  - `transition`: "circle" (default), "ink", "fade", "pour" (a liquid blob with a wobbling edge
+    that spreads from the button and runs downward; without pseudo-element animations it is the
+    circle) or "none".
   - Reduced motion (or no View Transitions) switches at once.
 -->
 <script lang="ts" module>

@@ -127,7 +127,7 @@ Requires Svelte 5.29 or later.
 | Funnel | steps of a sequence as an ordered list: value, share of the first step and share of the previous one in text, bars centred or left-aligned |
 | BarList | a ranking ("top 10"): label, bar and value per row, numbered with `ranked`, links with `href`, `limit` |
 | Sparkline | a trend the size of a word (line, area or columns), an image named with the trend in words |
-| DotMatrix | a trend as columns of dots, like an instrument's LED columns: each lit to where it falls between the period's quietest and busiest value, the latest with a brighter cap; an image named by a sentence |
+| DotMatrix | a trend as columns of dots, like an instrument's LED columns: each lit to where it falls between the period's quietest and busiest value, the latest with a brighter cap; an image named by a sentence; `scrub` adds a column cursor (pointer and arrow keys) with a tooltip and `onscrub`, as a slider |
 | StatusLight | a lamp and a word inline, quiet when all is well and loud when not: a steady dot (`ok`), an amber triangle (`warn`), a red diamond (`down`), a breathing red dot (`live`), a hollow ring (`unknown`); the word from the labels or the children |
 | KpiCard | a headline figure: value and unit, the change with its direction (▲ ▼) and its meaning (`goodWhen="down"` when falling is good; good and bad differ by shape and are spelled out for screen readers), an optional sparkline and progress to a `target` |
 | Gauge | a value inside a range as a half dial or a ring (`role="meter"`), with an optional `target` tick |
@@ -167,6 +167,32 @@ Requires Svelte 5.29 or later.
 | RecommendationCard · InsightCard | a suggestion with its reasons, a confidence in bars and words and one primary action; and something noticed in the data: a sentence, the figure with its change and sparkline (a KpiCard without its frame) and a link |
 | Steps · SuggestionChips · CodeBlock · Sources · UsageMeter | an agent's plan step by step, single-use suggestions, code with a copy button, cited sources and quota usage |
 | FlowNode | one editable step of a flow you build or watch run (a bot command, a workflow): number, tinted icon, detail, actions, and run states in words |
+| ColorPicker | a hex colour (bindable) from a saturation/brightness area, a hue slider, optional opacity, a hex field and preset swatches; APG sliders with Shift steps; submits with `name`; inline or in a Popover (`inline={false}`) |
+| EmojiPicker | an inline emoji panel: search, category tabs, an APG grid with a roving tabindex, recently used (bindable), custom image emoji; an optional `trigger` opens it in a Popover |
+| TemplateTextarea | a textarea that autocompletes `{variables}`: the trigger opens a listbox (aria-activedescendant), Enter or Tab inserts `{name}` |
+| PasswordStrength | a password meter (`role="meter"`) scoring 0–4 with a written verdict and short hints; `estimatePassword` is exported |
+| WheelPicker · TimeWheel · DateWheel | an iOS-style scroll wheel (APG spinbutton, scroll-snap, a 3D cylinder), and time and date wheels built on it; `name` submits them in forms |
+| HoldToConfirm | a button that acts only when held (pointer, Space or Enter) for `duration`: the fill drains if released early; `tone="danger"`, a hint read as its description, an `icon` that shakes on start; the fill steps under reduced motion |
+| SlideToConfirm | a handle to drag to the end of a track (`role="slider"`: arrows, End completes, Home resets); completes by itself past `threshold`, springs back short of it; `resetAfter`, `disabled`, `handle` snippet |
+| InlineConfirm | a button that turns in place into "Are you sure? [Confirm] [Cancel]": focus on Cancel, Escape or leaving reverts, focus returns to the button |
+| RadialMenu | a round trigger that fans `items` out in an arc (`radius`, `spread`, `startAngle`, `stagger`), each with its label written; an APG menu (arrows go round the circle, Escape returns focus) in the top layer |
+| HoverCard | a rich preview card on hover (after `delay`) or focus, kept open while the pointer or focus is on it, Escape closes it (WCAG 1.4.13); trigger snippet as in Popover |
+| AvatarGroup | overlapping Avatars as a list: at most `max` faces and a "+N" chip read with the full count (`total`); sizes and shapes, optional name `tooltip` |
+| SwipeDeck | a pile of cards to decide one by one: drag the top card left or right, or use the always visible decision buttons or ← →; undo, an announcement per decision and an empty state |
+| DynamicIsland | a pill for a top bar that morphs (spring) between a dot + short text or timer and an expanded panel (progress, actions); a disclosure with Escape, a polite announcement for new activities, a queue that cycles only at the "full" motion level with a Next button |
+| HubDiagram | a hub with spokes to nodes (icon, label, status in words and glyph) and packets of light along the spokes: `pulse(nodeId, "in" \| "out")` via bind:this or a `packets` prop, optional `ambient` round; nodes are buttons with `onselect`; an HTML list over an aria-hidden SVG |
+| SegmentCountdown | a countdown to `until` in segments of days, hours, minutes and seconds with rolling digits; a `role="timer"` sentence that changes at most once a minute, a polite "Time is up" and `onend`; the server renders the remaining time once (`now`) |
+| WorldClock | local times of several IANA zones via Intl, day or night in words, the offset from the viewer (after mount), optional analogue faces; updates on the minute while visible; `now` for SSR |
+| DotGlobe | a turning sphere of dots drawing the land from a built-in 4° mask, with `points` sized by value, great-circle `arcs` that grow in and carry pulses, and a `hub`; `speed`, `tilt`, `density`, `dotShape`, drag with inertia; with `label` a focusable `role="img"` turned by the arrow keys, with a hidden list of points and arcs; a dotted disc on the server |
+| ThinkingOrb | a breathing 3D dot sphere for an assistant: `state` idle / thinking / speaking (ripples with `level` 0–1) / listening, leaning toward the pointer; `aria-hidden`, with an optional polite `status` (or `announce`) |
+| ParticleField | dots that fill their positioned parent, scatter from the pointer and spring back, morph into a `shape` (sphere, ring, grid, or `text`), and send a shockwave on press; `aria-hidden`, lets clicks through |
+| AsciiWake | a turning cube, torus or sphere drawn in glyphs (`glyphs`: classic, blocks, dots, binary); the pointer leaves a wake, a press sends a ring; `aria-hidden` |
+| Metaballs | merging blobs traced with marching squares; `loading` makes it a `role="status"` loader with `label`, otherwise decoration; an SVG blur-and-contrast stand-in on the server |
+| EdgeLight | a wrapper whose border glows toward the pointer (a masked conic and radial ring); `color` (a token or an rgb triplet), `intensity`, `radius`; a static edge on touch, at "calm" and under reduced motion |
+| TiltCard | a card that tilts in 3D toward a fine pointer, with a glare; `max`, `glare`, `perspective`; flat under reduced motion and while focus is inside |
+| GlassBubble | a draggable round lens that magnifies and refracts the content it wraps, with a coloured rim fringe; an SVG backdrop filter in Chromium, a scaled inert copy elsewhere; `x`/`y` bindable, `size`, `zoom`, `refraction`, `mirror` |
+| Grain | a film-grain overlay (inline SVG feTurbulence), aria-hidden and inert to the pointer; `opacity`, `scale`, `blend`, `animated` (ambient); also the `.ta-grain` class in `tallao/base.css` |
+| Confetti | `<Confetti fire={…}>` around `confetti()` from `tallao/motion`: a canvas burst from the wrapped element whenever `fire` changes; nothing under reduced motion |
 | GameMap (`tallao/map`) | Leaflet with the kit's theme |
 | CodeEditor (`tallao/code`) | CodeMirror 6 with the kit's theme (Markdown, JSON, JS/TS); before it loads, and without JavaScript, it is a `<textarea>` submitted with the form |
 
@@ -189,7 +215,7 @@ Requires Svelte 5.29 or later.
 | --- | --- |
 | Svelte transitions | `fade`, `rise`, `scaleIn` (overlays), `slide` (sheets), `collapse` (height auto), `stagger(i)` for a list, `crossfade()` for an item that changes place |
 | Attachments | `press()`, `shimmer()`, `drawCheck()` (a stroke that draws itself), `rollNumber(value)`, `tabIndicator(active)`, `impact()` (an anime impact frame on a confirm) |
-| Functions | `shake(node)`, `viewTransition(update)`, `themeTransition(update, { from, style, duration })`, `playImpact(el)`, `prefersReducedMotion()` |
+| Functions | `shake(node)`, `viewTransition(update)`, `depthTransition(update, { direction, duration })` (pages that fly back and forward in 3D), `themeTransition(update, { from, style, duration })` (`circle`, `ink`, `pour`, `fade`), `confetti(options)`, `playImpact(el)`, `prefersReducedMotion()` |
 | Motion level | `motionLevel()`, `setMotionLevel("full" \| "calm" \| "reduce" \| null)`, `ambientMotion()`, and `motion.level` / `motion.ambient` (reactive) |
 
 `themeTransition` switches the theme inside a View Transition revealed from the click: a clean
@@ -222,6 +248,25 @@ on `motion.ambient`. Keeping the choice is the app's: set the attribute before t
 </script>
 <MenuItem checkType="radio" checked={motion.level === "calm"} onclick={() => motion.set("calm")}>Calm</MenuItem>
 ```
+
+### Sound
+
+`tallao/sound` synthesises a dozen interface sounds with WebAudio (no audio files): `tick`,
+`click`, `toggleOn`, `toggleOff`, `success`, `error`, `notify`, `open`, `close`, `hover`, `type`,
+`whoosh`. Sound is **off** until the app calls `setSoundEnabled(true)` from a setting the person
+chooses; the AudioContext starts on the first sound after a user gesture.
+
+```svelte
+<script>
+  import { play, sound, setSoundEnabled } from "tallao/sound";
+</script>
+
+<Switch onchange={(on) => play(on ? "toggleOn" : "toggleOff")} />
+<button {@attach sound("click")}>Save</button>
+```
+
+`setVolume(0–1)`, `soundEnabled()`, `soundSettings` (bindable) and `setRespectReducedMotion(true)`
+(mute it too when reduced motion is on) complete it.
 
 ## An instrument panel
 
