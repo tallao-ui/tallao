@@ -98,7 +98,7 @@
     gap: 0.75rem;
     min-height: 2rem;
     padding: 0 0.75rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
     background: rgb(var(--ta-float, var(--ta-surface)) / var(--ta-float-alpha, 1));
     -webkit-backdrop-filter: blur(var(--ta-float-blur, 0px));
@@ -151,7 +151,7 @@
   .ta-statusbar-entry--warn .ta-statusbar-label,
   .ta-statusbar-entry--down .ta-statusbar-label {
     color: rgb(var(--ta-statusbar-tone));
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
   }
   .ta-statusbar-value {
     font-variant-numeric: tabular-nums;

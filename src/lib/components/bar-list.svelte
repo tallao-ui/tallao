@@ -105,7 +105,7 @@
 
 <style>
   .ta-barlist { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; color: rgb(var(--ta-text)); }
-  .ta-barlist-title { margin: 0; font-size: 0.875rem; font-weight: 600; }
+  .ta-barlist-title { margin: 0; font-size: 0.875rem; font-weight: var(--ta-weight-strong, 600); }
   .ta-barlist-empty { margin: 0; padding: 1.5rem 1rem; text-align: center; font-size: 0.8125rem; color: rgb(var(--ta-text-dim)); border: 1px dashed rgb(var(--ta-border)); border-radius: var(--ta-radius); }
 
   .ta-barlist-rows { display: flex; flex-direction: column; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
@@ -114,15 +114,15 @@
   .ta-barlist-fill { position: absolute; inset: 0 auto 0 0; min-width: 2px; border-radius: var(--ta-radius-sm); background: var(--ta-barlist-color, rgb(var(--ta-series-1))); opacity: 0.28; }
   /* Segments of 5px with 2px gaps; a little more opaque, since the gaps take a share of the colour. */
   .ta-barlist--segmented .ta-barlist-fill { opacity: 0.34; -webkit-mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 7px); mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 7px); }
-  .ta-barlist-rank { position: relative; flex-shrink: 0; min-width: 1.125rem; font-size: 0.75rem; font-variant-numeric: tabular-nums; color: rgb(var(--ta-text-dim)); }
+  .ta-barlist-rank { position: relative; flex-shrink: 0; min-width: 1.125rem; font-size: var(--ta-text-xs, 0.75rem); font-variant-numeric: tabular-nums; color: rgb(var(--ta-text-dim)); }
   .ta-barlist-text { position: relative; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
   .ta-barlist-label,
   .ta-barlist-link { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: inherit; }
   .ta-barlist-link { text-decoration: underline; text-decoration-color: rgb(var(--ta-muted)); text-underline-offset: 2px; }
   .ta-barlist-link:hover { text-decoration-color: currentColor; }
   .ta-barlist-link:focus-visible { outline: 2px solid rgb(var(--ta-accent) / 0.6); outline-offset: 2px; border-radius: 2px; }
-  .ta-barlist-note { font-size: 0.75rem; color: rgb(var(--ta-text-dim)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ta-barlist-value { flex-shrink: 0; min-width: 2.5rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ta-barlist-note { font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ta-barlist-value { flex-shrink: 0; min-width: 2.5rem; text-align: right; font-weight: var(--ta-weight-strong, 600); font-variant-numeric: tabular-nums; }
 
   @media (pointer: coarse) {
     .ta-barlist-main { min-height: 2.75rem; }

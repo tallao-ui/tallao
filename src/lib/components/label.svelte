@@ -48,7 +48,7 @@
 <style>
   .ta-label {
     display: inline-block;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     font-weight: 500;
     color: rgb(var(--ta-text-dim));
   }

@@ -97,7 +97,7 @@
 
 <style>
   .ta-chart { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; color: rgb(var(--ta-text)); }
-  .ta-chart-title { font-size: 0.875rem; font-weight: 600; }
+  .ta-chart-title { font-size: 0.875rem; font-weight: var(--ta-weight-strong, 600); }
 
   .ta-chart-empty {
     margin: 0;
@@ -117,7 +117,7 @@
   .ta-chart :global(.ta-chart-grid) { stroke: rgb(var(--ta-border)); stroke-width: var(--ta-chart-grid-width, 1); stroke-dasharray: var(--ta-chart-grid-dash, none); shape-rendering: crispEdges; }
   .ta-chart :global(.ta-chart-base) { stroke: rgb(var(--ta-muted)); stroke-width: 1; shape-rendering: crispEdges; }
   .ta-chart :global(.ta-chart-ref) { stroke: rgb(var(--ta-subtle)); stroke-width: 1; stroke-dasharray: 4 3; }
-  .ta-chart :global(.ta-chart-axis) { fill: rgb(var(--ta-text-dim)); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .ta-chart :global(.ta-chart-axis) { fill: rgb(var(--ta-text-dim)); font-size: var(--ta-text-xs, 12px); font-variant-numeric: tabular-nums; }
   .ta-chart :global(.ta-chart-crosshair) { stroke: rgb(var(--ta-muted)); stroke-width: 1; }
   /* Ring in the surface color: the point stays readable even where it crosses another mark. */
   .ta-chart :global(.ta-chart-dot) { stroke: rgb(var(--ta-surface)); stroke-width: 2; }
@@ -131,7 +131,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text));
     background: rgb(var(--ta-surface));
     border: 1px solid rgb(var(--ta-border));
@@ -155,7 +155,7 @@
     min-width: 1.5rem;
     padding: 0.125rem 0;
     font: inherit;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     /* The accent pulled towards the text colour: readable on the dark and the light surface. */
     color: color-mix(in srgb, rgb(var(--ta-accent)) 65%, rgb(var(--ta-text)));
     background: none;

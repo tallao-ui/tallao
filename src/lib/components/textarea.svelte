@@ -63,7 +63,7 @@
     cursor: not-allowed;
   }
 
-  .ta-textarea--mono { font-family: var(--ta-font-mono); font-size: 0.75rem; line-height: 1.625; }
+  .ta-textarea--mono { font-family: var(--ta-font-mono); font-size: var(--ta-text-xs, 0.75rem); line-height: 1.625; }
 
   /* On touch screens: 16px so iOS does not zoom the page on focus, and 44px of height for the finger. */
   @media (pointer: coarse) {

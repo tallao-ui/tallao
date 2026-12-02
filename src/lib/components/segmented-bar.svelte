@@ -115,14 +115,14 @@
 
 <style>
   .ta-segbar { display: flex; flex-direction: column; gap: 0.625rem; min-width: 0; color: rgb(var(--ta-text)); }
-  .ta-segbar-title { margin: 0; font-size: 0.875rem; font-weight: 600; }
+  .ta-segbar-title { margin: 0; font-size: 0.875rem; font-weight: var(--ta-weight-strong, 600); }
   .ta-segbar-hidden {
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
     clip-path: inset(50%); white-space: nowrap; border: 0;
   }
 
   .ta-segbar-total { display: flex; align-items: baseline; gap: 0.5rem; margin: 0; }
-  .ta-segbar-figure { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .ta-segbar-figure { font-size: 1.75rem; font-weight: var(--ta-weight-strong, 600); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .ta-segbar-total-label { font-size: 0.8125rem; color: rgb(var(--ta-text-dim)); }
 
   .ta-segbar-bar { display: flex; gap: 2px; height: 0.75rem; }
@@ -148,8 +148,8 @@
   .ta-segbar-label { overflow-wrap: anywhere; }
   .ta-segbar-share, .ta-segbar-value, .ta-segbar-delta { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ta-segbar-share { color: rgb(var(--ta-text-dim)); text-align: right; }
-  .ta-segbar-value { min-width: 4.5rem; font-weight: 600; text-align: right; }
-  .ta-segbar-delta { min-width: 4.5rem; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); text-align: right; }
+  .ta-segbar-value { min-width: 4.5rem; font-weight: var(--ta-weight-strong, 600); text-align: right; }
+  .ta-segbar-delta { min-width: 4.5rem; font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); text-align: right; }
 
   @media (max-width: 30rem) {
     .ta-segbar-row { grid-template-columns: auto minmax(0, 1fr) auto auto; }

@@ -353,7 +353,7 @@
     margin: 0;
     overflow-wrap: anywhere;
     font-size: 1.125rem;
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-text));
   }
 

@@ -176,10 +176,10 @@
     position: absolute;
     bottom: 0.75rem;
     padding: 0.25rem 0.625rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-bold, 700);
+    letter-spacing: var(--ta-label-tracking, 0.06em);
+    text-transform: var(--ta-label-case, uppercase);
     color: rgb(var(--ta-text));
     background: rgb(var(--ta-surface) / 0.8);
     border: 1px solid rgb(var(--ta-border));

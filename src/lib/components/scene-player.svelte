@@ -397,8 +397,8 @@
     place-items: center;
     width: 1.25rem;
     height: 1.25rem;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
     border-radius: 999px;
     background: rgb(var(--ta-border));
   }
