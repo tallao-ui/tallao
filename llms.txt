@@ -2813,7 +2813,8 @@ Props:
 - `label?: string` — What the number is, read before it ("Players online").
 - `locale?: string`
 - `format?: Intl.NumberFormatOptions` — Options for `Intl.NumberFormat` (grouping, decimals, currency…).
-- `size?: "sm" | "md" | "lg"`
+- `size?: "sm" | "md" | "lg" | "inherit"`
+- `rollIn?: boolean` — The wheels roll up from 0 when it first appears.
 - `class?: string`
 
 ### CardStack

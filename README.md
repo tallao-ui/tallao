@@ -139,7 +139,7 @@ Requires Svelte 5.29 or later.
 | SankeyChart | where a quantity comes from and where it goes: nodes in columns joined by ribbons as thick as the flow, laid out without a library (columns by longest path, order by the barycentre heuristic, proportional heights); names and totals in text, a node's flows highlighted on hover or focus, the "Show data" table; readable for about 5–25 nodes |
 | CalendarHeatmap | activity by day as a calendar: weeks as columns, weekdays as rows, months named over their weeks, a shade per day; a real table whose cells say the date and the value, in a scrolling region with the weekdays fixed |
 | CardStack | a deck looked at one card at a time: flick the top card away with the pointer, or use the buttons and ← → Home End; the position is announced, the cards behind are inert |
-| RollingCounter | a number whose digits roll, each on its own wheel, to the new value; the server renders the final value and screen readers get plain text |
+| RollingCounter | a number whose digits roll, each on its own wheel, to the new value; the server renders the final value and screen readers get plain text; `rollIn` rolls up from 0 when it first appears, `size="inherit"` takes the type of where it sits |
 | ChartLegend | the legend the charts draw, on its own: mark, label and value per entry |
 | SchemaForm | a form built from a JSON Schema: validates on submit, focuses the first error, works as the `<form>` of a SvelteKit action; lists of strings or numbers are TagInputs (`items.pattern`) and lists of objects are groups with Add and Remove (`minItems` / `maxItems`) |
 | Popover | a non-modal panel anchored to its trigger |
