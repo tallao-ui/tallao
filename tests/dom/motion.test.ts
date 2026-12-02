@@ -10,12 +10,15 @@ import {
   DURATION,
   drawCheck,
   EASE,
+  ambientMotion,
   fade,
+  motionLevel,
   prefersReducedMotion,
   press,
   rise,
   rollNumber,
   scaleIn,
+  setMotionLevel,
   shake,
   shimmer,
   slide,
@@ -26,6 +29,7 @@ import {
 
 import { axeViolations } from "../axe";
 import Motion from "../fixtures/Motion.svelte";
+import MotionLevel from "../fixtures/MotionLevel.svelte";
 
 /** The system's "reduce motion", as the browser reports it. */
 function systemReduces(reduce: boolean) {
@@ -66,6 +70,70 @@ describe("the reduced motion switch", () => {
     expect(reduced).toContain("--ta-duration-slow: 0.01ms");
     for (const kind of ["enter", "exit", "move"]) expect(reduced).toContain(`--ta-duration-${kind}: 0.01ms`);
     expect(css).toMatch(/:root\[data-tallao-motion="reduce"\] \{[\s\S]*?--ta-motion: 0;/);
+  });
+});
+
+describe("the motion level", () => {
+  it("is full, calm or reduce; the app's attribute wins over the system, an unknown value does not", () => {
+    systemReduces(false);
+    expect(motionLevel()).toBe("full");
+    systemReduces(true);
+    expect(motionLevel()).toBe("reduce");
+    setMotionLevel("calm");
+    expect(document.documentElement.dataset.tallaoMotion).toBe("calm");
+    expect(motionLevel()).toBe("calm");
+    document.documentElement.dataset.tallaoMotion = "sideways";
+    expect(motionLevel()).toBe("reduce");
+    setMotionLevel(null);
+    expect(document.documentElement.dataset.tallaoMotion).toBeUndefined();
+  });
+
+  it("calm keeps the transitions and stills only ambient loops", () => {
+    systemReduces(true);
+    setMotionLevel("calm");
+    expect(prefersReducedMotion()).toBe(false);
+    expect(ambientMotion()).toBe(false);
+    expect(fade(document.createElement("div")).duration).toBeGreaterThan(0);
+    setMotionLevel("full");
+    expect(ambientMotion()).toBe(true);
+    setMotionLevel("reduce");
+    expect(ambientMotion()).toBe(false);
+    expect(prefersReducedMotion()).toBe(true);
+  });
+
+  it("calm keeps the duration tokens even when the system asks for reduced motion", () => {
+    const css = fs.readFileSync("src/lib/tokens.css", "utf8");
+    expect(css).toContain(':root:not([data-tallao-motion="full"], [data-tallao-motion="calm"])');
+  });
+
+  it("motion.level and motion.ambient follow the attribute, whoever sets it", async () => {
+    systemReduces(false);
+    render(MotionLevel);
+    expect(screen.getByTestId("level").textContent).toBe("full");
+    expect(screen.getByTestId("ambient").textContent).toBe("true");
+    setMotionLevel("calm");
+    await vi.waitFor(() => expect(screen.getByTestId("level").textContent).toBe("calm"));
+    expect(screen.getByTestId("ambient").textContent).toBe("false");
+    document.documentElement.dataset.tallaoMotion = "reduce";
+    await vi.waitFor(() => expect(screen.getByTestId("level").textContent).toBe("reduce"));
+  });
+
+  it("every ambient loop in the kit stands still at calm, and so does an app's .ta-ambient", () => {
+    const ambient: Record<string, string> = {
+      badge: ".ta-badge-dot--pulse::after",
+      beam: ".ta-beam-pulse",
+      button: ".ta-btn--aurora",
+      "floating-scene": ".ta-scene-tile",
+      sidebar: ".ta-sidebar-badge--pulse .ta-sidebar-dot::after",
+      "status-bar": ".ta-statusbar-live::after",
+      "sync-status": ".ta-sync-live-dot",
+    };
+    for (const [file, selector] of Object.entries(ambient)) {
+      const css = fs.readFileSync(`src/lib/components/${file}.svelte`, "utf8");
+      expect(css, file).toContain(`:global([data-tallao-motion="calm"]) ${selector}`);
+    }
+    const base = fs.readFileSync("src/lib/base.css", "utf8");
+    expect(base).toMatch(/:root\[data-tallao-motion="calm"\] \.ta-ambient,[\s\S]*?animation: none !important;/);
   });
 });
 
@@ -359,6 +427,24 @@ describe("RollingCounter", () => {
     expect(after[4]).toBe(units);
     expect(units.style.transform).toBe("translateY(-30%)");
     expect(counter.querySelector(".ta-roll-text")!.textContent).toBe("Players online: 12,503");
+  });
+
+  it("staggers the wheels from the right (by place, separators included) through one custom property", () => {
+    render(Motion, { value: 1249 });
+    const strips = [...screen.getByTestId("counter").querySelectorAll<HTMLElement>(".ta-roll-strip")];
+    expect(strips.map((s) => s.style.getPropertyValue("--ta-roll-delay"))).toEqual(["100ms", "50ms", "25ms", "0ms"]);
+  });
+
+  it("rolls in from 0 with `rollIn` and takes the type of where it sits with size inherit", () => {
+    render(Motion);
+    const counter = screen.getByTestId("roll-in");
+    expect(counter.classList.contains("ta-roll--in")).toBe(true);
+    expect(counter.classList.contains("ta-roll--inherit")).toBe(true);
+    // The markup is still the final value: the roll is only a CSS animation.
+    expect(counter.querySelector(".ta-roll-text")!.textContent).toBe("8,420");
+    const strips = [...counter.querySelectorAll<HTMLElement>(".ta-roll-strip")];
+    expect(strips.map((s) => s.style.transform)).toEqual(["translateY(-80%)", "translateY(-40%)", "translateY(-20%)", "translateY(0%)"]);
+    expect(screen.getByTestId("counter").classList.contains("ta-roll--in")).toBe(false);
   });
 });
 

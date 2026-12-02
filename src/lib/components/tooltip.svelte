@@ -93,15 +93,6 @@
 </div>
 
 <style>
-  .ta-tooltip { animation: ta-tooltip-enter var(--ta-duration-fast, 120ms) ease-out; }
-  @keyframes ta-tooltip-enter {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ta-tooltip { animation: none; }
-  }
-
   .ta-tooltip {
     position: fixed;
     inset: auto;
@@ -123,5 +114,30 @@
 
   .ta-tooltip--open {
     display: block;
+  }
+
+  /* Enter and exit. It fades in from @starting-style when it opens; when it closes, the browser
+     keeps it painted in the top layer (display and overlay, allow-discrete) while it fades out.
+     Reduced motion: no movement, and the duration tokens drop to nothing. */
+  .ta-tooltip {
+    transition:
+      opacity var(--ta-duration-fast, 120ms) var(--ta-ease-enter, ease-out),
+      transform var(--ta-duration-fast, 120ms) var(--ta-ease-enter, ease-out),
+      display var(--ta-duration-fast, 120ms) allow-discrete,
+      overlay var(--ta-duration-fast, 120ms) allow-discrete;
+  }
+  .ta-tooltip:not(.ta-tooltip--open) {
+    opacity: 0;
+    transform: scale(0.98);
+    transition-timing-function: var(--ta-ease-exit, ease-in);
+  }
+  @starting-style {
+    .ta-tooltip--open { opacity: 0; transform: scale(0.98); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ta-tooltip:not(.ta-tooltip--open) { transform: none; }
+    @starting-style {
+      .ta-tooltip--open { transform: none; }
+    }
   }
 </style>

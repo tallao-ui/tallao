@@ -250,4 +250,6 @@
       padding: 0 0.75rem;
     }
   }
+  /* Ambient loop: stands still at the "calm" motion level (tallao/motion `setMotionLevel`). */
+  :global([data-tallao-motion="calm"]) .ta-sync-live-dot { animation: none; }
 </style>

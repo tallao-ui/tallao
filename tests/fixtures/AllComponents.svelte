@@ -101,6 +101,8 @@
     CalendarHeatmap,
     DateRangePicker,
     SankeyChart,
+    StatusLight,
+    DotMatrix,
   } from "$lib/components";
 
   let { dialogOpen = false }: { dialogOpen?: boolean } = $props();
@@ -184,6 +186,9 @@
     <Funnel title="New players" data={[{ label: "Visited", value: 1000 }, { label: "Signed up", value: 400 }]} locale="en" />
     <BarList title="Most picked" ranked data={[{ label: "Kaela", value: 18, href: "/kaela", note: "Fire" }, { label: "Tide", value: 12 }]} locale="en" />
     <p>Trend <Sparkline data={[12, 9, 11, 18]} label="Pick rate" locale="en" /></p>
+    <BarList title="Voice minutes" segmented data={[{ label: "Lobby", value: 240 }, { label: "Raid", value: 120 }]} locale="en" />
+    <p>Bot <StatusLight status="ok">Online</StatusLight>, stream <StatusLight status="live" size="sm" /></p>
+    <DotMatrix data={[120, 98, 0, 143]} label="Messages per day, last 4 days: busiest 143, today 143" />
     <Gauge value={52.4} label="Win rate" target={55} locale="en" />
     <Gauge value={80} label="Completion" variant="ring" locale="en" />
     <IconArray value={7} total={10} label="players pick a Fire lead" />
