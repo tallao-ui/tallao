@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- **StatusLight:** a lamp and a word inline, for one state in a sentence or a header: a steady
+  dot (`ok`), an amber triangle (`warn`), a red diamond (`down`), a red dot that breathes
+  (`live`, still at the "calm" and "reduce" motion levels) and a hollow ring (`unknown`).
+  Quiet when all is well, glowing when not; shape and word, never colour alone. New label key
+  `statusLive` ("Live" / "En vivo"); the other words are StatusTile's.
+- **DotMatrix:** a trend as columns of dots, like an instrument's LED columns, lit from the
+  period's quietest value (`floor`, 0.85 of it) to its busiest, the latest column with a brighter
+  cap. One image named by `label`; `color` or `--ta-dot-matrix-color`.
+- **BarList `segmented`:** the bars as rows of LED segments.
+- **Chart grid tokens:** `--ta-chart-grid-dash` and `--ta-chart-grid-width` style the guide lines
+  of BarChart, LineChart and ScatterChart (`1 5` for dots); the base line stays solid.
+- **Frame utilities in `tallao/base.css`:** `ta-cut` (two corners cut at 45° with
+  `corner-shape: bevel round`, two rounded, corner marks inside; `ta-cut-sm` without marks) and
+  `ta-lock` (brackets that close in around an element on hover and keyboard focus). Both draw
+  on `::before`.
 - **A motion level between full and reduced: `"calm"`.** `tallao/motion` gains `motionLevel()`,
   `setMotionLevel(level | null)`, `ambientMotion()` and a reactive `motion` (`motion.level`,
   `motion.ambient`, `motion.set()`), for an effects setting a person chooses (full, calm, off).
