@@ -440,6 +440,16 @@ export interface Labels {
   offsetAhead: string;
   offsetBehind: string;
   offsetSame: string;
+  /** ImageCropper: the frame's accessible name, and how to move and zoom the image in it. */
+  cropArea: string;
+  cropInstructions: string;
+  /** ImageCropper's zoom slider; `{n}` is the zoom as a percentage. */
+  zoom: string;
+  zoomValue: string;
+  /** ImageCropper's button that puts the image back at zoom 1, centred. */
+  reset: string;
+  /** ImageCropper with no image. */
+  noImage: string;
 }
 
 export const en: Labels = {
@@ -758,6 +768,12 @@ export const en: Labels = {
   offsetAhead: "{n} h ahead",
   offsetBehind: "{n} h behind",
   offsetSame: "Your time",
+  cropArea: "Crop area",
+  cropInstructions: "Drag or use the arrow keys to move the image; + and − to zoom; 0 to reset.",
+  zoom: "Zoom",
+  zoomValue: "{n}%",
+  reset: "Reset",
+  noImage: "No image",
 };
 
 export const es: Labels = {
@@ -1076,6 +1092,12 @@ export const es: Labels = {
   offsetAhead: "{n} h más",
   offsetBehind: "{n} h menos",
   offsetSame: "Tu hora",
+  cropArea: "Área de recorte",
+  cropInstructions: "Arrastra o usa las flechas para mover la imagen; + y − para acercar o alejar; 0 para restablecer.",
+  zoom: "Zoom",
+  zoomValue: "{n} %",
+  reset: "Restablecer",
+  noImage: "Sin imagen",
 };
 
 const KEY = Symbol("tallao-labels");

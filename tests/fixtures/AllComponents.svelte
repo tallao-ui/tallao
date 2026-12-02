@@ -132,6 +132,7 @@
     RadialMenu,
     HoverCard,
     AvatarGroup,
+    ImageCropper,
   } from "$lib/components";
 
   let { dialogOpen = false }: { dialogOpen?: boolean } = $props();
@@ -381,5 +382,7 @@
       <p>Moderator</p>
     </HoverCard>
     <AvatarGroup max={2} avatars={[{ name: "Ana Ruiz" }, { name: "Bo Chen" }, { name: "Cleo Diaz" }]} />
+    <ImageCropper src="data:image/png;base64,iVBORw0KGgo=" round />
+    <ImageCropper src={null} />
   </main>
 </ThemeScope>

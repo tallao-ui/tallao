@@ -74,6 +74,7 @@ Requires Svelte 5.29 or later.
 | Rating | star rating on native radios: named group, arrows, `name` for forms; `readonly` to display a score |
 | Carousel | a row of cards with scroll-snap (APG "carousel" pattern): Previous / Next disabled at the ends, ← → Home End with the focus inside, "3 of 8" on each slide; `autoplay` that pauses on hover, on focus, in a hidden tab or with reduced motion, with a button to stop it |
 | CompareSlider | before / after with a draggable divider: `role="slider"` with arrows, PageUp/PageDown and Home/End, pointer capture on the box, images that cannot be dragged; `bind:value` 0–100 |
+| ImageCropper | crops an image to a square (or any `aspect`) and exports it at `outputSize` px as PNG, WebP or JPEG: drag (pointer capture) and the wheel move and zoom it inside a fixed frame it always covers; the frame is focusable (arrows pan, Shift for bigger steps, `+` / `-` zoom, `0` resets), with a zoom Slider and a Reset button below; `bind:zoom` 1–8, `round` for a circular preview mask, a checkerboard behind transparency; `bind:this` then `await cropper.crop()` resolves `{ blob, dataUrl, width, height }` |
 | Switch | a switch (`role="switch"`) for settings that apply immediately |
 | RadioGroup | native radios in a `<fieldset>` with its `<legend>`; a description per option |
 | Dialog | native `<dialog>` with `showModal()`: contained focus, Escape closes only the top one, locked scroll, focus restored; centred or attached to an edge |
