@@ -103,6 +103,7 @@
     SankeyChart,
     StatusLight,
     DotMatrix,
+    ImageCropper,
   } from "$lib/components";
 
   let { dialogOpen = false }: { dialogOpen?: boolean } = $props();
@@ -316,5 +317,7 @@
     <ConfirmDialog title="Are you sure?" onConfirm={() => {}} />
     <GlassPanel liquid aria-label="Glass">Glass</GlassPanel>
     <CategoryNav ariaLabel="Groups" current="a" items={[{ id: "a", label: "Welcome", href: "?g=a", icon: "user", count: "3/7", lit: true }, { id: "b", label: "Custom", count: 2, onclick: () => {} }]} />
+    <ImageCropper src="data:image/png;base64,iVBORw0KGgo=" round />
+    <ImageCropper src={null} />
   </main>
 </ThemeScope>
