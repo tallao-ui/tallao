@@ -106,5 +106,5 @@
 
 <style>
   .ta-timewheel { display: inline-flex; align-items: center; gap: 0.375rem; }
-  .ta-timewheel-sep { font-size: 1.25rem; font-weight: 600; color: rgb(var(--ta-text-dim)); }
+  .ta-timewheel-sep { font-size: 1.25rem; font-weight: var(--ta-weight-strong, 600); color: rgb(var(--ta-text-dim)); }
 </style>

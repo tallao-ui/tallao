@@ -270,11 +270,11 @@
   }
   .ta-template-name {
     font-family: var(--ta-font-mono, ui-monospace, monospace);
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
   }
   .ta-template-desc,
   .ta-template-example {
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
   .ta-template-example {

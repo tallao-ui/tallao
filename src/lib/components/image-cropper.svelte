@@ -383,7 +383,7 @@
     pointer-events: none;
   }
 
-  .ta-image-cropper-hint { margin: 0; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); }
+  .ta-image-cropper-hint { margin: 0; font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); }
 
   .ta-image-cropper-controls { display: flex; align-items: flex-end; gap: 0.75rem; }
   .ta-image-cropper-controls :global(.ta-image-cropper-zoom) { flex: 1; }

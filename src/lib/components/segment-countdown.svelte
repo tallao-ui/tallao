@@ -190,7 +190,7 @@
     height: 1.15em;
     padding-inline: 0.12em;
     overflow: hidden;
-    font-weight: 700;
+    font-weight: var(--ta-weight-bold, 700);
     line-height: 1.15;
     background: linear-gradient(rgb(var(--ta-surface)), rgb(var(--ta-text) / 0.06));
     border: 1px solid rgb(var(--ta-border));
@@ -209,15 +209,15 @@
     text-align: center;
   }
   .ta-countdown-colon {
-    font-weight: 700;
+    font-weight: var(--ta-weight-bold, 700);
     line-height: 1.3;
     color: rgb(var(--ta-text-dim));
   }
   .ta-countdown-caption {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    letter-spacing: var(--ta-label-tracking, 0.04em);
+    text-transform: var(--ta-label-case, uppercase);
     color: rgb(var(--ta-text-dim));
   }
   .ta-countdown[data-ended] .ta-countdown-digit {

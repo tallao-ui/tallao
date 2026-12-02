@@ -268,9 +268,9 @@
     top: 0.75rem;
     padding: 0.25rem 0.625rem;
     font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: var(--ta-weight-bold, 700);
+    letter-spacing: var(--ta-label-tracking, 0.06em);
+    text-transform: var(--ta-label-case, uppercase);
     border: 2px solid currentColor;
     border-radius: var(--ta-radius-sm);
     background: rgb(var(--ta-bg) / 0.8);
@@ -291,7 +291,7 @@
     padding: 0 1rem;
     font: inherit;
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-text));
     background: rgb(var(--ta-surface));
     border: 1px solid rgb(var(--ta-border));

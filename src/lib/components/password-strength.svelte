@@ -221,13 +221,13 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 0.75rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
   }
   .ta-strength-label {
     color: rgb(var(--ta-text-dim));
   }
   .ta-strength-verdict {
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-text));
   }
 
@@ -252,7 +252,7 @@
     gap: 0.125rem;
     margin: 0;
     padding-left: 1rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
 

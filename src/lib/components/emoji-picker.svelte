@@ -435,8 +435,8 @@
   }
   .ta-emoji-heading {
     margin: 0;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-text-dim));
   }
   .ta-emoji-grid {
@@ -480,7 +480,7 @@
   .ta-emoji-status {
     margin: 0;
     min-height: 1rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
 
