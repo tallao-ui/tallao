@@ -1,4 +1,4 @@
-<!-- The docs' first page: the eight families, each with its components as links. -->
+<!-- The docs' first page: the nine families, each with its components as links. -->
 <script lang="ts">
   import { demoCount, docs, hasDemo, NEW } from "./registry";
   import type { Lang, Strings } from "./i18n";
