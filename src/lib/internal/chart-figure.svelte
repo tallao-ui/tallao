@@ -113,7 +113,8 @@
   .ta-chart :global(.ta-chart-canvas) { position: relative; width: 100%; outline: none; border-radius: var(--ta-radius-sm); touch-action: pan-y; }
   .ta-chart :global(.ta-chart-canvas:focus-visible) { box-shadow: 0 0 0 2px rgb(var(--ta-accent) / 0.6); }
   .ta-chart :global(.ta-chart-svg) { display: block; overflow: visible; }
-  .ta-chart :global(.ta-chart-grid) { stroke: rgb(var(--ta-border)); stroke-width: 1; shape-rendering: crispEdges; }
+  /* `--ta-chart-grid-dash` ("1 5" for dotted guide lines) and `--ta-chart-grid-width`, set by the page; the base stays a line. */
+  .ta-chart :global(.ta-chart-grid) { stroke: rgb(var(--ta-border)); stroke-width: var(--ta-chart-grid-width, 1); stroke-dasharray: var(--ta-chart-grid-dash, none); shape-rendering: crispEdges; }
   .ta-chart :global(.ta-chart-base) { stroke: rgb(var(--ta-muted)); stroke-width: 1; shape-rendering: crispEdges; }
   .ta-chart :global(.ta-chart-ref) { stroke: rgb(var(--ta-subtle)); stroke-width: 1; stroke-dasharray: 4 3; }
   .ta-chart :global(.ta-chart-axis) { fill: rgb(var(--ta-text-dim)); font-size: 12px; font-variant-numeric: tabular-nums; }

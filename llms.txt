@@ -19,7 +19,7 @@ Each component's header comment in its source file is the full contract (ARIA pa
 - Texts are English by default; `setLabels(es)` in the root component switches them, and a label prop on a component wins.
 - Popover, Tooltip and DropdownMenu take their trigger as a snippet: `{#snippet trigger(props)}<Button {...props}>…</Button>{/snippet}`.
 - Compositions to copy: `src/AgentDemo.svelte` (an agent run screen), `src/AdminDemo.svelte` (a model list page and a record detail page), the `#dashboard` section of `src/App.svelte` (a public dashboard).
-- Motion: `tallao/motion` (fade, rise, scaleIn, slide, collapse, stagger, crossfade, press, shimmer, shake, drawCheck, rollNumber, tabIndicator, impact, playImpact, viewTransition, themeTransition) on the tokens `--ta-duration-fast | base | slow` and `--ta-ease-out | in-out | spring`; all of it stops under reduced motion.
+- Motion: `tallao/motion` (fade, rise, scaleIn, slide, collapse, stagger, crossfade, press, shimmer, shake, drawCheck, rollNumber, tabIndicator, impact, playImpact, viewTransition, themeTransition) on the tokens `--ta-duration-fast | base | slow` and `--ta-ease-out | in-out | spring`; all of it stops under reduced motion. A motion level for an effects setting: `setMotionLevel("full" | "calm" | "reduce")`, reactive `motion.level` / `motion.ambient`; `"calm"` keeps the motion that answers the person and stills ambient loops (mark an app's own with the `ta-ambient` class).
 
 ## Components (`tallao`)
 
@@ -1923,6 +1923,7 @@ Props:
 - `max?: number` — Value of a full bar; by default the largest value.
 - `limit?: number` — Rows shown.
 - `color?: string` — Any CSS colour for the bars; by default the first series colour.
+- `segmented?: boolean` — Draws each bar as a row of LED segments, an instrument's meter.
 - `locale?: string`
 - `format?: (n: number) => string` — Format of the values.
 - `emptyText?: string` — Text shown when `data` is empty.
@@ -1990,6 +1991,36 @@ Props:
 - `href?: string` — Makes the whole tile a link to the detail.
 - `icon?: Snippet` — The thing's own icon.
 - `span?: 1 | 2 | 3 | 4 | "full"` — Columns it takes inside a DashboardGrid (`"full"`: the whole row).
+- `class?: string`
+
+### StatusLight
+
+A lamp and a word, inline.
+
+```svelte
+<StatusLight {status}>…</StatusLight>
+```
+
+Props:
+- `status: StatusLightStatus`
+- `children?: Snippet` — Replaces the state's word.
+- `size?: "sm" | "md"`
+- `class?: string`
+
+### DotMatrix
+
+A trend drawn as columns of dots, like the LED columns of an instrument.
+
+```svelte
+<DotMatrix {data} label="…" />
+```
+
+Props:
+- `data: number[]` — One value per column, oldest first.
+- `label: string` — The sentence a screen reader hears.
+- `rows?: number` — Dots per column.
+- `floor?: number` — Where the columns start, as a share of the quietest non-zero value (0 = from zero).
+- `color?: string` — Any CSS colour for the lit dots.
 - `class?: string`
 
 ### StatusBar
@@ -2782,7 +2813,8 @@ Props:
 - `label?: string` — What the number is, read before it ("Players online").
 - `locale?: string`
 - `format?: Intl.NumberFormatOptions` — Options for `Intl.NumberFormat` (grouping, decimals, currency…).
-- `size?: "sm" | "md" | "lg"`
+- `size?: "sm" | "md" | "lg" | "inherit"`
+- `rollIn?: boolean` — The wheels roll up from 0 when it first appears.
 - `class?: string`
 
 ### CardStack

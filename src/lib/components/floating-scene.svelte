@@ -274,4 +274,6 @@
     transition: none;
     animation: none !important;
   }
+  /* Ambient loop: stands still at the "calm" motion level (tallao/motion `setMotionLevel`). */
+  :global([data-tallao-motion="calm"]) .ta-scene-tile { animation: none !important; }
 </style>

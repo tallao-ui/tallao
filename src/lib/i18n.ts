@@ -314,6 +314,8 @@ export interface Labels {
   statusWarn: string;
   statusDown: string;
   statusUnknown: string;
+  /** StatusLight's word for something on air or streaming now. */
+  statusLive: string;
   /** Default name of a StatusBar's region. */
   statusBar: string;
   /** SyncStatus: when the data was last read; `{time}` is the relative time ("12 s ago"). */
@@ -552,6 +554,7 @@ export const en: Labels = {
   statusWarn: "Check",
   statusDown: "Down",
   statusUnknown: "Unknown",
+  statusLive: "Live",
   statusBar: "Status",
   synced: "Synced {time}",
   syncing: "Syncing",
@@ -782,6 +785,7 @@ export const es: Labels = {
   statusWarn: "Revisar",
   statusDown: "Caído",
   statusUnknown: "Desconocido",
+  statusLive: "En vivo",
   statusBar: "Estado",
   synced: "Sincronizado {time}",
   syncing: "Sincronizando",

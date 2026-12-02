@@ -164,4 +164,6 @@
   @media (prefers-reduced-motion: reduce) {
     .ta-badge-dot--pulse::after { animation: none; display: none; }
   }
+  /* Ambient loop: stands still at the "calm" motion level (tallao/motion `setMotionLevel`). */
+  :global([data-tallao-motion="calm"]) .ta-badge-dot--pulse::after { animation: none; display: none; }
 </style>
