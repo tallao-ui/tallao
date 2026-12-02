@@ -254,7 +254,7 @@
   .ta-tasks-item--failed .ta-tasks-title { color: rgb(var(--ta-text)); }
 
   .ta-tasks-count,
-  .ta-tasks-meta { flex-shrink: 0; margin-left: auto; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  .ta-tasks-meta { flex-shrink: 0; margin-left: auto; font-size: var(--ta-text-xs, 0.75rem); font-variant-numeric: tabular-nums; }
   .ta-tasks-count { color: rgb(var(--ta-text)); }
   .ta-tasks-count + .ta-tasks-meta { margin-left: 0; }
   .ta-tasks-row > :global(.ta-tasks-caret) { margin-left: auto; }

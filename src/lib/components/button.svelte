@@ -112,7 +112,7 @@
   }
 
   /* — Sizes — */
-  .ta-btn--sm { padding: 0.375rem 0.75rem; font-size: 0.75rem; gap: 0.375rem; }
+  .ta-btn--sm { padding: 0.375rem 0.75rem; font-size: var(--ta-text-xs, 0.75rem); gap: 0.375rem; }
   .ta-btn--md { padding: 0.5rem 1rem; font-size: 0.875rem; }
   .ta-btn--lg { padding: 0.75rem 1.5rem; font-size: 1rem; }
   .ta-btn--icon { padding: 0.5rem; }

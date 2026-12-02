@@ -126,7 +126,7 @@
     border: 1px solid rgb(var(--ta-border));
     border-radius: var(--ta-radius-md, 0.5rem);
     background: rgb(var(--ta-surface) / 0.6);
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
     font-variant-numeric: tabular-nums;
   }
@@ -182,10 +182,10 @@
     border-radius: 999px;
     background: rgb(var(--ta-danger) / 0.12);
     color: rgb(var(--ta-text));
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    letter-spacing: var(--ta-label-tracking, 0.08em);
+    text-transform: var(--ta-label-case, uppercase);
   }
   .ta-sync-live-dot {
     width: 0.4375rem;

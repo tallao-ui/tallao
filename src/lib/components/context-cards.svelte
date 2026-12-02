@@ -145,14 +145,14 @@
   a.ta-context-title:hover { text-decoration: underline; text-underline-offset: 2px; }
   a.ta-context-title:focus-visible,
   .ta-context-remove:focus-visible { outline: 2px solid rgb(var(--ta-accent) / 0.6); outline-offset: 1px; }
-  .ta-context-meta { flex-shrink: 0; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); font-variant-numeric: tabular-nums; }
+  .ta-context-meta { flex-shrink: 0; font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); font-variant-numeric: tabular-nums; }
   .ta-context-excerpt {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     line-height: 1.45;
     color: rgb(var(--ta-text-dim));
   }

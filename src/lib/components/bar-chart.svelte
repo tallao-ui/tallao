@@ -280,7 +280,7 @@
 <style>
   .ta-chart-group--active path { filter: brightness(1.15); }
   .ta-chart-band { fill: rgb(var(--ta-elevated) / 0.6); }
-  .ta-chart-category { fill: rgb(var(--ta-text)); font-size: 12px; }
+  .ta-chart-category { fill: rgb(var(--ta-text)); font-size: var(--ta-text-xs, 12px); }
   .ta-chart-tooltip-total { margin-top: 0.125rem; padding-top: 0.25rem; border-top: 1px solid rgb(var(--ta-border)); }
 
   @media (pointer: coarse) {

@@ -73,6 +73,15 @@
     `PlayOptions`.
   - Internal: PromptInput's trigger detection moved to `src/lib/internal/trigger.ts`
     (`findTrigger`), shared with TemplateTextarea; canvas loops share `src/lib/internal/canvas3d.ts`.
+- **Type voice tokens.** Five optional variables let an app calm the kit's type without
+  overriding component CSS: `--ta-weight-strong` (every 600), `--ta-weight-bold` (every 700 and
+  800), `--ta-label-case` and `--ta-label-tracking` (the 20 small labels drawn in capitals: table
+  headers, menu and group labels, eyebrows, sync and usage readings) and `--ta-text-xs` (every
+  0.75rem / 12px text). Each component reads them with its current value as the fallback and
+  `tokens.css` does not declare them, so nothing changes until an app sets them. Example for a
+  product UI: `--ta-weight-strong: 500; --ta-weight-bold: 500; --ta-label-case: none;
+  --ta-label-tracking: 0; --ta-text-xs: 0.8125rem`.
+
 - **ImageCropper:** crops an image to a square (or any `aspect`) and exports it at a fixed size,
   for an avatar or a custom emoji. Props: `src` (an object URL or data URL, or `null` for an empty
   frame), `aspect` (1), `outputSize` (128, the width; the height follows `aspect`), `type`

@@ -344,7 +344,7 @@
     color: rgb(var(--ta-text-dim));
   }
   .ta-prompt-mention-hint {
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
   @media (pointer: coarse) {

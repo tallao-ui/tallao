@@ -102,7 +102,7 @@
     max-width: 18rem;
     padding: 0.3rem 0.55rem;
     font: inherit;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     line-height: 1.4;
     color: rgb(var(--ta-bg));
     background: rgb(var(--ta-text));
