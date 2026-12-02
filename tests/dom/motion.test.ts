@@ -428,6 +428,24 @@ describe("RollingCounter", () => {
     expect(units.style.transform).toBe("translateY(-30%)");
     expect(counter.querySelector(".ta-roll-text")!.textContent).toBe("Players online: 12,503");
   });
+
+  it("staggers the wheels from the right (by place, separators included) through one custom property", () => {
+    render(Motion, { value: 1249 });
+    const strips = [...screen.getByTestId("counter").querySelectorAll<HTMLElement>(".ta-roll-strip")];
+    expect(strips.map((s) => s.style.getPropertyValue("--ta-roll-delay"))).toEqual(["100ms", "50ms", "25ms", "0ms"]);
+  });
+
+  it("rolls in from 0 with `rollIn` and takes the type of where it sits with size inherit", () => {
+    render(Motion);
+    const counter = screen.getByTestId("roll-in");
+    expect(counter.classList.contains("ta-roll--in")).toBe(true);
+    expect(counter.classList.contains("ta-roll--inherit")).toBe(true);
+    // The markup is still the final value: the roll is only a CSS animation.
+    expect(counter.querySelector(".ta-roll-text")!.textContent).toBe("8,420");
+    const strips = [...counter.querySelectorAll<HTMLElement>(".ta-roll-strip")];
+    expect(strips.map((s) => s.style.transform)).toEqual(["translateY(-80%)", "translateY(-40%)", "translateY(-20%)", "translateY(0%)"]);
+    expect(screen.getByTestId("counter").classList.contains("ta-roll--in")).toBe(false);
+  });
 });
 
 describe("axe on the motion fixture", () => {

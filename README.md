@@ -127,6 +127,8 @@ Requires Svelte 5.29 or later.
 | Funnel | steps of a sequence as an ordered list: value, share of the first step and share of the previous one in text, bars centred or left-aligned |
 | BarList | a ranking ("top 10"): label, bar and value per row, numbered with `ranked`, links with `href`, `limit` |
 | Sparkline | a trend the size of a word (line, area or columns), an image named with the trend in words |
+| DotMatrix | a trend as columns of dots, like an instrument's LED columns: each lit to where it falls between the period's quietest and busiest value, the latest with a brighter cap; an image named by a sentence |
+| StatusLight | a lamp and a word inline, quiet when all is well and loud when not: a steady dot (`ok`), an amber triangle (`warn`), a red diamond (`down`), a breathing red dot (`live`), a hollow ring (`unknown`); the word from the labels or the children |
 | KpiCard | a headline figure: value and unit, the change with its direction (▲ ▼) and its meaning (`goodWhen="down"` when falling is good; good and bad differ by shape and are spelled out for screen readers), an optional sparkline and progress to a `target` |
 | Gauge | a value inside a range as a half dial or a ring (`role="meter"`), with an optional `target` tick |
 | BigNumber · IconArray · Timeline · ComparisonBar | infographic pieces: a headline figure that counts up when it scrolls into view (the server renders the final value; no count under reduced motion), a unit chart ("7 of 10", filled against hollow marks), dated events with `<time>`, and two values against each other on one split bar |
@@ -137,7 +139,7 @@ Requires Svelte 5.29 or later.
 | SankeyChart | where a quantity comes from and where it goes: nodes in columns joined by ribbons as thick as the flow, laid out without a library (columns by longest path, order by the barycentre heuristic, proportional heights); names and totals in text, a node's flows highlighted on hover or focus, the "Show data" table; readable for about 5–25 nodes |
 | CalendarHeatmap | activity by day as a calendar: weeks as columns, weekdays as rows, months named over their weeks, a shade per day; a real table whose cells say the date and the value, in a scrolling region with the weekdays fixed |
 | CardStack | a deck looked at one card at a time: flick the top card away with the pointer, or use the buttons and ← → Home End; the position is announced, the cards behind are inert |
-| RollingCounter | a number whose digits roll, each on its own wheel, to the new value; the server renders the final value and screen readers get plain text |
+| RollingCounter | a number whose digits roll, each on its own wheel, to the new value; the server renders the final value and screen readers get plain text; `rollIn` rolls up from 0 when it first appears, `size="inherit"` takes the type of where it sits |
 | ChartLegend | the legend the charts draw, on its own: mark, label and value per entry |
 | SchemaForm | a form built from a JSON Schema: validates on submit, focuses the first error, works as the `<form>` of a SvelteKit action; lists of strings or numbers are TagInputs (`items.pattern`) and lists of objects are groups with Add and Remove (`minItems` / `maxItems`) |
 | Popover | a non-modal panel anchored to its trigger |
@@ -219,6 +221,26 @@ on `motion.ambient`. Keeping the choice is the app's: set the attribute before t
   });
 </script>
 <MenuItem checkType="radio" checked={motion.level === "calm"} onclick={() => motion.set("calm")}>Calm</MenuItem>
+```
+
+## An instrument panel
+
+For a console that should read as a cockpit (a bot's control panel, a game's HUD), `tallao/base.css`
+has two utility classes and the charts take two tokens. All of it is opt-in.
+
+| Piece | What it does |
+| --- | --- |
+| `ta-cut` (`ta-cut-sm`) | two corners cut at 45° and two barely rounded (`corner-shape: bevel round`, rounded where the browser lacks it), with two small corner marks inside; `-sm` for chips and rows, without marks. Tokens: `--ta-cut-bevel`, `--ta-cut-round`, `--ta-cut-bevel-sm`, `--ta-cut-round-sm`, `--ta-cut-mark` |
+| `ta-lock` | on something a person can open: four brackets close in around it on hover and on keyboard focus inside it. Stays at the "calm" motion level, instant at "reduce". Token: `--ta-lock-color` |
+| `--ta-chart-grid-dash`, `--ta-chart-grid-width` | the guide lines of BarChart, LineChart and ScatterChart as dots (`1 5`); the base line stays solid |
+| BarList `segmented` | each bar as a row of LED segments |
+| StatusLight, DotMatrix | a lamp and a word for one state in a line of text; a trend as columns of dots |
+
+```svelte
+<a href="/modules/welcome" class="ta-cut ta-lock">…</a>
+<style>
+  :root { --ta-chart-grid-dash: 1 5; --ta-lock-color: rgb(0 229 255); }
+</style>
 ```
 
 ## How an app uses it
