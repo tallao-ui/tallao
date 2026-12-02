@@ -264,7 +264,7 @@
   .ta-sidebar--collapsed { width: 3.25rem; }
 
   .ta-sidebar-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2rem; }
-  .ta-sidebar-brand { min-width: 0; font-weight: 600; }
+  .ta-sidebar-brand { min-width: 0; font-weight: var(--ta-weight-strong, 600); }
   .ta-sidebar-collapse {
     display: flex;
     padding: 0.375rem;
@@ -284,10 +284,10 @@
   .ta-sidebar-title {
     margin: 0 0 0.25rem;
     padding: 0 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    letter-spacing: var(--ta-label-tracking, 0.04em);
+    text-transform: var(--ta-label-case, uppercase);
     color: rgb(var(--ta-text-dim));
   }
   .ta-sidebar--collapsed .ta-sidebar-title,
@@ -325,7 +325,7 @@
   .ta-sidebar-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ta-sidebar-badge {
     padding: 0 0.4rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     line-height: 1.25rem;
     border-radius: 9999px;
     background: rgb(var(--ta-elevated));

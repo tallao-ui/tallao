@@ -130,7 +130,7 @@
   }
 
   .ta-toolcall-name {
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     font-family: var(--ta-font-mono);
     font-size: 0.8125rem;
     color: rgb(var(--ta-text));
@@ -149,10 +149,10 @@
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    text-transform: var(--ta-label-case, uppercase);
+    letter-spacing: var(--ta-label-tracking, 0.05em);
     color: rgb(var(--ta-text-dim));
     background: none;
     border: none;
@@ -167,7 +167,7 @@
     border: 1px solid rgb(var(--ta-border));
     border-radius: var(--ta-radius-sm);
     font-family: var(--ta-font-mono);
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
     overflow-x: auto;
     white-space: pre-wrap;

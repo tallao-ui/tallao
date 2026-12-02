@@ -210,14 +210,14 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
   .ta-terminal-replay {
     margin-inline-start: auto;
     padding: 0.2rem 0.6rem;
     font: inherit;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
     background: transparent;
     border: 1px solid rgb(var(--ta-border));

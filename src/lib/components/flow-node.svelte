@@ -205,8 +205,8 @@
     flex: none;
     align-self: center;
     padding: 0.0625rem 0.375rem;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--change));
     background: rgb(var(--change) / 0.12);
     border-radius: var(--ta-radius-sm);
@@ -246,8 +246,8 @@
   }
 
   .ta-flow-node-index {
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
     font-variant-numeric: tabular-nums;
     color: rgb(var(--ta-text-dim));
     border: 1px solid rgb(var(--ta-border));
@@ -281,7 +281,7 @@
   }
 
   .ta-flow-node-label {
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     line-height: 1.35;
   }
 
@@ -295,8 +295,8 @@
   .ta-flow-node-status {
     flex: none;
     align-self: center;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-accent));
   }
 

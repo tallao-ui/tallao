@@ -83,11 +83,11 @@
     color: white;
     /* 32% lightness: white initials reach 4.5:1 on every hue (at 40%, yellow gave 3.2:1). */
     background: hsl(var(--ta-avatar-tone) 45% 32%);
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     user-select: none;
   }
 
-  .ta-avatar--sm { width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
+  .ta-avatar--sm { width: 1.5rem; height: 1.5rem; font-size: var(--ta-text-xs, 0.75rem); }
   .ta-avatar--md { width: 2.25rem; height: 2.25rem; font-size: 0.8125rem; }
   .ta-avatar--lg { width: 3rem; height: 3rem; font-size: 1rem; }
 
@@ -107,7 +107,7 @@
     right: -0.25rem;
     bottom: -0.25rem;
     padding: 0 0.25rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     line-height: 1rem;
     color: rgb(var(--ta-on-accent));
     background: var(--ta-accent-fill, color-mix(in srgb, rgb(var(--ta-accent)) 88%, black));

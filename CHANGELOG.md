@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Type voice tokens.** Five optional variables let an app calm the kit's type without
+  overriding component CSS: `--ta-weight-strong` (every 600), `--ta-weight-bold` (every 700 and
+  800), `--ta-label-case` and `--ta-label-tracking` (the 20 small labels drawn in capitals: table
+  headers, menu and group labels, eyebrows, sync and usage readings) and `--ta-text-xs` (every
+  0.75rem / 12px text). Each component reads them with its current value as the fallback and
+  `tokens.css` does not declare them, so nothing changes until an app sets them. Example for a
+  product UI: `--ta-weight-strong: 500; --ta-weight-bold: 500; --ta-label-case: none;
+  --ta-label-tracking: 0; --ta-text-xs: 0.8125rem`.
+
 - **Field: the control is named by the label text alone.** Field wraps its control in a
   `<label>`, and a wrapping label lends the control all of its text: Chrome named a PasswordInput
   "Password Show password" and an Input next to a Button "Name Save". Field now gives the label

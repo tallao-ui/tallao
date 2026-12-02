@@ -70,7 +70,7 @@
     white-space: nowrap;
   }
 
-  .ta-badge--sm { padding: 0.125rem 0.5rem; font-size: 0.75rem; }
+  .ta-badge--sm { padding: 0.125rem 0.5rem; font-size: var(--ta-text-xs, 0.75rem); }
   .ta-badge--md { padding: 0.25rem 0.625rem; font-size: 0.875rem; }
 
   .ta-badge--default {
@@ -136,7 +136,7 @@
     background: rgb(var(--ta-badge-color));
     color: rgb(var(--ta-badge-on));
     border-color: rgb(var(--ta-badge-color));
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
   }
 
   /* — Status dot: the text colour of the variant, so it follows soft and solid. — */
