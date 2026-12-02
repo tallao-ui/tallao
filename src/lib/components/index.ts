@@ -108,6 +108,8 @@ export { default as NumberInput } from "./number-input.svelte";
 export { default as Rating } from "./rating.svelte";
 export { default as Carousel } from "./carousel.svelte";
 export { default as CompareSlider } from "./compare-slider.svelte";
+export { default as ImageCropper } from "./image-cropper.svelte";
+export type { ImageCropResult, ImageCropperType } from "./image-cropper.svelte";
 export { default as Steps } from "./steps.svelte";
 export type { Step, StepStatus } from "./steps.svelte";
 export { default as FlowNode } from "./flow-node.svelte";

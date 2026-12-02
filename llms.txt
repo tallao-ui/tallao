@@ -1652,6 +1652,32 @@ Props:
 - `oninput?: (value: number) => void`
 - `onchange?: (value: number) => void`
 
+### ImageCropper
+
+Crops an image to a square (or any `aspect`) and exports it at a fixed pixel size.
+
+```svelte
+<ImageCropper bind:this={cropper} src={objectUrl} outputSize={128} round />
+```
+
+Props:
+- `src: string | null` — The source image: an object URL or a data URL. `null` shows an empty frame.
+- `aspect?: number` — Width / height of the frame and of the output (1 is a square).
+- `outputSize?: number` — Width of the output in px; the height follows `aspect`.
+- `type?: ImageCropperType` — Format of the output.
+- `quality?: number` — Encoder quality between 0 and 1, for `image/webp` and `image/jpeg`.
+- `round?: boolean` — Draws a circular mask over the frame (an avatar preview); the output stays rectangular.
+- `zoom?: number` — Zoom, 1 (the image just covers the frame) to 8.
+- `disabled?: boolean` — No dragging, zooming or keys; `crop()` still works.
+- `label?: string` — Accessible name of the frame.
+- `instructions?: string` — How to move and zoom, under the frame (and its accessible description).
+- `zoomLabel?: string` — Label of the zoom slider.
+- `zoomText?: (zoom: number) => string` — How the zoom is shown and read out.
+- `resetLabel?: string` — Text of the Reset button.
+- `emptyLabel?: string` — What the frame says with no `src`.
+- `class?: string`
+- `oncrop?: (result: ImageCropResult) => void` — Called with every result `crop()` produces.
+
 ### Steps
 
 An agent's plan, step by step.
