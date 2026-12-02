@@ -11,6 +11,11 @@
   period's quietest value (`floor`, 0.85 of it) to its busiest, the latest column with a brighter
   cap. One image named by `label`; `color` or `--ta-dot-matrix-color`.
 - **BarList `segmented`:** the bars as rows of LED segments.
+- **RollingCounter `rollIn` and `size="inherit"`:** `rollIn` rolls the wheels up from 0 when the
+  counter first appears, as a CSS animation, so the server's HTML is still the final value; never
+  under reduced motion. `size="inherit"` takes the font size, weight, spacing and colour of where
+  it sits, for a figure inside a readout of your own. The wheel stagger is now the custom property
+  `--ta-roll-delay`.
 - **Chart grid tokens:** `--ta-chart-grid-dash` and `--ta-chart-grid-width` style the guide lines
   of BarChart, LineChart and ScatterChart (`1 5` for dots); the base line stays solid.
 - **Frame utilities in `tallao/base.css`:** `ta-cut` (two corners cut at 45° with
