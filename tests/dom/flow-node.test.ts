@@ -1,4 +1,6 @@
-import { render, screen } from "@testing-library/svelte";
+import fs from "node:fs";
+
+import { cleanup, render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
 
 import { axeViolations } from "../axe";
@@ -36,6 +38,25 @@ describe("FlowNode", () => {
     const words = [...document.querySelectorAll("ol .ta-flow-node-status")].map((n) => n.textContent);
     expect(words).toEqual(["Skipped", "Failed", "Stopped"]);
     expect(screen.getByTestId("block").querySelector(".ta-flow-node-status")?.textContent).toBe("Stopped here");
+  });
+
+  it("each run state has its own glyph beside the word, hidden from screen readers; pending has none", () => {
+    render(FlowNodes, { props: { statuses: ["running", "done", "failed"] } });
+    let glyphs = [...document.querySelectorAll("ol .ta-flow-node-glyph")];
+    expect(glyphs.map((g) => g.getAttribute("data-glyph"))).toEqual(["running", "done", "failed"]);
+    expect(glyphs.every((g) => g.getAttribute("aria-hidden") === "true")).toBe(true);
+    cleanup();
+    render(FlowNodes, { props: { statuses: ["skipped", "stopped", "pending"] } });
+    glyphs = [...document.querySelectorAll("ol .ta-flow-node-glyph")];
+    expect(glyphs.map((g) => g.getAttribute("data-glyph"))).toEqual(["skipped", "stopped"]);
+    // The word is still what names the state.
+    expect([...document.querySelectorAll("ol .ta-flow-node-status")].map((n) => n.textContent)).toEqual(["Skipped", "Stopped"]);
+  });
+
+  it("the running ring stands still under reduced motion", () => {
+    const css = fs.readFileSync("src/lib/components/flow-node.svelte", "utf8");
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*\.ta-flow-node-glyph--running \{ animation: none; \}/);
+    expect(css).toMatch(/data-tallao-motion="reduce"\]\) \.ta-flow-node-glyph--running \{\s*animation: none;/);
   });
 
   it("without onclick the body is a plain block", () => {

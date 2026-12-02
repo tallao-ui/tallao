@@ -32,6 +32,7 @@
   import { untrack } from "svelte";
 
   import { useLabels } from "$lib/i18n";
+  import { scaleIn } from "$lib/motion";
   import { cn } from "$lib/utils";
   import { pushLayer } from "$lib/internal/layers";
   import { anchor } from "$lib/internal/position";
@@ -318,6 +319,7 @@
       aria-busy={loading || undefined}
       popover="manual"
       class="ta-combobox-list"
+      out:scaleIn={{ from: 0.98 }}
     >
       {#each visible as o, i (o.value)}
         <!-- The pointer picks without taking focus from the field (mousedown with preventDefault). -->
@@ -450,6 +452,32 @@
     border-radius: var(--ta-radius);
     box-shadow: var(--ta-float-ring, 0 0 #0000), 0 12px 32px -8px rgb(0 0 0 / 0.45);
     font: inherit;
+  }
+
+  /* Enter and exit. It fades in from @starting-style when it opens; when it closes, the browser
+     keeps it painted in the top layer (display and overlay, allow-discrete) while it fades out.
+     Reduced motion: no movement, and the duration tokens drop to nothing. */
+  .ta-combobox-list {
+    transition:
+      opacity var(--ta-duration-enter, 200ms) var(--ta-ease-enter, ease-out),
+      transform var(--ta-duration-enter, 200ms) var(--ta-ease-enter, ease-out),
+      display var(--ta-duration-exit, 150ms) allow-discrete,
+      overlay var(--ta-duration-exit, 150ms) allow-discrete;
+  }
+  .ta-combobox-list:not(:popover-open) {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.98);
+    transition-duration: var(--ta-duration-exit, 150ms);
+    transition-timing-function: var(--ta-ease-exit, ease-in);
+  }
+  @starting-style {
+    .ta-combobox-list:popover-open { opacity: 0; transform: translateY(-2px) scale(0.98); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ta-combobox-list:not(:popover-open) { transform: none; }
+    @starting-style {
+      .ta-combobox-list:popover-open { transform: none; }
+    }
   }
 
   .ta-combobox-option {

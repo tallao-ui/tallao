@@ -79,6 +79,7 @@ Requires Svelte 5.29 or later.
 | Rating | star rating on native radios: named group, arrows, `name` for forms; `readonly` to display a score |
 | Carousel | a row of cards with scroll-snap (APG "carousel" pattern): Previous / Next disabled at the ends, ← → Home End with the focus inside, "3 of 8" on each slide; `autoplay` that pauses on hover, on focus, in a hidden tab or with reduced motion, with a button to stop it |
 | CompareSlider | before / after with a draggable divider: `role="slider"` with arrows, PageUp/PageDown and Home/End, pointer capture on the box, images that cannot be dragged; `bind:value` 0–100 |
+| ImageCropper | crops an image to a square (or any `aspect`) and exports it at `outputSize` px as PNG, WebP or JPEG: drag (pointer capture) and the wheel move and zoom it inside a fixed frame it always covers; the frame is focusable (arrows pan, Shift for bigger steps, `+` / `-` zoom, `0` resets), with a zoom Slider and a Reset button below; `bind:zoom` 1–8, `round` for a circular preview mask, a checkerboard behind transparency; `bind:this` then `await cropper.crop()` resolves `{ blob, dataUrl, width, height }` |
 | Switch | a switch (`role="switch"`) for settings that apply immediately |
 | RadioGroup | native radios in a `<fieldset>` with its `<legend>`; a description per option |
 | Dialog | native `<dialog>` with `showModal()`: contained focus, Escape closes only the top one, locked scroll, focus restored; centred or attached to an edge |
@@ -132,6 +133,8 @@ Requires Svelte 5.29 or later.
 | Funnel | steps of a sequence as an ordered list: value, share of the first step and share of the previous one in text, bars centred or left-aligned |
 | BarList | a ranking ("top 10"): label, bar and value per row, numbered with `ranked`, links with `href`, `limit` |
 | Sparkline | a trend the size of a word (line, area or columns), an image named with the trend in words |
+| DotMatrix | a trend as columns of dots, like an instrument's LED columns: each lit to where it falls between the period's quietest and busiest value, the latest with a brighter cap; an image named by a sentence |
+| StatusLight | a lamp and a word inline, quiet when all is well and loud when not: a steady dot (`ok`), an amber triangle (`warn`), a red diamond (`down`), a breathing red dot (`live`), a hollow ring (`unknown`); the word from the labels or the children |
 | KpiCard | a headline figure: value and unit, the change with its direction (▲ ▼) and its meaning (`goodWhen="down"` when falling is good; good and bad differ by shape and are spelled out for screen readers), an optional sparkline and progress to a `target` |
 | Gauge | a value inside a range as a half dial or a ring (`role="meter"`), with an optional `target` tick |
 | BigNumber · IconArray · Timeline · ComparisonBar | infographic pieces: a headline figure that counts up when it scrolls into view (the server renders the final value; no count under reduced motion), a unit chart ("7 of 10", filled against hollow marks), dated events with `<time>`, and two values against each other on one split bar |
@@ -142,7 +145,7 @@ Requires Svelte 5.29 or later.
 | SankeyChart | where a quantity comes from and where it goes: nodes in columns joined by ribbons as thick as the flow, laid out without a library (columns by longest path, order by the barycentre heuristic, proportional heights); names and totals in text, a node's flows highlighted on hover or focus, the "Show data" table; readable for about 5–25 nodes |
 | CalendarHeatmap | activity by day as a calendar: weeks as columns, weekdays as rows, months named over their weeks, a shade per day; a real table whose cells say the date and the value, in a scrolling region with the weekdays fixed |
 | CardStack | a deck looked at one card at a time: flick the top card away with the pointer, or use the buttons and ← → Home End; the position is announced, the cards behind are inert |
-| RollingCounter | a number whose digits roll, each on its own wheel, to the new value; the server renders the final value and screen readers get plain text |
+| RollingCounter | a number whose digits roll, each on its own wheel, to the new value; the server renders the final value and screen readers get plain text; `rollIn` rolls up from 0 when it first appears, `size="inherit"` takes the type of where it sits |
 | ChartLegend | the legend the charts draw, on its own: mark, label and value per entry |
 | SchemaForm | a form built from a JSON Schema: validates on submit, focuses the first error, works as the `<form>` of a SvelteKit action; lists of strings or numbers are TagInputs (`items.pattern`) and lists of objects are groups with Add and Remove (`minItems` / `maxItems`) |
 | Popover | a non-modal panel anchored to its trigger |
@@ -193,6 +196,7 @@ Requires Svelte 5.29 or later.
 | Svelte transitions | `fade`, `rise`, `scaleIn` (overlays), `slide` (sheets), `collapse` (height auto), `stagger(i)` for a list, `crossfade()` for an item that changes place |
 | Attachments | `press()`, `shimmer()`, `drawCheck()` (a stroke that draws itself), `rollNumber(value)`, `tabIndicator(active)`, `impact()` (an anime impact frame on a confirm) |
 | Functions | `shake(node)`, `viewTransition(update)`, `themeTransition(update, { from, style, duration })`, `playImpact(el)`, `prefersReducedMotion()` |
+| Motion level | `motionLevel()`, `setMotionLevel("full" \| "calm" \| "reduce" \| null)`, `ambientMotion()`, and `motion.level` / `motion.ambient` (reactive) |
 
 `themeTransition` switches the theme inside a View Transition revealed from the click: a clean
 `circle`, an `ink` blot with a ragged edge, or a `fade`. Its CSS is in `tallao/base.css`; a site
@@ -204,8 +208,46 @@ and plays a burst on one shared canvas over the page on click: `flavor: "manga"`
 Everything else is 120–240 ms, on opacity and transform, interruptible and safe to import on the
 server (a reveal lasts 650 ms by default, an impact about a second). Reduced motion is one switch: the system setting, or `data-tallao-motion="reduce"` on
 `<html>` (an app setting; `"full"` overrides the system). The tokens drop to no duration, the
-library stops moving, and the kit's own components (dialogs, sheets, menus, toasts, the Tabs
-underline, the Accordion, new DataTable rows) follow.
+library stops moving, and the kit's own components (dialogs, sheets, menus, popovers, tooltips,
+the Combobox list, toasts, the Tabs underline, the Accordion, new DataTable rows, FlowNode's
+running ring) follow.
+
+Between the two sits `"calm"`, for an effects setting a person chooses: what answers them still
+moves (menus, tabs, toasts, spinners), and ambient loops stand still (Beam's pulse, FloatingScene's
+drift, the aurora Button, the live dots of Badge, Sidebar, StatusBar and SyncStatus). Mark an
+app's own loops with the `ta-ambient` class (from `tallao/base.css`), and gate a canvas or a shader
+on `motion.ambient`. Keeping the choice is the app's: set the attribute before the first paint.
+
+```svelte
+<script>
+  import { motion } from "tallao/motion";
+  $effect(() => {
+    if (!motion.ambient) return;
+    return startShader(canvas); // stops when the level leaves "full"
+  });
+</script>
+<MenuItem checkType="radio" checked={motion.level === "calm"} onclick={() => motion.set("calm")}>Calm</MenuItem>
+```
+
+## An instrument panel
+
+For a console that should read as a cockpit (a bot's control panel, a game's HUD), `tallao/base.css`
+has two utility classes and the charts take two tokens. All of it is opt-in.
+
+| Piece | What it does |
+| --- | --- |
+| `ta-cut` (`ta-cut-sm`) | two corners cut at 45° and two barely rounded (`corner-shape: bevel round`, rounded where the browser lacks it), with two small corner marks inside; `-sm` for chips and rows, without marks. Tokens: `--ta-cut-bevel`, `--ta-cut-round`, `--ta-cut-bevel-sm`, `--ta-cut-round-sm`, `--ta-cut-mark` |
+| `ta-lock` | on something a person can open: four brackets close in around it on hover and on keyboard focus inside it. Stays at the "calm" motion level, instant at "reduce". Token: `--ta-lock-color` |
+| `--ta-chart-grid-dash`, `--ta-chart-grid-width` | the guide lines of BarChart, LineChart and ScatterChart as dots (`1 5`); the base line stays solid |
+| BarList `segmented` | each bar as a row of LED segments |
+| StatusLight, DotMatrix | a lamp and a word for one state in a line of text; a trend as columns of dots |
+
+```svelte
+<a href="/modules/welcome" class="ta-cut ta-lock">…</a>
+<style>
+  :root { --ta-chart-grid-dash: 1 5; --ta-lock-color: rgb(0 229 255); }
+</style>
+```
 
 ## How an app uses it
 
@@ -285,6 +327,42 @@ Popover, Tooltip, DropdownMenu and Combobox share `src/lib/internal/`:
   and repositions on scroll or resize.
 - **A layer stack**: Escape closes only the top layer (and not the `<dialog>` that contains it);
   a click outside closes the layers that do not contain it.
+- **Enter and exit**: each layer (DropdownMenu, ContextMenu, Popover, Tooltip, the Combobox list,
+  DatePicker's calendar, toasts, and Dialog, Sheet and Command through Dialog) fades in from
+  `@starting-style` with a small scale or lift, and fades out when it closes: `display` and
+  `overlay` transition with `allow-discrete`, so the browser keeps it painted in the top layer
+  until it has gone. `--ta-duration-enter` / `--ta-duration-exit` and `--ta-ease-enter` /
+  `--ta-ease-exit` set the timing; under reduced motion nothing moves.
+
+### Glass or solid: the floating surface tokens
+
+Every floating surface (menus, context menus, popovers, the Combobox list, DatePicker's calendar,
+dialogs, sheets, the Command palette, toasts, MegaMenu's panel, SelectionBar, StatusBar) reads
+these tokens, each with a fallback in the component, so leaving them unset keeps today's solid
+card (also inside a Shadow DOM without `tokens.css`):
+
+| Token | What it is | Default |
+| --- | --- | --- |
+| `--ta-float` | surface colour, as an RGB triplet (`24 24 27`) | `var(--ta-surface)` |
+| `--ta-float-alpha` | its opacity, 0 to 1 | `1` |
+| `--ta-float-blur` | a length, applied as `backdrop-filter: blur(…)` | `0px` |
+| `--ta-float-edge` / `--ta-float-edge-alpha` | the 1px border's colour (RGB triplet) and opacity | `var(--ta-border)` / `1` |
+| `--ta-float-ring` | an extra shadow drawn first (an inner luminous line) | none |
+
+```css
+/* Glass, for the whole app (or any ancestor of the layers). */
+:root {
+  --ta-float-alpha: 0.78;
+  --ta-float-blur: 16px;
+  --ta-float-edge: 255 255 255;
+  --ta-float-edge-alpha: 0.1;
+  --ta-float-ring: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+```
+
+Keep `--ta-float` a colour text reads on without the blur: a browser without `backdrop-filter`
+draws only the colour. Tooltip is not a surface but an inverted label (text colour as its
+background), so it does not read them.
 
 ## SvelteKit
 
