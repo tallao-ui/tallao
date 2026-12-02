@@ -84,10 +84,10 @@
   }
   .ta-shortcuts-group {
     margin: 0.25rem 0 0;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    letter-spacing: var(--ta-label-tracking, 0.06em);
+    text-transform: var(--ta-label-case, uppercase);
     color: rgb(var(--ta-text-dim));
   }
   dl {

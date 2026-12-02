@@ -177,7 +177,7 @@
   }
   .ta-calheat-scroll:focus-visible { outline: 2px solid rgb(var(--ta-accent) / 0.6); outline-offset: 2px; }
 
-  .ta-calheat-table { border-collapse: separate; border-spacing: 3px; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); }
+  .ta-calheat-table { border-collapse: separate; border-spacing: 3px; font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); }
   .ta-calheat-table th { padding: 0; font-weight: 500; text-align: left; white-space: nowrap; }
   .ta-calheat-table td { padding: 0; }
   .ta-calheat-month { height: 1rem; }
@@ -201,7 +201,7 @@
   .ta-calheat-day--0 { background: rgb(var(--ta-elevated)); box-shadow: inset 0 0 0 1px rgb(var(--ta-border)); }
   .ta-calheat-pad { width: 0.75rem; height: 0.75rem; }
 
-  .ta-calheat-scale { display: flex; align-items: center; gap: 0.375rem; margin: 0; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); }
+  .ta-calheat-scale { display: flex; align-items: center; gap: 0.375rem; margin: 0; font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); }
   .ta-calheat-steps { display: inline-flex; gap: 3px; --ta-calheat-tone: var(--ta-calheat-color, rgb(var(--ta-accent))); }
   .ta-calheat-steps .ta-calheat-day { display: inline-block; }
 

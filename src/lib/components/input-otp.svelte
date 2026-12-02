@@ -256,7 +256,7 @@
     height: 2.75rem;
     font-family: var(--ta-font-mono);
     font-size: 1.125rem;
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-text));
     background: rgb(var(--ta-bg));
     border: 1px solid rgb(var(--ta-border));

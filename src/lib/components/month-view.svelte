@@ -184,7 +184,7 @@
   .ta-monthview-title {
     margin: 0;
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
   }
 
   .ta-monthview-month {
@@ -210,10 +210,10 @@
 
   .ta-monthview-grid th {
     padding: 0.25rem 0;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    letter-spacing: var(--ta-label-tracking, 0.05em);
+    text-transform: var(--ta-label-case, uppercase);
     color: rgb(var(--ta-text-dim));
   }
 
@@ -234,7 +234,7 @@
     justify-content: center;
     width: 1.5rem;
     height: 1.5rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     font-variant-numeric: tabular-nums;
     color: rgb(var(--ta-text-dim));
     border-radius: 9999px;
@@ -242,7 +242,7 @@
   .ta-monthview-day[aria-current="date"] .ta-monthview-number {
     color: rgb(var(--ta-on-accent));
     background: var(--ta-accent-fill, color-mix(in srgb, rgb(var(--ta-accent)) 88%, black));
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
   }
   .ta-monthview-outside { opacity: 0.55; }
 

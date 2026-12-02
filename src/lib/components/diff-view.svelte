@@ -272,7 +272,7 @@
     align-items: center;
     gap: 0.25rem;
     flex-shrink: 0;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
   }
   .ta-diff-sign {
@@ -283,8 +283,8 @@
     height: 1rem;
     flex-shrink: 0;
     font-family: var(--ta-font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-bold, 700);
     line-height: 1;
     border-radius: 0.1875rem;
     color: rgb(var(--ta-text-dim));
@@ -314,10 +314,10 @@
   .ta-diff-side {
     display: block;
     margin-bottom: 0.125rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: var(--ta-label-tracking, 0.04em);
+    text-transform: var(--ta-label-case, uppercase);
     color: rgb(var(--ta-text-dim));
   }
 
@@ -335,7 +335,7 @@
     position: absolute;
     left: 0;
     font-family: var(--ta-font-mono);
-    font-weight: 700;
+    font-weight: var(--ta-weight-bold, 700);
     color: rgb(var(--ta-text-dim));
   }
   .ta-diff del.ta-diff-text { text-decoration: line-through; text-decoration-color: rgb(var(--ta-danger) / 0.7); color: rgb(var(--ta-text-dim)); }

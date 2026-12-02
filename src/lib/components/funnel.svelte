@@ -92,7 +92,7 @@
 
 <style>
   .ta-funnel { margin: 0; display: flex; flex-direction: column; gap: 0.625rem; min-width: 0; color: rgb(var(--ta-text)); }
-  .ta-funnel-title { font-size: 0.875rem; font-weight: 600; }
+  .ta-funnel-title { font-size: 0.875rem; font-weight: var(--ta-weight-strong, 600); }
   .ta-funnel-empty { margin: 0; padding: 2rem 1rem; text-align: center; font-size: 0.8125rem; color: rgb(var(--ta-text-dim)); border: 1px dashed rgb(var(--ta-border)); border-radius: var(--ta-radius); }
 
   .ta-funnel-steps { display: flex; flex-direction: column; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
@@ -105,7 +105,7 @@
   .ta-funnel-track { display: flex; height: 1.5rem; border-radius: var(--ta-radius-sm); background: rgb(var(--ta-elevated) / 0.5); }
   .ta-funnel--center .ta-funnel-track { justify-content: center; }
   .ta-funnel-bar { display: block; height: 100%; min-width: 3px; border-radius: var(--ta-radius-sm); background: var(--ta-funnel-color); }
-  .ta-funnel-kept { font-size: 0.75rem; color: rgb(var(--ta-text-dim)); }
+  .ta-funnel-kept { font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); }
   .ta-funnel--center .ta-funnel-kept { text-align: center; }
 
   .ta-funnel-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

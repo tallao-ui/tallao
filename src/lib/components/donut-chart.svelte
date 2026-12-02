@@ -129,8 +129,8 @@
   .ta-donut--bottom .ta-donut-svg { align-self: center; }
   .ta-donut-key { flex: 1 1 10rem; min-width: 0; }
 
-  .ta-donut-value { fill: rgb(var(--ta-text)); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .ta-donut-label { fill: rgb(var(--ta-text-dim)); font-size: 12px; }
+  .ta-donut-value { fill: rgb(var(--ta-text)); font-size: 30px; font-weight: var(--ta-weight-bold, 700); font-variant-numeric: tabular-nums; }
+  .ta-donut-label { fill: rgb(var(--ta-text-dim)); font-size: var(--ta-text-xs, 12px); }
 
   .ta-donut-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 </style>

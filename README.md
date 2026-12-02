@@ -38,6 +38,11 @@ The `main` branch, before a release, installs from GitHub with `pnpm add github:
 </script>
 ```
 
+Re-theme the kit by setting `--ta-*` variables at document level (see `tokens.css`). Five of
+them are optional and only adjust the type voice: `--ta-weight-strong` and `--ta-weight-bold`
+(the 600 and the 700/800 weights), `--ta-label-case` and `--ta-label-tracking` (small labels in
+capitals) and `--ta-text-xs` (the smallest text). Unset, every component keeps its own look.
+
 The map lives apart because it pulls in Leaflet: `import { GameMap } from "tallao/map"`
 (install `leaflet` and `sveaflet`). So does the code editor, because of CodeMirror:
 `import { CodeEditor } from "tallao/code"` (install `@codemirror/state`, `view`,

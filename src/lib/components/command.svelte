@@ -326,10 +326,10 @@
 
   .ta-command-group {
     padding: 0.5rem 0.5rem 0.25rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    letter-spacing: var(--ta-label-tracking, 0.04em);
+    text-transform: var(--ta-label-case, uppercase);
     color: rgb(var(--ta-text-dim));
   }
 
@@ -356,12 +356,12 @@
   .ta-command-title,
   .ta-command-desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ta-command-title { font-weight: 500; }
-  .ta-command-desc { font-size: 0.75rem; color: rgb(var(--ta-text-dim)); }
+  .ta-command-desc { font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); }
 
   .ta-command-badge {
     flex-shrink: 0;
     padding: 0.0625rem 0.5rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     font-weight: 500;
     color: rgb(var(--ta-text-dim));
     background: rgb(var(--ta-elevated));
@@ -372,7 +372,7 @@
   .ta-command-shortcut {
     padding: 0.05rem 0.4rem;
     font-family: var(--ta-font-mono);
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-text-dim));
     border: 1px solid rgb(var(--ta-border));
     border-radius: var(--ta-radius-sm);

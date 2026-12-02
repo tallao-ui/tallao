@@ -128,7 +128,7 @@
   .ta-insight--warning .ta-insight-mark { color: rgb(var(--ta-warning)); background: rgb(var(--ta-warning) / 0.12); }
   .ta-insight--negative .ta-insight-mark { color: rgb(var(--ta-danger)); background: rgb(var(--ta-danger) / 0.12); }
 
-  .ta-insight-title { margin: 0; min-width: 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+  .ta-insight-title { margin: 0; min-width: 0; font-size: 0.9375rem; font-weight: var(--ta-weight-strong, 600); line-height: 1.4; overflow-wrap: anywhere; }
   .ta-insight-text { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: rgb(var(--ta-text-dim)); }
 
   /* The KpiCard without its own frame: this card is the frame. */

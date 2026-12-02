@@ -310,18 +310,18 @@
 
   .ta-upload-choose {
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-accent-hover));
     cursor: pointer;
   }
   .ta-upload-zone--off .ta-upload-choose { cursor: not-allowed; }
 
-  .ta-upload-drop { font-size: 0.75rem; }
+  .ta-upload-drop { font-size: var(--ta-text-xs, 0.75rem); }
 
   .ta-upload-rejections {
     margin: 0;
     padding-left: 1rem;
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-danger));
   }
 
