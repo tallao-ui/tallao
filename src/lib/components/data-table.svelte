@@ -750,7 +750,7 @@
   .ta-datatable-sort:hover { color: rgb(var(--ta-text)); }
   .ta-datatable-sort:focus-visible { outline: 2px solid rgb(var(--ta-accent) / 0.6); outline-offset: 2px; border-radius: var(--ta-radius-sm); }
 
-  .ta-datatable-arrow { font-size: 0.75rem; opacity: 0.7; }
+  .ta-datatable-arrow { font-size: var(--ta-text-xs, 0.75rem); opacity: 0.7; }
 
   /* The row the keyboard is on: an accent bar, and the halo of what is active where the app
      sets --ta-glow. */

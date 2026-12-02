@@ -361,7 +361,7 @@
     padding: 1rem;
   }
   .ta-megamenu-featured-title {
-    font-weight: 700;
+    font-weight: var(--ta-weight-bold, 700);
     font-size: 1.05rem;
     color: #fff;
     text-shadow: 0 2px 10px rgb(0 0 0 / 0.6);
@@ -376,16 +376,16 @@
     gap: 0.35rem;
     margin-top: 0.35rem;
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-accent));
   }
 
   .ta-megamenu-title {
     padding: 0.25rem 0.625rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-bold, 700);
+    text-transform: var(--ta-label-case, uppercase);
+    letter-spacing: var(--ta-label-tracking, 0.06em);
     color: rgb(var(--ta-muted));
   }
   .ta-megamenu-group ul {
@@ -442,10 +442,10 @@
     padding: 0.05rem 0.4rem;
     border-radius: 999px;
     background: rgb(var(--ta-elevated));
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
+    text-transform: var(--ta-label-case, uppercase);
+    letter-spacing: var(--ta-label-tracking, 0.04em);
     color: rgb(var(--ta-muted));
   }
   .ta-megamenu-tag--badge {
@@ -453,7 +453,7 @@
     color: rgb(var(--ta-accent));
   }
   .ta-megamenu-description {
-    font-size: 0.75rem;
+    font-size: var(--ta-text-xs, 0.75rem);
     color: rgb(var(--ta-muted));
     white-space: nowrap;
     overflow: hidden;
@@ -468,7 +468,7 @@
     padding: 0.55rem;
     border-top: 1px solid rgb(var(--ta-border));
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-accent));
     border-radius: 0 0 var(--ta-radius) var(--ta-radius);
   }

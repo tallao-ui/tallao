@@ -156,7 +156,7 @@
   }
   .ta-status-tile-word {
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: var(--ta-weight-bold, 700);
     color: rgb(var(--ta-status-tone));
   }
   .ta-status-tile--unknown .ta-status-tile-word {

@@ -111,7 +111,7 @@
 
 <style>
   .ta-cohort { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; color: rgb(var(--ta-text)); }
-  .ta-cohort-title { margin: 0; font-size: 0.875rem; font-weight: 600; }
+  .ta-cohort-title { margin: 0; font-size: 0.875rem; font-weight: var(--ta-weight-strong, 600); }
   .ta-cohort-hidden {
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
     clip-path: inset(50%); white-space: nowrap; border: 0;

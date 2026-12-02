@@ -60,7 +60,7 @@
 </ul>
 
 <style>
-  .ta-legend { display: flex; flex-wrap: wrap; gap: 0.375rem 0.875rem; margin: 0; padding: 0; list-style: none; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); min-width: 0; }
+  .ta-legend { display: flex; flex-wrap: wrap; gap: 0.375rem 0.875rem; margin: 0; padding: 0; list-style: none; font-size: var(--ta-text-xs, 0.75rem); color: rgb(var(--ta-text-dim)); min-width: 0; }
   .ta-legend--vertical { flex-direction: column; flex-wrap: nowrap; gap: 0.375rem; }
   .ta-legend-item { display: flex; align-items: center; gap: 0.375rem; min-width: 0; }
   .ta-legend-label { min-width: 0; overflow-wrap: anywhere; }

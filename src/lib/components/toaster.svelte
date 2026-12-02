@@ -183,8 +183,8 @@
   .ta-toast-action {
     padding: 0.25rem 0.5rem;
     font: inherit;
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--ta-text-xs, 0.75rem);
+    font-weight: var(--ta-weight-strong, 600);
     color: rgb(var(--ta-accent-hover));
     background: none;
     border: 1px solid rgb(var(--ta-border));

@@ -69,7 +69,7 @@
   .ta-roll {
     position: relative;
     display: inline-flex;
-    font-weight: 700;
+    font-weight: var(--ta-weight-bold, 700);
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
     color: rgb(var(--ta-text));

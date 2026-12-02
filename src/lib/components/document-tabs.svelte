@@ -267,7 +267,7 @@
   }
   .ta-doctab--selected {
     color: rgb(var(--ta-text));
-    font-weight: 600;
+    font-weight: var(--ta-weight-strong, 600);
     background: rgb(var(--ta-surface));
     border-bottom-color: rgb(var(--ta-accent));
   }
