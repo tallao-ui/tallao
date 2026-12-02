@@ -415,3 +415,24 @@ describe("server rendering of StatusBar", () => {
     expect(render(StatusBars).body).toBe(body);
   });
 });
+
+import ImageCropper from "$lib/components/image-cropper.svelte";
+
+describe("server rendering of ImageCropper", () => {
+  it("renders the frame centred, with no canvas, the same every time", () => {
+    const props = { src: "data:image/png;base64,AAAA", round: true, outputSize: 128 };
+    const { body } = render(ImageCropper, { props });
+    expect(body).toContain('role="application"');
+    expect(body).toContain('aria-label="Crop area"');
+    expect(body).toContain("ta-image-cropper-mask");
+    expect(body).not.toContain("<canvas");
+    expect(render(ImageCropper, { props }).body).toBe(body);
+  });
+
+  it("without src renders an empty frame with its label", () => {
+    const { body } = render(ImageCropper, { props: { src: null } });
+    expect(body).toContain("No image");
+    expect(body).not.toContain("<img");
+    expect(body).toContain('tabindex="-1"');
+  });
+});
