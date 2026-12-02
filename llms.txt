@@ -76,6 +76,91 @@ Props:
 - `type?: string`
 - `disabled?: boolean`
 
+### ColorPicker
+
+A colour as a hex string (`value`, bindable.
+
+```svelte
+<ColorPicker />
+```
+
+Props:
+- `value?: string` — The colour as hex (bindable); 6 digits, or 8 with `alpha` when it is not opaque.
+- `alpha?: boolean` — Shows the opacity slider and allows 8-digit hex.
+- `swatches?: ColorSwatch[]` — Preset colours under the panel.
+- `name?: string` — Submits the hex in a plain <form>.
+- `disabled?: boolean`
+- `inline?: boolean` — The panel sits in the page (default); false shows a trigger that opens it in a Popover.
+- `open?: boolean` — Whether the Popover is open (bindable; only with `inline={false}`).
+- `ariaLabel?: string` — Accessible name of the whole picker when it is not inside a Field.
+- `areaLabel?: string`
+- `hueLabel?: string`
+- `alphaLabel?: string`
+- `hexLabel?: string`
+- `swatchesLabel?: string`
+- `class?: string`
+- `onchange?: (value: string) => void` — Every change of colour (each drag step included), with the new hex.
+
+### EmojiPicker
+
+An inline panel to pick an emoji.
+
+```svelte
+<EmojiPicker onselect={(e) => insert(e.char ?? `:${e.name}:`)} custom={serverEmoji} />
+```
+
+Props:
+- `custom?: CustomEmoji[]` — The app's own emoji (images), shown in a "Custom" tab and searched with the rest.
+- `recent?: string[]` — Ids of the recently used emoji, newest first (bindable); in memory by default.
+- `maxRecent?: number` — How many recent emoji are kept (default 16).
+- `columns?: number` — Cells per row (default 8).
+- `onselect?: (emoji: EmojiItem) => void` — An emoji was picked.
+- `trigger?: import("svelte").Snippet<[TriggerProps]>` — A trigger to open the picker in a Popover (it gets the props, like Popover's).
+- `open?: boolean` — Whether that Popover is open (bindable).
+- `closeOnSelect?: boolean` — Close the Popover after a pick (default true).
+- `ariaLabel?: string` — Accessible name of the picker; by default "Emoji picker".
+- `searchLabel?: string`
+- `class?: string`
+
+### TemplateTextarea
+
+A textarea for message templates that autocompletes variables.
+
+```svelte
+<TemplateTextarea bind:value name="welcome" variables={[{ name: "user", description: "Who joined", example: "Ana" }]} />
+```
+
+Props:
+- `value?: string` — The template text (bindable).
+- `variables?: TemplateVariable[]` — The variables offered.
+- `trigger?: string` — What opens the list (default "{").
+- `close?: string` — What closes a variable (default "}").
+- `maxSuggestions?: number` — How many matches the list shows at most (default 8).
+- `rows?: number`
+- `mono?: boolean` — Monospaced text (code-like templates).
+- `disabled?: boolean`
+- `ref?: HTMLTextAreaElement` — The native element (bind:ref).
+- `listLabel?: string` — Accessible name of the list; by default "Variables".
+- `class?: string`
+- `oninsert?: (variable: TemplateVariable) => void` — A variable was inserted.
+
+### PasswordStrength
+
+A meter of how hard a password is to guess, for under a password field.
+
+```svelte
+<PasswordStrength id="pw-strength" value={pw} userInputs={[email]} />
+```
+
+Props:
+- `value?: string` — The password to rate.
+- `minLength?: number` — Below this length the score is at most 1 and a hint asks for more (default 8).
+- `userInputs?: string[]` — Words of the person's own (name, email) that should not be in the password.
+- `hints?: boolean` — Show the hints (default true).
+- `maxHints?: number` — How many hints at most (default 3).
+- `label?: string` — Visible name of the meter; by default "Password strength".
+- `class?: string`
+
 ### PasswordInput
 
 A password (or secret key) field with a button that shows and hides what was typed.
@@ -687,6 +772,7 @@ Props:
 - `ariaLabel?: string`
 - `disabled?: boolean`
 - `size?: "sm" | "md"`
+- `variant?: "default" | "liquid"` — "liquid": the thumb stretches like a droplet while it moves.
 - `name?: string` — Name in a form: on submits `name=value`, off submits nothing (like a checkbox).
 - `value?: string`
 - `class?: string`
@@ -2021,6 +2107,10 @@ Props:
 - `rows?: number` — Dots per column.
 - `floor?: number` — Where the columns start, as a share of the quietest non-zero value (0 = from zero).
 - `color?: string` — Any CSS colour for the lit dots.
+- `scrub?: boolean` — A column cursor driven by the pointer and the arrow keys, with a tooltip.
+- `columns?: string[]` — The columns' names for the tooltip ("Mon", "12:00"), one per value.
+- `format?: (value: number) => string` — Formats a value for the tooltip.
+- `onscrub?: (index: number | null, value: number | null) => void` — The column under the cursor, and its value; both null when the cursor leaves.
 - `class?: string`
 
 ### StatusBar
@@ -3084,6 +3174,481 @@ Props:
 - `announce?: boolean` — Reads each new event aloud, politely.
 - `emptyText?: string` — Shown when there are no events.
 - `item?: Snippet<[FeedEvent]>` — Draws an event instead of the default row.
+- `class?: string`
+
+### EdgeLight
+
+A wrapper whose border glows toward the pointer.
+
+```svelte
+<EdgeLight><Card>…</Card></EdgeLight>
+```
+
+Props:
+- `color?: string` — A token name ("accent", "accent-2", "success"…) or an rgb triplet ("34 211 238").
+- `intensity?: number` — How bright the glow is, 0 to 1.
+- `radius?: number` — The reach of the glow around the pointer, in pixels.
+- `as?: string` — The element to render (div, section, article, li…).
+- `class?: string`
+- `children?: Snippet`
+
+### TiltCard
+
+A card that tilts in 3D toward the pointer, with a glare that slides across it like light on a glossy print.
+
+```svelte
+<TiltCard><h3>Pro plan</h3><a href="/pricing">See plans</a></TiltCard>
+```
+
+Props:
+- `max?: number` — The largest tilt on either axis, in degrees.
+- `glare?: boolean` — Draws the glare that follows the pointer.
+- `perspective?: number` — Distance of the viewer, in pixels: smaller is a stronger 3D effect.
+- `as?: string` — The element to render (div, article, li, a…).
+- `class?: string`
+- `children?: Snippet`
+
+### GlassBubble
+
+A round glass lens over content that you drag around.
+
+```svelte
+<GlassBubble><img src="/hero.jpg" alt="Our studio" /></GlassBubble>
+```
+
+Props:
+- `x?: number` — Horizontal centre of the lens inside the box, in pixels. Bindable.
+- `y?: number` — Vertical centre of the lens inside the box, in pixels. Bindable.
+- `size?: number` — Diameter of the lens, in pixels.
+- `zoom?: number` — How much it magnifies (1 is none).
+- `refraction?: number` — How far the rim bends the picture, in pixels (the displacement filter only).
+- `mirror?: boolean` — Without the displacement filter, draw a scaled copy of the content in the lens.
+- `onmove?: (position: { x: number; y: number }) => void` — Called while the lens is dragged, with its new centre.
+- `class?: string`
+- `children?: Snippet` — The content the lens moves over.
+
+### Grain
+
+Film grain over whatever holds it.
+
+```svelte
+<Grain opacity={0.12} scale={1.5} blend="soft-light" animated />
+```
+
+Props:
+- `opacity?: number` — How strong the grain is, 0 to 1.
+- `scale?: number` — Size of the grain: 1 is a 160px tile, 2 is coarser.
+- `blend?: string` — CSS mix-blend-mode with what is below ("overlay", "soft-light", "multiply", "normal"…).
+- `animated?: boolean` — Jitters the grain like film; stops at "calm" and under reduced motion.
+- `class?: string`
+
+### Confetti
+
+A declarative wrapper for `confetti()` from `tallao/motion`.
+
+```svelte
+<Confetti fire={paid}><Button>Pay</Button></Confetti>          fires when `paid` turns true
+<Confetti fire={wins} count={140} colors={["accent", "warning"]}>…</Confetti>   a counter: every change fires
+```
+
+Props:
+- `fire?: unknown` — The trigger: every change to a truthy value fires a burst (a boolean, a counter, a timestamp).
+- `from?: ConfettiOptions["from"]` — Where the burst starts; default the centre of the wrapper.
+- `count?: number` — How many pieces.
+- `colors?: string[]` — Token names, rgb triplets or CSS colours.
+- `spread?: number` — Width of the cone, in degrees.
+- `angle?: number` — Direction of the cone, in degrees (-90 is up).
+- `velocity?: number` — Starting speed.
+- `duration?: number` — Length of the burst, in ms.
+- `ondone?: () => void` — Called when a burst has finished.
+- `class?: string`
+- `children?: Snippet`
+
+### SwipeDeck
+
+A pile of cards to decide on one by one.
+
+```svelte
+<SwipeDeck items={requests} leftLabel="Reject" rightLabel="Approve" onswipe={(r, side) => decide(r, side)} onundo={(r) => reopen(r)}>
+  {#snippet card(request)}<RequestCard {request} />{/snippet}
+  {#snippet empty()}<EmptyState title="All caught up" />{/snippet}
+</SwipeDeck>
+```
+
+Props:
+- `items: T[]`
+- `index?: number` — Position of the top card in `items` (bindable).
+- `leftLabel?: string` — Text of the left button and of the left-swipe hint ("Reject").
+- `rightLabel?: string` — Text of the right button and of the right-swipe hint ("Approve").
+- `label?: string` — Accessible name of the deck.
+- `undoLabel?: string`
+- `itemLabel?: (item: T) => string` — A short name for an item, used in the announcement ("Approve: Kaela").
+- `peek?: number` — How many cards show behind the top one.
+- `class?: string`
+- `onswipe?: (item: T, side: SwipeSide) => void` — A decision on the top card.
+- `onundo?: (item: T, side: SwipeSide) => void` — With it, an Undo button brings the last decided card back.
+- `card: Snippet<[T, number]>` — Draws one card; gets the item and its index.
+- `empty?: Snippet` — Shown when no card is left.
+
+### WheelPicker
+
+An iOS-style scroll wheel.
+
+```svelte
+<WheelPicker {options} />
+```
+
+Props:
+- `options: WheelOption[]`
+- `value?: string | number` — The selected option's value (bindable). Without one, the first option.
+- `name?: string` — Submits the value in a hidden input with this name.
+- `ariaLabel?: string` — Accessible name, when it is not inside a Field.
+- `rows?: number` — Rows on show, an odd number (5 by default).
+- `class?: string`
+- `onchange?: (value: string | number) => void`
+
+### TimeWheel
+
+A time picked on WheelPickers side by side.
+
+```svelte
+<TimeWheel />
+```
+
+Props:
+- `value?: string` — "HH:MM", 24 hours (bindable).
+- `name?: string` — Submits the time in a hidden input with this name.
+- `hour12?: boolean` — Shows 1–12 and an AM / PM wheel; the value stays in 24 hours.
+- `minuteStep?: number` — Minutes between rows of the minutes wheel (1 by default).
+- `label?: string` — Accessible name of the group, when it is not inside a Field.
+- `hoursLabel?: string`
+- `minutesLabel?: string`
+- `periodLabel?: string`
+- `amLabel?: string`
+- `pmLabel?: string`
+- `rows?: number` — Rows on show in each wheel.
+- `class?: string`
+- `onchange?: (value: string) => void`
+
+### DateWheel
+
+A date picked on three WheelPickers.
+
+```svelte
+<DateWheel />
+```
+
+Props:
+- `value?: string` — ISO date "YYYY-MM-DD" (bindable).
+- `name?: string` — Submits the date in a hidden input with this name.
+- `locale?: string` — Language of the month names (Intl).
+- `minYear?: number`
+- `maxYear?: number`
+- `label?: string` — Accessible name of the group, when it is not inside a Field.
+- `dayLabel?: string`
+- `monthLabel?: string`
+- `yearLabel?: string`
+- `rows?: number` — Rows on show in each wheel.
+- `class?: string`
+- `onchange?: (value: string) => void`
+
+### DynamicIsland
+
+A pill that sits in a top bar and tells what runs now.
+
+```svelte
+<DynamicIsland activities={[{ id: "deploy", label: "Deploying", detail: "02:14", progress: 0.4 }]}>
+  {#snippet children(activity)}<p>{activity.label}</p>{/snippet}
+  {#snippet actions(activity)}<Button size="sm" onclick={() => stop(activity.id)}>Stop</Button>{/snippet}
+</DynamicIsland>
+```
+
+Props:
+- `activities: IslandActivity[]` — What runs now; the first one shows first.
+- `expanded?: boolean` — Whether the panel is open (bindable).
+- `cycle?: number` — Milliseconds each activity shows when several run. 0 never cycles.
+- `label?: string` — Name of the island's group; defaults to the kit's "Live activity".
+- `nextLabel?: string` — Name of the Next button; defaults to the kit's "Next activity".
+- `compact?: Snippet<[IslandActivity]>` — Replaces the pill's text.
+- `children?: Snippet<[IslandActivity]>` — Replaces the panel's default body.
+- `actions?: Snippet<[IslandActivity]>` — Controls under the panel's body.
+- `onexpandedchange?: (expanded: boolean) => void`
+- `class?: string`
+
+### HubDiagram
+
+A central hub with spokes to the services it talks to (a bot and its gateway, database, queue, webhooks), and packets of light travelling along the spokes as traffic goes in and out.
+
+```svelte
+<HubDiagram bind:this={hub} hubLabel="Bot" hubIcon="bot" nodes={[
+  { id: "db", label: "Database", icon: "database", status: "ok" },
+  { id: "api", label: "Gateway", icon: "globe", status: "warn" },
+]} onselect={(node) => open(node.id)} ambient />
+```
+
+Props:
+- `nodes: HubNode[]`
+- `hubLabel: string` — What the hub is ("Bot").
+- `hubIcon?: IconName`
+- `hub?: Snippet` — Replaces the hub's icon and text.
+- `packets?: HubPacket[]` — Packets to send: a new `id` sends one.
+- `ambient?: boolean` — A slow round of packets of its own (only at the "full" motion level).
+- `packetDuration?: number` — Milliseconds a packet takes along a spoke.
+- `onselect?: (node: HubNode) => void` — Makes each node a button.
+- `label?: string` — Name of the diagram; defaults to the kit's "Connections".
+- `size?: string` — Largest width, any CSS length.
+- `class?: string`
+
+### SegmentCountdown
+
+A countdown to a moment (a launch, the end of a giveaway, a server restart) shown as segments of days, hours, minutes and seconds whose digits roll to the next value.
+
+```svelte
+<SegmentCountdown until="2026-12-24T18:00:00Z" onend={() => (open = true)} />
+```
+
+Props:
+- `until: Date | number | string` — The moment it counts down to.
+- `now?: Date | number | string` — The time of the first render (server and hydration); afterwards the browser's clock.
+- `units?: Unit[]` — Which segments show, largest first.
+- `label?: string` — What the countdown is for, read before the time ("Launch").
+- `endedLabel?: string` — Said once when the time is up; defaults to the kit's "Time is up".
+- `locale?: string`
+- `size?: "sm" | "md" | "lg"`
+- `onend?: () => void`
+- `class?: string`
+
+### WorldClock
+
+The local time in several places at once (where the team, the players or the servers are), with whether it is day or night there and how far each is from the viewer's own time.
+
+```svelte
+<WorldClock zones={[
+  { timeZone: "America/Panama", label: "Panama" },
+  { timeZone: "Europe/Madrid", label: "Madrid" },
+  { timeZone: "Asia/Tokyo", label: "Tokyo" },
+]} analog />
+```
+
+Props:
+- `zones: WorldClockZone[]`
+- `now?: Date | number | string` — The time of the first render (server and hydration); afterwards the browser's clock.
+- `locale?: string`
+- `hour12?: boolean` — Forces a 12-hour (true) or 24-hour (false) clock; by default the locale's.
+- `analog?: boolean` — Draws an analogue face beside each time.
+- `layout?: "row" | "list"`
+- `label?: string` — Name of the list; defaults to the kit's "World clock".
+- `class?: string`
+
+### DotGlobe
+
+A turning sphere of dots that draws the land, with data on top.
+
+```svelte
+<DotGlobe label="Members by region" hub={{ lat: 40.4, lon: -3.7, label: "Madrid" }}
+  points={[{ lat: 19.4, lon: -99.1, value: 420, label: "Mexico City" }]}
+  arcs={[{ from: { lat: 19.4, lon: -99.1 } }]} />
+```
+
+Props:
+- `points?: GlobePoint[]` — Places with a figure, drawn as larger dots.
+- `arcs?: GlobeArc[]` — Great-circle arcs, grown in and crossed by travelling pulses.
+- `hub?: GlobePoint` — The point the arcs converge on when they name no `to`.
+- `speed?: number` — Spin in degrees per second (negative turns the other way). Default 8.
+- `tilt?: number` — Tilt toward the viewer in degrees. Default 18.
+- `density?: number` — How many dots sample the land, as a multiple of the default (0.25–3). Default 1.
+- `dotShape?: "circle" | "square" | "diamond"` — The shape of each land dot.
+- `label?: string` — Accessible name. With it the globe is a focusable `role="img"` with a text alternative; without it, decoration.
+- `pointsLabel?: string` — Name of the hidden list of points (default: the "globePoints" label).
+- `arcsLabel?: string` — Name of the hidden list of arcs (default: the "globeArcs" label).
+- `keysHint?: string` — Help read with the globe (default: the "globeKeys" label).
+- `format?: (value: number) => string` — How a value is written in the text alternative. Default: String(value).
+- `draggable?: boolean` — Drag to spin. Default true.
+- `class?: string`
+
+### ThinkingOrb
+
+A sphere of dots that breathes and turns.
+
+```svelte
+<ThinkingOrb state={speaking ? "speaking" : "idle"} level={audioLevel} status="Reading your server" />
+```
+
+Props:
+- `state?: OrbState` — What the assistant is doing. Default "idle".
+- `level?: number` — Audio level, 0 to 1, that drives the ripple while speaking.
+- `size?: number` — Side of the orb in CSS pixels. Default 160.
+- `dots?: number` — How many dots. Default 720.
+- `status?: string` — Text for screen readers in a polite live region (it is not shown).
+- `announce?: boolean` — Without `status`, announce the state in its own words ("Thinking"). Default false.
+- `class?: string`
+
+### ParticleField
+
+A background of dots that scatter from the pointer and spring back.
+
+```svelte
+<ParticleField shape="text" text="KTG" />
+```
+
+Props:
+- `shape?: ParticleShape` — The figure the dots gather into. Default "none" (scattered).
+- `text?: string` — The text drawn with `shape="text"`.
+- `count?: number` — How many dots. Default: from the area (about one per 700 px², 120 to 1400).
+- `radius?: number` — Reach of the pointer in CSS pixels. Default 90.
+- `dotSize?: number` — Side of each dot in CSS pixels. Default 1.8.
+- `class?: string`
+
+### AsciiWake
+
+A turning 3D shape drawn in text glyphs (a cube, a torus or a sphere, lit from the upper left), with a glyph set to pick.
+
+```svelte
+<AsciiWake shape="torus" glyphs="blocks" style="height: 20rem" />
+```
+
+Props:
+- `shape?: AsciiShape` — The shape that turns. Default "cube".
+- `glyphs?: AsciiGlyphs` — The glyph set. Default "classic".
+- `cell?: number` — Glyph size in CSS pixels (12 or more). Default 14.
+- `speed?: number` — Turning speed, as a multiple of the default. Default 1.
+- `class?: string`
+
+### Metaballs
+
+Blobs that drift, merge and part, filled with a gradient from `--ta-accent` to `--ta-accent-2`.
+
+```svelte
+<Metaballs loading />                       a loader named "Loading"
+<Metaballs count={6} style="width: 12rem; height: 12rem" />   decoration
+```
+
+Props:
+- `loading?: boolean` — A loader: `role="status"` with `label`. Default false (decoration).
+- `label?: string` — What the loader announces (default: the "loading" label).
+- `count?: number` — How many blobs, 2 to 8. Default 5.
+- `speed?: number` — Speed as a multiple of the default. Default 1.
+- `class?: string`
+
+### HoldToConfirm
+
+A button that acts only when held.
+
+```svelte
+<HoldToConfirm tone="danger" onconfirm={remove}>Delete server</HoldToConfirm>
+```
+
+Props:
+- `duration?: number` — How long it must be held, in ms.
+- `tone?: "default" | "danger"`
+- `disabled?: boolean`
+- `hint?: string` — What screen readers hear as the button's description.
+- `class?: string`
+- `onconfirm?: () => void` — Fires once the fill reaches the end.
+- `icon?: import("svelte").Snippet` — Small drawing before the text; it shakes when the hold starts.
+- `children?: import("svelte").Snippet` — The button text.
+
+### SlideToConfirm
+
+A track with a handle to drag to the far end.
+
+```svelte
+<SlideToConfirm label="Slide to publish" onconfirm={publish} resetAfter={2000} />
+```
+
+Props:
+- `label?: string` — Accessible name of the slider, also written on the track.
+- `confirmedLabel?: string` — What the slider says once it is done.
+- `threshold?: number` — How far (0 to 1) the handle must go before it completes by itself.
+- `resetAfter?: number` — Puts the handle back at the start this many ms after it completes.
+- `disabled?: boolean`
+- `tone?: "default" | "danger"`
+- `class?: string`
+- `onconfirm?: () => void`
+- `handle?: import("svelte").Snippet<[{ done: boolean }]>` — Drawing inside the handle (an arrow by default).
+
+### InlineConfirm
+
+A button that asks before it acts, in place.
+
+```svelte
+<InlineConfirm tone="danger" onconfirm={remove}>Delete</InlineConfirm>
+```
+
+Props:
+- `question?: string` — The question asked in place.
+- `confirmLabel?: string`
+- `cancelLabel?: string`
+- `tone?: "default" | "danger"`
+- `size?: "sm" | "md"`
+- `disabled?: boolean`
+- `class?: string`
+- `onconfirm?: () => void`
+- `oncancel?: () => void`
+- `children: import("svelte").Snippet` — The first button's text.
+
+### RadialMenu
+
+A round trigger that fans its `items` out in an arc around itself, each one an icon with its label always written beside it.
+
+```svelte
+<RadialMenu label="Quick actions" items={[
+  { icon: "plus", label: "New", onselect: create },
+  { icon: "copy", label: "Duplicate", onselect: duplicate },
+]} />
+```
+
+Props:
+- `label: string` — Accessible name of the trigger and of the menu.
+- `items: RadialMenuItem[]`
+- `radius?: number` — Distance from the trigger's centre to each item's centre, in px.
+- `spread?: number` — Degrees the arc covers (360 for a full ring).
+- `startAngle?: number` — Degrees of the first item: 0 = right, -90 = up, growing clockwise.
+- `stagger?: number` — Delay between one item and the next as they fan out, in ms.
+- `open?: boolean`
+- `class?: string`
+- `onOpenChange?: (open: boolean) => void`
+- `children?: Snippet<[{ open: boolean }]>` — The trigger's drawing (a plus that turns into a cross by default).
+
+### HoverCard
+
+A preview card for a trigger (a member, a link, a channel).
+
+```svelte
+<HoverCard>
+  {#snippet trigger(props)}<a {...props} href="/u/ana">@ana</a>{/snippet}
+  <Avatar name="Ana Ruiz" /> <p>Moderator since 2021</p>
+</HoverCard>
+```
+
+Props:
+- `open?: boolean`
+- `placement?: Placement`
+- `delay?: number` — Wait before opening on hover, in ms (focus opens it at once).
+- `closeDelay?: number` — Wait before closing once the pointer and focus have left, in ms.
+- `ariaLabel?: string` — Accessible name of the card, when its content has no heading to name it.
+- `class?: string`
+- `onOpenChange?: (open: boolean) => void`
+- `trigger: import("svelte").Snippet<[TriggerProps]>`
+- `children?: import("svelte").Snippet`
+
+### AvatarGroup
+
+A row of overlapping Avatars (who is in a channel, who reviewed, who is online) that shows at most `max` faces and a "+N" chip for the rest.
+
+```svelte
+<AvatarGroup max={3} avatars={[{ name: "Ana Ruiz" }, { name: "Bo Chen", src: "/bo.png" }]} />
+```
+
+Props:
+- `avatars: AvatarGroupPerson[]`
+- `max?: number` — How many faces to show before the "+N" chip.
+- `total?: number` — The real count, when `avatars` is only the first part of it.
+- `size?: "sm" | "md" | "lg"`
+- `shape?: "circle" | "square"`
+- `tooltip?: boolean` — Each name in a Tooltip, on hover and on focus.
+- `ariaLabel?: string` — Accessible name of the list; "{total} people" by default.
+- `moreLabel?: string` — Text the "+N" chip is read as: "{n}" and "{total}" are replaced.
 - `class?: string`
 
 ## Components (`tallao/map`)

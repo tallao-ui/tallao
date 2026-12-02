@@ -56,6 +56,11 @@
       "svelte": "./dist/motion/index.js",
       "default": "./dist/motion/index.js"
     },
+    "./sound": {
+      "types": "./dist/sound/index.d.ts",
+      "svelte": "./dist/sound/index.js",
+      "default": "./dist/sound/index.js"
+    },
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",
     "./llms.txt": "./llms.txt",

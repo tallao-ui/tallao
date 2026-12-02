@@ -6,6 +6,12 @@
     CategoryNav,
     GlassPanel,
     ThemeToggle,
+    EdgeLight,
+    TiltCard,
+    GlassBubble,
+    Grain,
+    Confetti,
+    Switch as LiquidSwitch,
     Badge,
     Button,
     Card,
@@ -19,6 +25,10 @@
     Field,
     Input,
     PasswordInput,
+    ColorPicker,
+    EmojiPicker,
+    TemplateTextarea,
+    PasswordStrength,
     FloatingScene,
     ScenePlayer,
     ChatThread,
@@ -103,6 +113,25 @@
     SankeyChart,
     StatusLight,
     DotMatrix,
+    SwipeDeck,
+    WheelPicker,
+    TimeWheel,
+    DateWheel,
+    DynamicIsland,
+    HubDiagram,
+    SegmentCountdown,
+    WorldClock,
+    DotGlobe,
+    ThinkingOrb,
+    ParticleField,
+    AsciiWake,
+    Metaballs,
+    HoldToConfirm,
+    SlideToConfirm,
+    InlineConfirm,
+    RadialMenu,
+    HoverCard,
+    AvatarGroup,
   } from "$lib/components";
 
   let { dialogOpen = false }: { dialogOpen?: boolean } = $props();
@@ -315,6 +344,42 @@
     <EventFeed events={[{ id: 1, title: "Read post #42", time: "12:03", tone: "info" }, { id: 2, title: "Run started" }]} />
     <ConfirmDialog title="Are you sure?" onConfirm={() => {}} />
     <GlassPanel liquid aria-label="Glass">Glass</GlassPanel>
+    <EdgeLight color="accent-2"><p>Edge light</p></EdgeLight>
+    <TiltCard><p>Tilt card</p><a href="#tilt">Open</a></TiltCard>
+    <GlassBubble size={64}><p>Under the lens</p></GlassBubble>
+    <div style="position: relative"><p>Grainy</p><Grain animated /></div>
+    <Confetti fire={0}><Button>Celebrate</Button></Confetti>
+    <LiquidSwitch variant="liquid" label="Liquid" />
     <CategoryNav ariaLabel="Groups" current="a" items={[{ id: "a", label: "Welcome", href: "?g=a", icon: "user", count: "3/7", lit: true }, { id: "b", label: "Custom", count: 2, onclick: () => {} }]} />
+    <SwipeDeck items={["Kaela", "Oskar"]} leftLabel="Reject" rightLabel="Approve" onundo={() => {}}>
+      {#snippet card(item)}<p>{item}</p>{/snippet}
+    </SwipeDeck>
+    <WheelPicker options={["EU", "US", "Asia"]} value="US" ariaLabel="Region" name="region" />
+    <Field label="Reset at"><TimeWheel value="18:30" hour12 name="reset" /></Field>
+    <DateWheel value="2001-04-12" locale="en" minYear={1990} maxYear={2010} name="birthday" />
+    <DynamicIsland activities={[{ id: "deploy", label: "Deploying", detail: "02:14", progress: 0.4 }, { id: "sync", label: "Syncing" }]} />
+    <HubDiagram hubLabel="Bot" hubIcon="bot" nodes={[{ id: "db", label: "Database", icon: "database", status: "ok" }, { id: "api", label: "Gateway", icon: "globe", status: "warn" }, { id: "q", label: "Queue", status: "down" }]} onselect={() => {}} />
+    <SegmentCountdown label="Launch" until="2026-12-24T18:00:00Z" now="2026-12-02T12:00:00Z" locale="en" size="sm" />
+    <WorldClock now="2026-12-02T12:00:00Z" locale="en" analog zones={[{ timeZone: "Europe/Madrid", label: "Madrid" }, { timeZone: "Asia/Tokyo", label: "Tokyo" }]} />
+    <DotMatrix scrub data={[120, 98, 0, 143]} columns={["Mon", "Tue", "Wed", "Thu"]} label="Messages per day, last 4 days" />
+    <Field label="Accent"><ColorPicker value="#22d3ee" name="accent" alpha swatches={["#ff3366", { value: "#22d3ee", label: "Cyan" }]} /></Field>
+    <ColorPicker value="#ff3366" inline={false} ariaLabel="Embed color" />
+    <EmojiPicker custom={[{ id: "kit", name: "kit logo", url: "data:image/gif;base64,R0lGODlhAQABAAAAACw=" }]} />
+    <Field label="Welcome message"><TemplateTextarea value="Hi {'{user}'}" name="welcome" variables={[{ name: "user", description: "Who joined", example: "Ana" }]} /></Field>
+    <PasswordStrength value="hunter22" />
+    <DotGlobe label="Members by region" hub={{ lat: 40.4, lon: -3.7, label: "Madrid" }} points={[{ lat: 19.4, lon: -99.1, value: 420, label: "Mexico City" }]} arcs={[{ from: { lat: 19.4, lon: -99.1, label: "Mexico City" } }]} />
+    <ThinkingOrb state="thinking" status="Reading the server" />
+    <div style="position: relative; height: 8rem"><ParticleField shape="ring" /></div>
+    <AsciiWake shape="torus" glyphs="blocks" />
+    <Metaballs loading />
+    <HoldToConfirm tone="danger" onconfirm={() => {}}>Delete server</HoldToConfirm>
+    <SlideToConfirm label="Slide to publish" onconfirm={() => {}} />
+    <InlineConfirm onconfirm={() => {}}>Remove role</InlineConfirm>
+    <RadialMenu label="Quick actions" items={[{ icon: "plus", label: "New" }, { icon: "copy", label: "Duplicate" }]} />
+    <HoverCard ariaLabel="Profile">
+      {#snippet trigger(props)}<a {...props} href="#member">@member</a>{/snippet}
+      <p>Moderator</p>
+    </HoverCard>
+    <AvatarGroup max={2} avatars={[{ name: "Ana Ruiz" }, { name: "Bo Chen" }, { name: "Cleo Diaz" }]} />
   </main>
 </ThemeScope>

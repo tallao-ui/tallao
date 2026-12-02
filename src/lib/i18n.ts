@@ -335,6 +335,111 @@ export interface Labels {
   live: string;
   /** Accessible name of a ShortcutList. */
   keyboardShortcuts: string;
+  /** DotGlobe: help read with a named globe, the names of its hidden lists, an arc (`{from}`, `{to}`) and the hub (`{label}`). */
+  globeKeys: string;
+  globePoints: string;
+  globeArcs: string;
+  globeArc: string;
+  globeHub: string;
+  /** ThinkingOrb: the state in words, announced with `announce`. */
+  orbIdle: string;
+  orbThinking: string;
+  orbSpeaking: string;
+  orbListening: string;
+  /** ColorPicker: the group, the 2D area and its value (`{s}`, `{v}`), the sliders, the hex field and the swatches. */
+  colorPicker: string;
+  colorArea: string;
+  colorAreaValue: string;
+  colorHue: string;
+  colorAlpha: string;
+  colorHex: string;
+  colorSwatches: string;
+  /** EmojiPicker: its name, search, tab list, the categories, the results (`{n}`) and the empty search. */
+  emojiPicker: string;
+  emojiSearch: string;
+  emojiCategories: string;
+  emojiRecent: string;
+  emojiCustom: string;
+  emojiSmileys: string;
+  emojiPeople: string;
+  emojiNature: string;
+  emojiFood: string;
+  emojiActivities: string;
+  emojiTravel: string;
+  emojiObjects: string;
+  emojiSymbols: string;
+  emojiSearchResults: string;
+  emojiResults: string;
+  emojiNone: string;
+  /** TemplateTextarea: name of the variables list, and a variable's sample (`{example}`). */
+  templateVariables: string;
+  templateExample: string;
+  /** PasswordStrength: the meter's name, its verdicts and its hints (`{n}`: the minimum length). */
+  passwordStrength: string;
+  strengthEmpty: string;
+  strengthVeryWeak: string;
+  strengthWeak: string;
+  strengthFair: string;
+  strengthGood: string;
+  strengthStrong: string;
+  passwordCommon: string;
+  passwordPersonal: string;
+  passwordTooShort: string;
+  passwordRepeats: string;
+  passwordSequence: string;
+  passwordMixCase: string;
+  passwordAddNumber: string;
+  passwordAddSymbol: string;
+  passwordLonger: string;
+  /** SwipeDeck: accessible name of the deck, the Undo button, the cards left (`{n}`), and its empty state. */
+  swipeDeck: string;
+  swipeUndo: string;
+  swipeRemaining: string;
+  swipeEmpty: string;
+  /** WheelPicker compositions: names of TimeWheel's and DateWheel's wheels and groups. */
+  wheelHours: string;
+  wheelMinutes: string;
+  wheelPeriod: string;
+  wheelAm: string;
+  wheelPm: string;
+  wheelTime: string;
+  wheelDay: string;
+  wheelMonth: string;
+  wheelYear: string;
+  wheelDate: string;
+  /** Hint read out by HoldToConfirm: the button acts only when held. */
+  holdToConfirm: string;
+  /** Default name of a SlideToConfirm, and what its slider says once it is done. */
+  slideToConfirm: string;
+  confirmed: string;
+  /** The question an InlineConfirm asks in place. */
+  areYouSure: string;
+  /** Default name of an AvatarGroup: "{total}" is replaced. */
+  avatarGroup: string;
+  /** The "+N" chip of an AvatarGroup, read out: "{n}" and "{total}" are replaced. */
+  avatarGroupMore: string;
+  /** DynamicIsland: name of its group, the queue position (`{n}`, `{total}`) and its Next button. */
+  liveActivity: string;
+  activityOf: string;
+  nextActivity: string;
+  /** Default name of a HubDiagram. */
+  connections: string;
+  /** DotMatrix scrub: a column's default name (`{n}`). */
+  dotMatrixColumn: string;
+  /** SegmentCountdown: segment captions, the spoken sentence (`{time}`) and the end. */
+  countdownDays: string;
+  countdownHours: string;
+  countdownMinutes: string;
+  countdownSeconds: string;
+  countdownLeft: string;
+  countdownEnded: string;
+  /** WorldClock: name of the list, day and night, and the offset from the viewer (`{n}` hours). */
+  worldClock: string;
+  clockDay: string;
+  clockNight: string;
+  offsetAhead: string;
+  offsetBehind: string;
+  offsetSame: string;
 }
 
 export const en: Labels = {
@@ -566,6 +671,93 @@ export const en: Labels = {
   refresh: "Refresh",
   live: "Live",
   keyboardShortcuts: "Keyboard shortcuts",
+  globeKeys: "Drag or use the arrow keys to turn the globe; Home resets it.",
+  globePoints: "Places",
+  globeArcs: "Connections",
+  globeArc: "{from} to {to}",
+  globeHub: "{label} (hub)",
+  orbIdle: "Ready",
+  orbThinking: "Thinking",
+  orbSpeaking: "Speaking",
+  orbListening: "Listening",
+  colorPicker: "Color picker",
+  colorArea: "Saturation and brightness",
+  colorAreaValue: "Saturation {s}%, brightness {v}%",
+  colorHue: "Hue",
+  colorAlpha: "Opacity",
+  colorHex: "Hex code",
+  colorSwatches: "Preset colors",
+  emojiPicker: "Emoji picker",
+  emojiSearch: "Search emoji",
+  emojiCategories: "Emoji categories",
+  emojiRecent: "Recently used",
+  emojiCustom: "Custom",
+  emojiSmileys: "Smileys and emotion",
+  emojiPeople: "People and body",
+  emojiNature: "Animals and nature",
+  emojiFood: "Food and drink",
+  emojiActivities: "Activities",
+  emojiTravel: "Travel and places",
+  emojiObjects: "Objects",
+  emojiSymbols: "Symbols",
+  emojiSearchResults: "Search results",
+  emojiResults: "{n} results",
+  emojiNone: "No emoji found",
+  templateVariables: "Variables",
+  templateExample: "e.g. {example}",
+  passwordStrength: "Password strength",
+  strengthEmpty: "Not entered",
+  strengthVeryWeak: "Very weak",
+  strengthWeak: "Weak",
+  strengthFair: "Fair",
+  strengthGood: "Good",
+  strengthStrong: "Strong",
+  passwordCommon: "This is one of the most common passwords",
+  passwordPersonal: "Avoid your name or email",
+  passwordTooShort: "Use at least {n} characters",
+  passwordRepeats: "Avoid repeated characters (aaa)",
+  passwordSequence: "Avoid sequences (abc, 123, qwerty)",
+  passwordMixCase: "Mix upper and lower case letters",
+  passwordAddNumber: "Add a number",
+  passwordAddSymbol: "Add a symbol",
+  passwordLonger: "A longer password is stronger",
+  swipeDeck: "Cards to review",
+  swipeUndo: "Undo",
+  swipeRemaining: "{n} left",
+  swipeEmpty: "Nothing left to review",
+  wheelHours: "Hours",
+  wheelMinutes: "Minutes",
+  wheelPeriod: "AM or PM",
+  wheelAm: "AM",
+  wheelPm: "PM",
+  wheelTime: "Time",
+  wheelDay: "Day",
+  wheelMonth: "Month",
+  wheelYear: "Year",
+  wheelDate: "Date",
+  holdToConfirm: "Press and hold to confirm",
+  slideToConfirm: "Slide to confirm",
+  confirmed: "Confirmed",
+  areYouSure: "Are you sure?",
+  avatarGroup: "{total} people",
+  avatarGroupMore: "{n} more, {total} in total",
+  liveActivity: "Live activity",
+  activityOf: "{n} of {total}",
+  nextActivity: "Next activity",
+  connections: "Connections",
+  dotMatrixColumn: "Column {n}",
+  countdownDays: "Days",
+  countdownHours: "Hours",
+  countdownMinutes: "Min",
+  countdownSeconds: "Sec",
+  countdownLeft: "{time} left",
+  countdownEnded: "Time is up",
+  worldClock: "World clock",
+  clockDay: "Day",
+  clockNight: "Night",
+  offsetAhead: "{n} h ahead",
+  offsetBehind: "{n} h behind",
+  offsetSame: "Your time",
 };
 
 export const es: Labels = {
@@ -797,6 +989,93 @@ export const es: Labels = {
   refresh: "Actualizar",
   live: "En directo",
   keyboardShortcuts: "Atajos de teclado",
+  globeKeys: "Arrastra o usa las flechas para girar el globo; Inicio lo restablece.",
+  globePoints: "Lugares",
+  globeArcs: "Conexiones",
+  globeArc: "De {from} a {to}",
+  globeHub: "{label} (centro)",
+  orbIdle: "Listo",
+  orbThinking: "Pensando",
+  orbSpeaking: "Hablando",
+  orbListening: "Escuchando",
+  colorPicker: "Selector de color",
+  colorArea: "Saturación y brillo",
+  colorAreaValue: "Saturación {s} %, brillo {v} %",
+  colorHue: "Tono",
+  colorAlpha: "Opacidad",
+  colorHex: "Código hexadecimal",
+  colorSwatches: "Colores predefinidos",
+  emojiPicker: "Selector de emojis",
+  emojiSearch: "Buscar emojis",
+  emojiCategories: "Categorías de emojis",
+  emojiRecent: "Usados hace poco",
+  emojiCustom: "Personalizados",
+  emojiSmileys: "Caras y emociones",
+  emojiPeople: "Personas y cuerpo",
+  emojiNature: "Animales y naturaleza",
+  emojiFood: "Comida y bebida",
+  emojiActivities: "Actividades",
+  emojiTravel: "Viajes y lugares",
+  emojiObjects: "Objetos",
+  emojiSymbols: "Símbolos",
+  emojiSearchResults: "Resultados de la búsqueda",
+  emojiResults: "{n} resultados",
+  emojiNone: "No se encontraron emojis",
+  templateVariables: "Variables",
+  templateExample: "p. ej. {example}",
+  passwordStrength: "Seguridad de la contraseña",
+  strengthEmpty: "Sin escribir",
+  strengthVeryWeak: "Muy débil",
+  strengthWeak: "Débil",
+  strengthFair: "Aceptable",
+  strengthGood: "Buena",
+  strengthStrong: "Fuerte",
+  passwordCommon: "Es una de las contraseñas más comunes",
+  passwordPersonal: "Evita tu nombre o tu correo",
+  passwordTooShort: "Usa al menos {n} caracteres",
+  passwordRepeats: "Evita caracteres repetidos (aaa)",
+  passwordSequence: "Evita secuencias (abc, 123, qwerty)",
+  passwordMixCase: "Mezcla mayúsculas y minúsculas",
+  passwordAddNumber: "Añade un número",
+  passwordAddSymbol: "Añade un símbolo",
+  passwordLonger: "Una contraseña más larga es más segura",
+  swipeDeck: "Tarjetas por revisar",
+  swipeUndo: "Deshacer",
+  swipeRemaining: "Quedan {n}",
+  swipeEmpty: "No queda nada por revisar",
+  wheelHours: "Horas",
+  wheelMinutes: "Minutos",
+  wheelPeriod: "a. m. o p. m.",
+  wheelAm: "a. m.",
+  wheelPm: "p. m.",
+  wheelTime: "Hora",
+  wheelDay: "Día",
+  wheelMonth: "Mes",
+  wheelYear: "Año",
+  wheelDate: "Fecha",
+  holdToConfirm: "Mantén pulsado para confirmar",
+  slideToConfirm: "Desliza para confirmar",
+  confirmed: "Confirmado",
+  areYouSure: "¿Seguro?",
+  avatarGroup: "{total} personas",
+  avatarGroupMore: "{n} más, {total} en total",
+  liveActivity: "Actividad en curso",
+  activityOf: "{n} de {total}",
+  nextActivity: "Siguiente actividad",
+  connections: "Conexiones",
+  dotMatrixColumn: "Columna {n}",
+  countdownDays: "Días",
+  countdownHours: "Horas",
+  countdownMinutes: "Min",
+  countdownSeconds: "Seg",
+  countdownLeft: "Quedan {time}",
+  countdownEnded: "Se acabó el tiempo",
+  worldClock: "Reloj mundial",
+  clockDay: "Día",
+  clockNight: "Noche",
+  offsetAhead: "{n} h más",
+  offsetBehind: "{n} h menos",
+  offsetSame: "Tu hora",
 };
 
 const KEY = Symbol("tallao-labels");
