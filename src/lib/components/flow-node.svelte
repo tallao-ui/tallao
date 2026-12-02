@@ -18,8 +18,10 @@
     `children` sits inside that button: keep it to text (a condition, a problem), no controls.
     Controls go in `actions` (a menu, a remove button), beside the body, not in it.
   - `status` follows a run: `running` (aria-current="step"), `done`, `failed`, `skipped`,
-    `stopped` (the run ended on purpose here, like a cooldown). Each one shows its word, so colour
-    is never the only cue; `pending` (default) is the resting state and shows none.
+    `stopped` (the run ended on purpose here, like a cooldown). Each one shows its word and a
+    glyph beside it (a turning ring, a check, a cross, a skip arrow, a square; the ring stands
+    still under reduced motion), so colour is never the only cue; `pending` (default) is the
+    resting state and shows none.
   - `change` shows an edit under review (an AI's proposal, a version against the last one):
     `added`, `changed` or `removed`, as a coloured edge and its word; a removed node is struck
     through. It sits beside `status`, so a reviewed flow can also be run.
@@ -113,7 +115,8 @@
     {#if children}{@render children()}{/if}
   </span>
   {#if changeWord}<span class="ta-flow-node-change">{changeWord}</span>{/if}
-  {#if word}<span class="ta-flow-node-status">{word}</span>{/if}
+  <!-- A glyph beside the word, so the state is never told by colour alone. -->
+  {#if word}<span class="ta-flow-node-status">{#if status === "running"}<svg class="ta-flow-node-glyph ta-flow-node-glyph--running" viewBox="0 0 16 16" aria-hidden="true" data-glyph="running"><circle cx="8" cy="8" r="5.5" opacity="0.3" /><path d="M13.5 8A5.5 5.5 0 0 0 8 2.5" /></svg>{:else if status === "done"}<svg class="ta-flow-node-glyph" viewBox="0 0 16 16" aria-hidden="true" data-glyph="done"><path d="M3.5 8.5l3 3 6-7" /></svg>{:else if status === "failed"}<svg class="ta-flow-node-glyph" viewBox="0 0 16 16" aria-hidden="true" data-glyph="failed"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" /></svg>{:else if status === "skipped"}<svg class="ta-flow-node-glyph" viewBox="0 0 16 16" aria-hidden="true" data-glyph="skipped"><path d="M3.5 4l5.5 4-5.5 4zM12.5 4v8" /></svg>{:else if status === "stopped"}<svg class="ta-flow-node-glyph ta-flow-node-glyph--fill" viewBox="0 0 16 16" aria-hidden="true" data-glyph="stopped"><rect x="4" y="4" width="8" height="8" rx="1" /></svg>{/if}{word}</span>{/if}
 {/snippet}
 
 <div
@@ -295,9 +298,40 @@
   .ta-flow-node-status {
     flex: none;
     align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
     font-size: 0.75rem;
     font-weight: 600;
     color: rgb(var(--ta-accent));
+  }
+
+  .ta-flow-node-glyph {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ta-flow-node-glyph--fill {
+    fill: currentColor;
+    stroke: none;
+  }
+  /* Running: the ring turns; under reduced motion it stands still (the word still says it). */
+  .ta-flow-node-glyph--running {
+    animation: ta-flow-node-spin 0.9s linear infinite;
+  }
+  @keyframes ta-flow-node-spin {
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ta-flow-node-glyph--running { animation: none; }
+  }
+  :global([data-tallao-motion="reduce"]) .ta-flow-node-glyph--running {
+    animation: none;
   }
 
   .ta-flow-node--skipped .ta-flow-node-status {

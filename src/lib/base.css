@@ -45,6 +45,27 @@ body {
   scroll-behavior: auto !important;
 }
 
+/* Ambient motion: a loop nobody asked for (a drifting backdrop, a turning ring, a breathing
+   light). An app marks its own with `ta-ambient`; the kit's components mark theirs the same way
+   in their own styles. It runs at `data-tallao-motion="full"` (or with no attribute and no system
+   preference) and stands still at "calm" and "reduce". In JS, gate a canvas or a shader on
+   `ambientMotion()` / `motion.ambient` from tallao/motion. */
+:root[data-tallao-motion="calm"] .ta-ambient,
+:root[data-tallao-motion="calm"] .ta-ambient::before,
+:root[data-tallao-motion="calm"] .ta-ambient::after,
+:root[data-tallao-motion="reduce"] .ta-ambient,
+:root[data-tallao-motion="reduce"] .ta-ambient::before,
+:root[data-tallao-motion="reduce"] .ta-ambient::after {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-tallao-motion="full"]) .ta-ambient,
+  :root:not([data-tallao-motion="full"]) .ta-ambient::before,
+  :root:not([data-tallao-motion="full"]) .ta-ambient::after {
+    animation: none !important;
+  }
+}
+
 /* Theme transitions (`themeTransition()` in tallao/motion). The function sets
    `data-ta-theme-transition="circle | ink | fade"` on <html> for the length of one View
    Transition, with `--ta-vt-x`, `--ta-vt-y` (where the reveal starts), `--ta-vt-r` (distance to
@@ -123,4 +144,85 @@ html[data-ta-theme-transition="fade"]::view-transition-new(root) {
   /* Never under 12px, also inside a 0.75rem caption. */
   font-size: max(0.75rem, 0.92em);
   letter-spacing: -0.01em;
+}
+
+/* ── An instrument's frame ───────────────────────────────────────────────────────────────────
+   `ta-cut`: two corners cut at 45° (top left, bottom right) and two barely rounded, like the
+   panels of a cockpit; `corner-shape` cuts the border and the shadow with them (Chromium), and
+   where it is missing the same radii round them. Inside the round corners, two small corner
+   marks, like a viewfinder's frame (drawn on ::before). `ta-cut-sm` is the small size, for a
+   chip or a list row: smaller cuts and no marks. Keep controls round: a panel is cut, a button
+   is a pill. The element is the positioning context of its marks unless it is already
+   positioned. Tokens it reads: `--ta-cut-bevel` (0.875rem), `--ta-cut-round` (0.25rem),
+   `--ta-cut-bevel-sm` (0.5rem), `--ta-cut-round-sm` (0.1875rem), `--ta-cut-mark` (the colour of
+   the marks).
+
+   `ta-lock`: on something a person can open, four brackets close in around it on hover and when
+   anything inside has keyboard focus: a target lock. It answers the person, so it stays at the
+   "calm" motion level and is instant at "reduce". It draws on ::before too, over the corner
+   marks while it shows. Token: `--ta-lock-color` (the accent). */
+:where(.ta-cut, .ta-lock) {
+  position: relative;
+}
+.ta-cut {
+  border-radius: var(--ta-cut-bevel, 0.875rem) var(--ta-cut-round, 0.25rem);
+  corner-shape: bevel round;
+}
+.ta-cut.ta-cut-sm {
+  border-radius: var(--ta-cut-bevel-sm, 0.5rem) var(--ta-cut-round-sm, 0.1875rem);
+}
+.ta-cut:not(.ta-cut-sm)::before {
+  --ta-mark: var(--ta-cut-mark, rgb(var(--ta-text-dim) / 0.32));
+  --ta-mark-len: 0.625rem;
+  --ta-mark-w: 1.5px;
+  content: "";
+  position: absolute;
+  inset: 0.375rem;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ta-mark) 0 0) right top / var(--ta-mark-len) var(--ta-mark-w),
+    linear-gradient(var(--ta-mark) 0 0) right top / var(--ta-mark-w) var(--ta-mark-len),
+    linear-gradient(var(--ta-mark) 0 0) left bottom / var(--ta-mark-len) var(--ta-mark-w),
+    linear-gradient(var(--ta-mark) 0 0) left bottom / var(--ta-mark-w) var(--ta-mark-len);
+  background-repeat: no-repeat;
+}
+.ta-lock:hover::before,
+.ta-lock:has(:focus-visible)::before {
+  --ta-mark: var(--ta-lock-color, rgb(var(--ta-accent)));
+  --ta-mark-len: 0.875rem;
+  --ta-mark-w: 2px;
+  content: "";
+  position: absolute;
+  inset: -0.4375rem;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ta-mark) 0 0) left top / var(--ta-mark-len) var(--ta-mark-w),
+    linear-gradient(var(--ta-mark) 0 0) left top / var(--ta-mark-w) var(--ta-mark-len),
+    linear-gradient(var(--ta-mark) 0 0) right top / var(--ta-mark-len) var(--ta-mark-w),
+    linear-gradient(var(--ta-mark) 0 0) right top / var(--ta-mark-w) var(--ta-mark-len),
+    linear-gradient(var(--ta-mark) 0 0) left bottom / var(--ta-mark-len) var(--ta-mark-w),
+    linear-gradient(var(--ta-mark) 0 0) left bottom / var(--ta-mark-w) var(--ta-mark-len),
+    linear-gradient(var(--ta-mark) 0 0) right bottom / var(--ta-mark-len) var(--ta-mark-w),
+    linear-gradient(var(--ta-mark) 0 0) right bottom / var(--ta-mark-w) var(--ta-mark-len);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 4px var(--ta-mark));
+  animation: ta-lock var(--ta-duration-slow, 240ms) var(--ta-ease-out, ease-out) both;
+}
+/* On a light page a glow reads as blur. */
+:root[data-tallao-theme="light"] .ta-lock:hover::before,
+:root[data-tallao-theme="light"] .ta-lock:has(:focus-visible)::before {
+  filter: none;
+}
+@keyframes ta-lock {
+  from {
+    inset: -1.125rem;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-tallao-motion="full"], [data-tallao-motion="calm"]) .ta-lock::before {
+    animation: none;
+  }
 }

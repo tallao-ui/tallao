@@ -1,11 +1,11 @@
 <!--
   tallao — the Motion demo
-  Every piece of `tallao/motion` on a small stage with a replay button. With "reduce motion"
-  on (the system setting, or the switch here, which sets `data-tallao-motion` on <html>)
-  nothing moves and every stage shows its final state.
+  Every piece of `tallao/motion` on a small stage with a replay button. The motion level here
+  sets `data-tallao-motion` on <html>: at "Reduce" (or with the system setting) nothing moves and
+  every stage shows its final state; at "Calm" the stages still play and only ambient loops stop.
 -->
 <script lang="ts">
-  import { Button, Icon, Switch, Tabs } from "$lib/components";
+  import { Button, Icon, Tabs, ToggleGroup } from "$lib/components";
   import {
     collapse,
     crossfade,
@@ -23,6 +23,8 @@
     viewTransition,
     impact,
     themeTransition,
+    motion,
+    type MotionLevel,
     type ThemeTransitionStyle,
   } from "$lib/motion";
 
@@ -31,11 +33,11 @@
   const run = (name: string) => runs[name] ?? 0;
   const replay = (name: string) => (runs[name] = run(name) + 1);
 
-  let reduce = $state(false);
-  $effect(() => {
-    if (reduce) document.documentElement.dataset.tallaoMotion = "reduce";
-    else delete document.documentElement.dataset.tallaoMotion;
-  });
+  const LEVELS = [
+    { value: "full", label: "Full" },
+    { value: "calm", label: "Calm" },
+    { value: "reduce", label: "Reduce" },
+  ];
 
   let open = $state(true);
   let total = $state(1280);
@@ -75,7 +77,7 @@
 {/snippet}
 
 <div class="motion-bar">
-  <Switch bind:checked={reduce} label="Reduce motion" />
+  <ToggleGroup options={LEVELS} value={motion.level} required size="sm" ariaLabel="Motion level" onchange={(v) => motion.set(v as MotionLevel)} />
   <span class="motion-note">Durations and easings come from <code>--ta-duration-*</code> and <code>--ta-ease-*</code>.</span>
 </div>
 

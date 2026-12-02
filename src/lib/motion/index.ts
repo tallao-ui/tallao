@@ -11,16 +11,20 @@
  *                           <div {@attach tabIndicator(...)}  tabIndicator, drawCheck, impact
  *   Functions               shake(node), viewTransition(update), themeTransition(update, opts),
  *                           playImpact(el), prefersReducedMotion()
+ *   The motion level        motionLevel(), setMotionLevel(level), ambientMotion(), motion.level
+ *                           ("full" | "calm" | "reduce": an effects setting for the person)
  *
  * Rules every piece keeps:
  * - Reduced motion (the system setting, or `data-tallao-motion="reduce"` on <html>) turns the
  *   movement off: transitions last 0 ms, attachments do nothing, the final state is still set.
+ *   `data-tallao-motion="calm"` keeps all of that and stills only the ambient loops.
  * - Short and interruptible: 120–240 ms, opacity and transform only (no layout), except
  *   `collapse`, which animates height because that is its job.
  * - SSR-safe: nothing here touches `window` or `document` when imported or on the server
  *   (transitions and attachments only run in the browser).
  * - No dependency: Svelte's transition contract and the Web Animations API.
  */
+import { createSubscriber } from "svelte/reactivity";
 import { crossfade as svelteCrossfade, type CrossfadeParams, type TransitionConfig } from "svelte/transition";
 
 /**
@@ -56,15 +60,89 @@ export const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(
 
 /**
  * Whether movement is off: the system's "reduce motion", or `data-tallao-motion="reduce"` on
- * <html> (`"full"` there overrides the system). On the server it answers true: nothing moves.
+ * <html> (`"full"` or `"calm"` there overrides the system). On the server it answers true:
+ * nothing moves.
  */
 export function prefersReducedMotion(): boolean {
-  if (typeof document === "undefined") return true;
-  const forced = document.documentElement.dataset.tallaoMotion;
-  if (forced === "reduce") return true;
-  if (forced === "full") return false;
-  return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return motionLevel() === "reduce";
 }
+
+/**
+ * How much moves, as an app setting a person can choose (an "effects" menu):
+ * - `"full"`: everything, including ambient loops nobody asked for (a beam running along a
+ *   line, a floating scene drifting, a live dot pulsing, an aurora border turning);
+ * - `"calm"`: what answers the person still moves (a menu opening, a tab sliding, a toast
+ *   arriving, a spinner while something loads); ambient loops stand still;
+ * - `"reduce"`: nothing moves, as with the system's "reduce motion".
+ * `"calm"` is the pause control WCAG 2.2.2 asks for when motion starts by itself and lasts.
+ */
+export type MotionLevel = "full" | "calm" | "reduce";
+
+const LEVELS: readonly MotionLevel[] = ["full", "calm", "reduce"];
+
+/**
+ * The level in force: `data-tallao-motion` on <html> when the app set one (it wins over the
+ * system either way), otherwise `"reduce"` when the system asks for reduced motion and `"full"`
+ * when it does not. On the server it answers `"reduce"`: nothing moves.
+ */
+export function motionLevel(): MotionLevel {
+  if (typeof document === "undefined") return "reduce";
+  const forced = document.documentElement.dataset.tallaoMotion as MotionLevel | undefined;
+  if (forced && LEVELS.includes(forced)) return forced;
+  return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduce" : "full";
+}
+
+/** Whether ambient loops may run: only at `"full"`. Gate a canvas, a shader or a JS loop on it. */
+export function ambientMotion(): boolean {
+  return motionLevel() === "full";
+}
+
+/**
+ * Sets `data-tallao-motion` on <html>, or removes it with `null` so the system setting rules
+ * again. Keeping the choice is the app's job (a cookie, localStorage): set the attribute before
+ * the first paint, from the server or an inline script, so nothing starts moving and then stops.
+ */
+export function setMotionLevel(level: MotionLevel | null): void {
+  if (typeof document === "undefined") return;
+  if (level === null) delete document.documentElement.dataset.tallaoMotion;
+  else document.documentElement.dataset.tallaoMotion = level;
+}
+
+/**
+ * `motionLevel()` and `ambientMotion()`, reactive: read `motion.level` or `motion.ambient` in
+ * markup, `$derived` or `$effect` and it follows `setMotionLevel()`, the attribute set by any
+ * other code, and the system setting.
+ *
+ *   $effect(() => { if (!motion.ambient) return; return startShader(canvas); });
+ */
+class MotionSetting {
+  #subscribe = createSubscriber((update) => {
+    if (typeof document === "undefined") return;
+    const observer = typeof MutationObserver === "function" ? new MutationObserver(update) : null;
+    observer?.observe(document.documentElement, { attributes: true, attributeFilter: ["data-tallao-motion"] });
+    const query = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
+    query?.addEventListener?.("change", update);
+    return () => {
+      observer?.disconnect();
+      query?.removeEventListener?.("change", update);
+    };
+  });
+
+  get level(): MotionLevel {
+    this.#subscribe();
+    return motionLevel();
+  }
+
+  get ambient(): boolean {
+    return this.level === "full";
+  }
+
+  set(level: MotionLevel | null): void {
+    setMotionLevel(level);
+  }
+}
+
+export const motion = new MotionSetting();
 
 export interface MotionParams {
   /**
