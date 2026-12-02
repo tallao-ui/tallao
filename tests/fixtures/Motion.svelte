@@ -34,3 +34,4 @@
 <RadarChart title="Too few" axis="stat" data={[{ stat: "A", v: 1 }, { stat: "B", v: 2 }]} series={[{ key: "v", label: "V" }]} />
 
 <RollingCounter {value} label="Players online" locale="en" data-testid="counter" />
+<p>Messages <RollingCounter value={8420} rollIn size="inherit" locale="en" data-testid="roll-in" /></p>
