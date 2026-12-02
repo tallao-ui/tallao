@@ -263,4 +263,6 @@
     .ta-btn { min-height: 2.75rem; }
     .ta-btn--icon { min-width: 2.75rem; }
   }
+  /* Ambient loop: stands still at the "calm" motion level (tallao/motion `setMotionLevel`). */
+  :global([data-tallao-motion="calm"]) .ta-btn--aurora { animation: none; }
 </style>

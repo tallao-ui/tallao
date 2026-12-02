@@ -11,6 +11,68 @@
   product UI: `--ta-weight-strong: 500; --ta-weight-bold: 500; --ta-label-case: none;
   --ta-label-tracking: 0; --ta-text-xs: 0.8125rem`.
 
+- **ImageCropper:** crops an image to a square (or any `aspect`) and exports it at a fixed size,
+  for an avatar or a custom emoji. Props: `src` (an object URL or data URL, or `null` for an empty
+  frame), `aspect` (1), `outputSize` (128, the width; the height follows `aspect`), `type`
+  (`"image/png"`, `"image/webp"` or `"image/jpeg"`, the last on a white background), `quality`,
+  `round` (a circular mask over the frame; the output stays rectangular), `zoom` (bindable, 1–8),
+  `disabled`, `label`, `instructions`, `zoomLabel`, `zoomText`, `resetLabel`, `emptyLabel`,
+  `class`, `oncrop` and any other attribute on the root. Drag (with pointer capture) pans, the
+  wheel zooms around the cursor, and the pan is clamped so the image always covers the frame. The
+  frame is a focusable `role="application"` named and described by the labels: arrow keys pan
+  (Shift for bigger steps), `+` / `-` zoom, `0` resets; a zoom Slider and a Reset button sit
+  below. The exported `crop()` (reach it with `bind:this`) draws the framed part on a canvas made
+  in that call and resolves `{ blob, dataUrl, width, height }`, or `null` with no image loaded.
+  Nothing touches a canvas on import or on the server. New types `ImageCropResult` and
+  `ImageCropperType`; new label keys `cropArea`, `cropInstructions`, `zoom`, `zoomValue`, `reset`
+  and `noImage`.
+
+- **StatusLight:** a lamp and a word inline, for one state in a sentence or a header: a steady
+  dot (`ok`), an amber triangle (`warn`), a red diamond (`down`), a red dot that breathes
+  (`live`, still at the "calm" and "reduce" motion levels) and a hollow ring (`unknown`).
+  Quiet when all is well, glowing when not; shape and word, never colour alone. New label key
+  `statusLive` ("Live" / "En vivo"); the other words are StatusTile's.
+- **DotMatrix:** a trend as columns of dots, like an instrument's LED columns, lit from the
+  period's quietest value (`floor`, 0.85 of it) to its busiest, the latest column with a brighter
+  cap. One image named by `label`; `color` or `--ta-dot-matrix-color`.
+- **BarList `segmented`:** the bars as rows of LED segments.
+- **RollingCounter `rollIn` and `size="inherit"`:** `rollIn` rolls the wheels up from 0 when the
+  counter first appears, as a CSS animation, so the server's HTML is still the final value; never
+  under reduced motion. `size="inherit"` takes the font size, weight, spacing and colour of where
+  it sits, for a figure inside a readout of your own. The wheel stagger is now the custom property
+  `--ta-roll-delay`.
+- **Chart grid tokens:** `--ta-chart-grid-dash` and `--ta-chart-grid-width` style the guide lines
+  of BarChart, LineChart and ScatterChart (`1 5` for dots); the base line stays solid.
+- **Frame utilities in `tallao/base.css`:** `ta-cut` (two corners cut at 45° with
+  `corner-shape: bevel round`, two rounded, corner marks inside; `ta-cut-sm` without marks) and
+  `ta-lock` (brackets that close in around an element on hover and keyboard focus). Both draw
+  on `::before`.
+- **A motion level between full and reduced: `"calm"`.** `tallao/motion` gains `motionLevel()`,
+  `setMotionLevel(level | null)`, `ambientMotion()` and a reactive `motion` (`motion.level`,
+  `motion.ambient`, `motion.set()`), for an effects setting a person chooses (full, calm, off).
+  `data-tallao-motion="calm"` keeps every transition that answers the person (menus, tabs, toasts,
+  spinners) and stills the ambient loops: Beam's pulse, FloatingScene's drift, the aurora Button,
+  and the live dots of Badge, Sidebar, StatusBar and SyncStatus. An app marks its own loops with
+  the new `ta-ambient` class in `tallao/base.css`. Like `"full"`, an app's `"calm"` wins over the
+  system setting, so the duration tokens no longer drop to nothing under it.
+  `prefersReducedMotion()` is now `motionLevel() === "reduce"` (same answers as before for
+  `"full"`, `"reduce"` and no attribute).
+- **Floating layers leave as they enter.** DropdownMenu, ContextMenu, Popover, Tooltip, the
+  Combobox list and DatePicker's calendar fade in from `@starting-style` on `:popover-open` (with
+  a 2px lift and 0.98 scale, a scale alone on ContextMenu and Tooltip) instead of the
+  `ta-menu-enter` / `ta-popover-enter` / `ta-tooltip-enter` keyframes, which are gone. When they
+  close, `display` and `overlay` transition with `allow-discrete`, so the browser keeps them
+  painted in the top layer while they fade out: until now `hidePopover()` dropped them at once and
+  the Svelte `out:` played on an invisible node. ContextMenu, the Combobox list and DatePicker gain
+  an `out:scaleIn`. Toasts enter from `@starting-style` and leave with `out:rise` (was `out:fade`),
+  and the region stays painted while the last one goes. Reduced motion: no movement, and the
+  duration tokens drop to nothing. Dialog, Sheet and Command (a Dialog) already did this.
+- **FlowNode status glyphs:** beside the status word, a turning ring (running; still under
+  reduced motion), a check (done), a cross (failed), a skip arrow (skipped) and a square (stopped),
+  `aria-hidden`, so a state is never told by colour alone. `pending` still shows nothing.
+- **Docs:** the floating surface tokens (`--ta-float`, `--ta-float-alpha`, `--ta-float-blur`,
+  `--ta-float-edge`, `--ta-float-edge-alpha`, `--ta-float-ring`) are in the README with a glass
+  example; Beam's `active={false}` already draws only the static line.
 - **Field: the control is named by the label text alone.** Field wraps its control in a
   `<label>`, and a wrapping label lends the control all of its text: Chrome named a PasswordInput
   "Password Show password" and an Input next to a Button "Name Save". Field now gives the label

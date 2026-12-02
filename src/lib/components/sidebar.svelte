@@ -393,4 +393,7 @@
     .ta-sidebar-badge--pulse .ta-sidebar-dot::after,
     .ta-sidebar-pip.ta-sidebar-badge--pulse::after { animation: none; display: none; }
   }
+  /* Ambient loop: stands still at the "calm" motion level (tallao/motion `setMotionLevel`). */
+  :global([data-tallao-motion="calm"]) .ta-sidebar-badge--pulse .ta-sidebar-dot::after,
+  :global([data-tallao-motion="calm"]) .ta-sidebar-pip.ta-sidebar-badge--pulse::after { animation: none; display: none; }
 </style>

@@ -404,7 +404,7 @@ describe("exit transitions", () => {
   });
 
   it("the overlays and the toasts have an out transition from tallao/motion", () => {
-    for (const [name, call] of [["dialog", "out:exit"], ["popover", "out:scaleIn"], ["dropdown-menu", "out:scaleIn"], ["toaster", "out:fade"]] as const) {
+    for (const [name, call] of [["dialog", "out:exit"], ["popover", "out:scaleIn"], ["dropdown-menu", "out:scaleIn"], ["context-menu", "out:scaleIn"], ["combobox", "out:scaleIn"], ["date-picker", "out:scaleIn"], ["toaster", "out:rise"]] as const) {
       expect(fs.readFileSync(`src/lib/components/${name}.svelte`, "utf8"), name).toContain(call);
     }
   });

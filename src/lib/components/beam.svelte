@@ -21,7 +21,8 @@
     straight line (positive curves up when going left to right). One pulse takes `duration`
     seconds, with a rest between pulses; `reverse` sends it from `to` to `from`; `active={false}`
     leaves only the line.
-  - Reduced motion (the system setting or `data-tallao-motion="reduce"`): only the line, no pulse.
+  - Reduced motion (the system setting or `data-tallao-motion="reduce"`), and the "calm" motion
+    level: only the line, no pulse.
   - On the server nothing is drawn (it needs to measure the page); it is decoration, so nothing is
     lost without JavaScript.
 -->
@@ -201,4 +202,6 @@
     animation: none;
     display: none;
   }
+  /* Ambient loop: stands still at the "calm" motion level (tallao/motion `setMotionLevel`). */
+  :global([data-tallao-motion="calm"]) .ta-beam-pulse { animation: none; display: none; }
 </style>
