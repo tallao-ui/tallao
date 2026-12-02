@@ -153,7 +153,7 @@
   }
   .ta-heatmap-cell--none { color: rgb(var(--ta-text-dim)); background: rgb(var(--ta-elevated) / 0.4); }
 
-  .ta-heatmap-scale { display: flex; align-items: center; gap: 2px; font-size: 0.6875rem; color: rgb(var(--ta-text-dim)); font-variant-numeric: tabular-nums; }
+  .ta-heatmap-scale { display: flex; align-items: center; gap: 2px; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); font-variant-numeric: tabular-nums; }
   .ta-heatmap-scale > span:first-child { margin-right: 0.375rem; }
   .ta-heatmap-scale > span:last-child { margin-left: 0.375rem; }
   .ta-heatmap-step { width: 1.25rem; height: 0.5rem; border-radius: 2px; background: color-mix(in srgb, var(--ta-heatmap-ink) calc(var(--ta-heat) * 100%), transparent); }

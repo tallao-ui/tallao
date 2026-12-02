@@ -84,7 +84,7 @@
   }
   .ta-shortcuts-group {
     margin: 0.25rem 0 0;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;

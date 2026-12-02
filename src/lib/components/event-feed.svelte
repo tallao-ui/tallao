@@ -165,7 +165,7 @@
   .ta-feed-time {
     flex: none;
     font-family: var(--ta-font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     color: rgb(var(--ta-text-dim));
     white-space: nowrap;
     margin-top: 0.1875rem;

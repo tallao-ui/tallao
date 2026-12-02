@@ -1,9 +1,11 @@
 import { fireEvent, render, screen } from "@testing-library/svelte";
+import { tick } from "svelte";
 import userEvent from "@testing-library/user-event";
 
 import FieldError from "../fixtures/FieldError.svelte";
 import FieldRequired from "../fixtures/FieldRequired.svelte";
 import FieldHint from "../fixtures/FieldHint.svelte";
+import FieldNames from "../fixtures/FieldNames.svelte";
 
 describe("Field", () => {
   it("an error marks its control invalid and describes it, and both go when it is fixed", async () => {
@@ -42,5 +44,54 @@ describe("Field hint", () => {
     expect(ids[0]).toBe(hintId);
     await fireEvent.click(getByRole("button", { name: "Toggle error" }));
     expect(input.getAttribute("aria-describedby")).toBe(hintId);
+  });
+});
+
+/** The text the control's aria-labelledby points at, without what is hidden from screen readers. */
+function labelledByText(el: Element) {
+  return (el.getAttribute("aria-labelledby") ?? "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((id) => {
+      const copy = document.getElementById(id)!.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll("[aria-hidden=true]").forEach((n) => n.remove());
+      return copy.textContent!.trim();
+    })
+    .join(" ");
+}
+
+describe("Field names", () => {
+  // A wrapping <label> lends the control all of its text: Chrome named the field
+  // "Password Show the password" and "Name Save". The label text alone names it now.
+  it("names each control by the label text alone, never by a button, hint or error beside it", async () => {
+    const { getByRole, getByTestId, container } = render(FieldNames);
+    // A password field has no ARIA role, so its name is read from its aria-labelledby.
+    expect(labelledByText(container.querySelector("input[type=password]")!)).toBe("Password");
+    const name = getByRole("textbox", { name: "Name" });
+    expect(getByRole("combobox", { name: "Role" })).toBeTruthy();
+    expect(getByRole("textbox", { name: "Notes" })).toBeTruthy();
+    expect(getByRole("checkbox", { name: "Alerts" })).toBeTruthy();
+    expect(getByRole("spinbutton", { name: "Seats" })).toBeTruthy();
+    expect(getByRole("searchbox", { name: "Find" })).toBeTruthy();
+    // The buttons keep their own names.
+    expect(getByRole("button", { name: "Show the password" })).toBeTruthy();
+    expect(getByRole("button", { name: "Save" })).toBeTruthy();
+    // The hint and the error describe the control.
+    const described = name.getAttribute("aria-describedby")!.split(" ").map((id) => document.getElementById(id)?.textContent);
+    expect(described).toEqual(["Visible to the team.", "Name is required."]);
+    // The label text is what names it: its id, not a copy.
+    const labelId = name.getAttribute("aria-labelledby")!;
+    expect(document.getElementById(labelId)?.textContent?.trim()).toBe("Name");
+    // A control the kit does not draw gets it once mounted.
+    await tick();
+    expect(getByTestId("raw").getAttribute("aria-labelledby")).toBeTruthy();
+    expect(getByRole("textbox", { name: "Raw" })).toBe(getByTestId("raw"));
+  });
+
+  it("leaves a control that names itself alone", () => {
+    const { getByRole, getByText } = render(FieldNames);
+    expect(getByRole("textbox", { name: "Custom name" }).hasAttribute("aria-labelledby")).toBe(false);
+    const digest = getByText("Weekly digest").closest("label")!.querySelector("input")!;
+    expect(digest.hasAttribute("aria-labelledby")).toBe(false);
   });
 });

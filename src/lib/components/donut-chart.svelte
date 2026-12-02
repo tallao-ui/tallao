@@ -100,6 +100,9 @@
       color: slice.color ?? seriesColor(i),
     }))
   );
+
+  // The drawing is 200 units wide, scaled to `size` px: the centre label stays 12px on screen.
+  const labelSize = $derived(Math.max(12, (12 * 200) / Math.max(1, size)));
 </script>
 
 <ChartFigure {title} {hideTitle} empty={slices.length === 0} {emptyText} class={className}>
@@ -108,7 +111,7 @@
       {#each arcs as arc, i (i)}<path d={arc.d} fill={arc.color} />{/each}
       {#if hole >= 0.4}
         <text x="100" y={centerLabel ? 98 : 108} class="ta-donut-value" text-anchor="middle">{centerValue ?? format(total)}</text>
-        {#if centerLabel}<text x="100" y="118" class="ta-donut-label" text-anchor="middle">{centerLabel}</text>{/if}
+        {#if centerLabel}<text x="100" y="118" class="ta-donut-label" text-anchor="middle" style:font-size={`${labelSize}px`}>{centerLabel}</text>{/if}
       {/if}
     </svg>
     <div class={cn("ta-donut-key", legend === "hidden" && "ta-donut-hidden")}>

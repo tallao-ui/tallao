@@ -115,7 +115,7 @@
     justify-content: space-between;
     gap: 0.25rem 1rem;
     padding-top: 0.625rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     color: rgb(var(--ta-text-dim));
     border-top: 1px solid rgb(var(--ta-border));
   }

@@ -240,7 +240,7 @@
 
   .ta-scene-label {
     font-family: var(--ta-font-mono, ui-monospace, monospace);
-    font-size: calc(var(--ta-tile-size) * 0.14);
+    font-size: max(0.75rem, calc(var(--ta-tile-size) * 0.14));
     font-weight: 600;
     letter-spacing: 0.02em;
     color: rgb(var(--ta-text) / 0.8);

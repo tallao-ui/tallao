@@ -131,14 +131,14 @@
     border: 1px solid rgb(var(--ta-border));
     border-radius: 9999px;
   }
-  .ta-kpi-change > [aria-hidden] { font-size: 0.5625rem; }
+  .ta-kpi-change > [aria-hidden] { font-size: 0.75rem; }
   /* Good is a filled pill, bad an outlined one: the verdict does not hang on the hue.
      The tone is mixed with the text colour so it reads on both themes. */
   .ta-kpi-delta--good .ta-kpi-change { color: color-mix(in srgb, rgb(var(--ta-success)) 65%, rgb(var(--ta-text))); background: rgb(var(--ta-success) / 0.14); border-color: transparent; }
   .ta-kpi-delta--bad .ta-kpi-change { color: color-mix(in srgb, rgb(var(--ta-danger)) 65%, rgb(var(--ta-text))); border-color: rgb(var(--ta-danger) / 0.6); border-style: dashed; }
   .ta-kpi-delta-label { color: rgb(var(--ta-text-dim)); }
 
-  .ta-kpi-target { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.125rem; font-size: 0.6875rem; color: rgb(var(--ta-text-dim)); }
+  .ta-kpi-target { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.125rem; font-size: 0.75rem; color: rgb(var(--ta-text-dim)); }
   .ta-kpi-track { flex: 1; height: 0.25rem; overflow: hidden; border-radius: 9999px; background: rgb(var(--ta-elevated)); }
   .ta-kpi-bar { display: block; height: 100%; border-radius: inherit; background: rgb(var(--ta-accent)); }
   .ta-kpi-target-text { white-space: nowrap; font-variant-numeric: tabular-nums; }

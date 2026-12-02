@@ -182,7 +182,7 @@
     border-radius: 999px;
     background: rgb(var(--ta-danger) / 0.12);
     color: rgb(var(--ta-text));
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;

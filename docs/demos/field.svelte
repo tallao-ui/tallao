@@ -1,6 +1,6 @@
 <!-- layout: stack -->
 <script lang="ts">
-  import { Field, Input, Select, Textarea } from "tallao";
+  import { Button, Field, Input, PasswordInput, Select, Textarea } from "tallao";
 
   let email = $state("ana@example");
   let plan = $state("team");
@@ -11,6 +11,12 @@
 
 <Field label="E-mail" required {error}>
   <Input type="email" bind:value={email} />
+</Field>
+<Field label="Password" hint="At least 12 characters.">
+  <PasswordInput autocomplete="new-password" />
+</Field>
+<Field label="Invite code">
+  <div style="display: flex; gap: 0.5rem"><Input /><Button variant="secondary">Check</Button></div>
 </Field>
 <Field label="Plan">
   <Select

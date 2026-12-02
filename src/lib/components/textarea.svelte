@@ -3,6 +3,7 @@
   Multi-line text with the same states as Input.
 -->
 <script lang="ts">
+  import { useFieldLabel } from "$lib/internal/field";
   import { cn } from "$lib/utils";
 
   let {
@@ -24,9 +25,13 @@
     disabled?: boolean;
     [key: string]: unknown;
   } = $props();
+
+  // Inside a Field: named by the label text alone, unless it is given a name of its own.
+  const fieldLabel = useFieldLabel();
+  const labelledby = $derived(rest["aria-label"] || rest["aria-labelledby"] ? undefined : fieldLabel);
 </script>
 
-<textarea bind:this={ref} bind:value {rows} {disabled} class={cn("ta-textarea", mono && "ta-textarea--mono", className)} {...rest}></textarea>
+<textarea bind:this={ref} bind:value {rows} {disabled} class={cn("ta-textarea", mono && "ta-textarea--mono", className)} aria-labelledby={labelledby} {...rest}></textarea>
 
 <style>
   .ta-textarea {
