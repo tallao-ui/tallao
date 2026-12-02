@@ -45,6 +45,27 @@ body {
   scroll-behavior: auto !important;
 }
 
+/* Ambient motion: a loop nobody asked for (a drifting backdrop, a turning ring, a breathing
+   light). An app marks its own with `ta-ambient`; the kit's components mark theirs the same way
+   in their own styles. It runs at `data-tallao-motion="full"` (or with no attribute and no system
+   preference) and stands still at "calm" and "reduce". In JS, gate a canvas or a shader on
+   `ambientMotion()` / `motion.ambient` from tallao/motion. */
+:root[data-tallao-motion="calm"] .ta-ambient,
+:root[data-tallao-motion="calm"] .ta-ambient::before,
+:root[data-tallao-motion="calm"] .ta-ambient::after,
+:root[data-tallao-motion="reduce"] .ta-ambient,
+:root[data-tallao-motion="reduce"] .ta-ambient::before,
+:root[data-tallao-motion="reduce"] .ta-ambient::after {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-tallao-motion="full"]) .ta-ambient,
+  :root:not([data-tallao-motion="full"]) .ta-ambient::before,
+  :root:not([data-tallao-motion="full"]) .ta-ambient::after {
+    animation: none !important;
+  }
+}
+
 /* Theme transitions (`themeTransition()` in tallao/motion). The function sets
    `data-ta-theme-transition="circle | ink | fade"` on <html> for the length of one View
    Transition, with `--ta-vt-x`, `--ta-vt-y` (where the reveal starts), `--ta-vt-r` (distance to

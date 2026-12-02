@@ -10,6 +10,7 @@
   import { tick } from "svelte";
 
   import { useLabels } from "$lib/i18n";
+  import { scaleIn } from "$lib/motion";
   import { cn } from "$lib/utils";
   import { parseISO, type ISODate } from "$lib/internal/dates";
   import { restoreFocus } from "$lib/internal/focus";
@@ -149,7 +150,7 @@
   </button>
 
   {#if open}
-    <div bind:this={panel} id={`${id}-panel`} role="dialog" aria-label={buttonLabel} popover="manual" class="ta-datepicker-panel">
+    <div bind:this={panel} id={`${id}-panel`} role="dialog" aria-label={buttonLabel} popover="manual" class="ta-datepicker-panel" out:scaleIn={{ from: 0.98 }}>
       <Calendar {value} {min} {max} {locale} {weekStartsOn} {isDisabled} onselect={onPicked} />
     </div>
   {/if}
@@ -211,6 +212,32 @@
     box-shadow: var(--ta-float-ring, 0 0 #0000), 0 12px 32px -8px rgb(0 0 0 / 0.45);
     font: inherit;
     overflow: visible;
+  }
+
+  /* Enter and exit. It fades in from @starting-style when it opens; when it closes, the browser
+     keeps it painted in the top layer (display and overlay, allow-discrete) while it fades out.
+     Reduced motion: no movement, and the duration tokens drop to nothing. */
+  .ta-datepicker-panel {
+    transition:
+      opacity var(--ta-duration-enter, 200ms) var(--ta-ease-enter, ease-out),
+      transform var(--ta-duration-enter, 200ms) var(--ta-ease-enter, ease-out),
+      display var(--ta-duration-exit, 150ms) allow-discrete,
+      overlay var(--ta-duration-exit, 150ms) allow-discrete;
+  }
+  .ta-datepicker-panel:not(:popover-open) {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.98);
+    transition-duration: var(--ta-duration-exit, 150ms);
+    transition-timing-function: var(--ta-ease-exit, ease-in);
+  }
+  @starting-style {
+    .ta-datepicker-panel:popover-open { opacity: 0; transform: translateY(-2px) scale(0.98); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ta-datepicker-panel:not(:popover-open) { transform: none; }
+    @starting-style {
+      .ta-datepicker-panel:popover-open { transform: none; }
+    }
   }
 
   /* On touch screens: the field button reaches 44px. */

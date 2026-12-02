@@ -30,7 +30,7 @@ pnpm add tallao   # from npm; `pnpm add github:tallao-ui/tallao` builds main thr
 | `tallao` | every component, `toast()` / `toasts`, `setLabels`, `setDefaultLabels`, `useLabels`, `en`, `es`, `cn`, and the public types |
 | `tallao/map` | `GameMap` (optional peers `leaflet`, `sveaflet`) |
 | `tallao/code` | `CodeEditor` (optional peers `@codemirror/*`, `@lezer/highlight`) |
-| `tallao/motion` | transitions (`fade`, `rise`, `scaleIn`, `slide`, `collapse`, `stagger`, `crossfade`), attachments (`press`, `shimmer`, `drawCheck`, `rollNumber`, `tabIndicator`, `impact`) and `shake`, `viewTransition`, `themeTransition`, `playImpact`, `prefersReducedMotion` |
+| `tallao/motion` | transitions (`fade`, `rise`, `scaleIn`, `slide`, `collapse`, `stagger`, `crossfade`), attachments (`press`, `shimmer`, `drawCheck`, `rollNumber`, `tabIndicator`, `impact`) and `shake`, `viewTransition`, `themeTransition`, `playImpact`, `prefersReducedMotion`, and the motion level (`motionLevel`, `setMotionLevel`, `ambientMotion`, `motion`) |
 | `tallao/tokens.css` | every `--ta-*` variable; dark by default, `data-tallao-theme="light"` on `<html>` for light |
 | `tallao/base.css` | base styles |
 
@@ -60,7 +60,9 @@ not your memory of other kits. Do not invent props, variants or snippets.
 - **Motion.** Use `tallao/motion` and the tokens `--ta-duration-fast | base | slow` and
   `--ta-ease-out | in-out | spring`; never a raw duration. Reduced motion is one switch (the
   system setting or `data-tallao-motion="reduce"` on `<html>`) that the library and the tokens
-  honour.
+  honour. For an effects setting a person picks, `setMotionLevel("full" | "calm" | "reduce")`:
+  `"calm"` keeps the motion that answers the person and stills ambient loops; gate a canvas or a
+  shader on `motion.ambient` and mark the app's own loops with the `ta-ambient` class.
 - **Admin pages.** `src/AdminDemo.svelte` is the reference for a model list page (PageHeader →
   FilterBar → SelectionBar → DataTable → Pagination) and a record detail page (PageHeader with
   Tabs → fields + DescriptionList → Timeline + DiffView → SaveBar) inside an AppShell. Copy its
@@ -112,9 +114,17 @@ transition library; `llms.txt` is generated from the component sources by `scrip
 - **Controls inside a Field:** a control that renders a native field takes `useFieldLabel()` from
   `$lib/internal/field` and renders it as `aria-labelledby` unless it has a name of its own, so a
   Field names it by the label text alone (a wrapping `<label>` would add a button's text).
+- **Floating layers:** a component that floats (`popover="manual"`) reads the surface tokens with
+  their fallbacks (`rgb(var(--ta-float, var(--ta-surface)) / var(--ta-float-alpha, 1))`,
+  `backdrop-filter: blur(var(--ta-float-blur, 0px))`, the `--ta-float-edge*` border and
+  `--ta-float-ring`) and never declares them. It enters from `@starting-style` on `:popover-open`
+  and leaves with `display` / `overlay` `allow-discrete` transitions (plus a Svelte `out:` when it
+  sits in an `{#if}`), as DropdownMenu does; `kit-check/tests/floating.spec.ts` samples it.
 - **Motion:** durations and easings from the tokens (`var(--ta-duration-base, 180ms)`,
   `var(--ta-ease-out, ease-out)`), 120–240 ms, opacity and transform; a component that animates
-  has a `prefers-reduced-motion` rule (`tests/dom/motion.test.ts` checks it).
+  has a `prefers-reduced-motion` rule (`tests/dom/motion.test.ts` checks it). An ambient loop (one
+  that runs with nobody asking: a pulse, a drift, a turning border) also stops under
+  `:global([data-tallao-motion="calm"])`; a loader's spinner is not ambient and keeps turning.
 - **Touch:** every control a component draws has a 44px target under `@media (pointer: coarse)`
   (the control grows, or an absolutely positioned `::after` widens the hit area). Fields use 16px
   text there. `tests/dom/touch-targets.test.ts` fails a component that lacks the rule.
