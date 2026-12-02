@@ -188,6 +188,7 @@ Requires Svelte 5.29 or later.
 | Svelte transitions | `fade`, `rise`, `scaleIn` (overlays), `slide` (sheets), `collapse` (height auto), `stagger(i)` for a list, `crossfade()` for an item that changes place |
 | Attachments | `press()`, `shimmer()`, `drawCheck()` (a stroke that draws itself), `rollNumber(value)`, `tabIndicator(active)`, `impact()` (an anime impact frame on a confirm) |
 | Functions | `shake(node)`, `viewTransition(update)`, `themeTransition(update, { from, style, duration })`, `playImpact(el)`, `prefersReducedMotion()` |
+| Motion level | `motionLevel()`, `setMotionLevel("full" \| "calm" \| "reduce" \| null)`, `ambientMotion()`, and `motion.level` / `motion.ambient` (reactive) |
 
 `themeTransition` switches the theme inside a View Transition revealed from the click: a clean
 `circle`, an `ink` blot with a ragged edge, or a `fade`. Its CSS is in `tallao/base.css`; a site
@@ -202,6 +203,23 @@ server (a reveal lasts 650 ms by default, an impact about a second). Reduced mot
 library stops moving, and the kit's own components (dialogs, sheets, menus, popovers, tooltips,
 the Combobox list, toasts, the Tabs underline, the Accordion, new DataTable rows, FlowNode's
 running ring) follow.
+
+Between the two sits `"calm"`, for an effects setting a person chooses: what answers them still
+moves (menus, tabs, toasts, spinners), and ambient loops stand still (Beam's pulse, FloatingScene's
+drift, the aurora Button, the live dots of Badge, Sidebar, StatusBar and SyncStatus). Mark an
+app's own loops with the `ta-ambient` class (from `tallao/base.css`), and gate a canvas or a shader
+on `motion.ambient`. Keeping the choice is the app's: set the attribute before the first paint.
+
+```svelte
+<script>
+  import { motion } from "tallao/motion";
+  $effect(() => {
+    if (!motion.ambient) return;
+    return startShader(canvas); // stops when the level leaves "full"
+  });
+</script>
+<MenuItem checkType="radio" checked={motion.level === "calm"} onclick={() => motion.set("calm")}>Calm</MenuItem>
+```
 
 ## How an app uses it
 
