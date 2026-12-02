@@ -91,9 +91,10 @@
 
 /* Reduced motion, in one place: the system setting, or `data-tallao-motion="reduce"` on <html>
    (a setting of the app). Durations drop to nothing, so a transition still ends and fires its
-   events; components and `tallao/motion` also read `--ta-motion` to skip movement altogether. */
+   events; components and `tallao/motion` also read `--ta-motion` to skip movement altogether.
+   An app's own choice wins over the system: "full" and "calm" keep the durations. */
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-tallao-motion="full"]) {
+  :root:not([data-tallao-motion="full"], [data-tallao-motion="calm"]) {
     --ta-duration-fast: 0.01ms;
     --ta-duration-base: 0.01ms;
     --ta-duration-slow: 0.01ms;

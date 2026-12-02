@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **A motion level between full and reduced: `"calm"`.** `tallao/motion` gains `motionLevel()`,
+  `setMotionLevel(level | null)`, `ambientMotion()` and a reactive `motion` (`motion.level`,
+  `motion.ambient`, `motion.set()`), for an effects setting a person chooses (full, calm, off).
+  `data-tallao-motion="calm"` keeps every transition that answers the person (menus, tabs, toasts,
+  spinners) and stills the ambient loops: Beam's pulse, FloatingScene's drift, the aurora Button,
+  and the live dots of Badge, Sidebar, StatusBar and SyncStatus. An app marks its own loops with
+  the new `ta-ambient` class in `tallao/base.css`. Like `"full"`, an app's `"calm"` wins over the
+  system setting, so the duration tokens no longer drop to nothing under it.
+  `prefersReducedMotion()` is now `motionLevel() === "reduce"` (same answers as before for
+  `"full"`, `"reduce"` and no attribute).
 - **Floating layers leave as they enter.** DropdownMenu, ContextMenu, Popover, Tooltip, the
   Combobox list and DatePicker's calendar fade in from `@starting-style` on `:popover-open` (with
   a 2px lift and 0.98 scale, a scale alone on ContextMenu and Tooltip) instead of the
