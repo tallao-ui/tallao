@@ -230,7 +230,7 @@
     .ta-toggle-group--bare .ta-toggle-group-button:hover:not(:disabled) { transform: none; }
   }
   .ta-toggle-group-button--solid[aria-pressed="true"] .ta-toggle-group-count { color: inherit; }
-  .ta-toggle-group-count { font-size: 0.6875rem; font-variant-numeric: tabular-nums; color: rgb(var(--ta-text-dim)); }
+  .ta-toggle-group-count { font-size: 0.75rem; font-variant-numeric: tabular-nums; color: rgb(var(--ta-text-dim)); }
 
   /* On touch screens: 16px so iOS does not zoom the page on focus, and 44px of height for the finger. */
   @media (pointer: coarse) {

@@ -210,7 +210,7 @@
 
   .ta-monthview-grid th {
     padding: 0.25rem 0;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;

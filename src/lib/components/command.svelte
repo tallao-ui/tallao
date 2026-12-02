@@ -326,7 +326,7 @@
 
   .ta-command-group {
     padding: 0.5rem 0.5rem 0.25rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -361,7 +361,7 @@
   .ta-command-badge {
     flex-shrink: 0;
     padding: 0.0625rem 0.5rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
     color: rgb(var(--ta-text-dim));
     background: rgb(var(--ta-elevated));
@@ -372,7 +372,7 @@
   .ta-command-shortcut {
     padding: 0.05rem 0.4rem;
     font-family: var(--ta-font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     color: rgb(var(--ta-text-dim));
     border: 1px solid rgb(var(--ta-border));
     border-radius: var(--ta-radius-sm);

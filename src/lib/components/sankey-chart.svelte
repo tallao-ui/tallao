@@ -193,7 +193,7 @@
 
   .ta-sankey-label {
     fill: rgb(var(--ta-text));
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     paint-order: stroke;
     stroke: rgb(var(--ta-bg) / 0.8);

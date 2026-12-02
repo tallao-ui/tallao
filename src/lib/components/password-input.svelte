@@ -15,6 +15,7 @@
 -->
 <script lang="ts">
   import { useLabels } from "$lib/i18n";
+  import { useFieldLabel } from "$lib/internal/field";
   import { cn } from "$lib/utils";
 
   interface Props {
@@ -45,6 +46,10 @@
     ...rest
   }: Props = $props();
 
+  // Inside a Field: named by the label text alone, never by the toggle's name.
+  const fieldLabel = useFieldLabel();
+  const labelledby = $derived(rest["aria-label"] || rest["aria-labelledby"] ? undefined : fieldLabel);
+
   function toggle() {
     revealed = !revealed;
     onRevealChange?.(revealed);
@@ -53,7 +58,7 @@
 </script>
 
 <div class={cn("ta-password", className)} class:ta-password--off={disabled}>
-  <input bind:this={ref} bind:value class="ta-password-input" type={revealed ? "text" : "password"} {disabled} {...rest} />
+  <input bind:this={ref} bind:value class="ta-password-input" type={revealed ? "text" : "password"} {disabled} aria-labelledby={labelledby} {...rest} />
   <button
     type="button"
     class="ta-password-toggle"

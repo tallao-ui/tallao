@@ -127,7 +127,7 @@
       const cos = -Math.cos(angle(i));
       const text = lines(label);
       // Above the chart the block grows upwards; below, downwards; at the sides it is centred.
-      const first = cos < -0.3 ? y - (text.length - 1) * 13 : cos > 0.3 ? y + 9 : y + 4 - (text.length - 1) * 6.5;
+      const first = cos < -0.3 ? y - (text.length - 1) * 14 : cos > 0.3 ? y + 10 : y + 4 - (text.length - 1) * 7;
       return { text, x, y: first, anchor: Math.abs(sin) < 0.2 ? "middle" : sin > 0 ? "start" : "end" };
     })
   );
@@ -180,7 +180,7 @@
       {/each}
       {#each labels as label, i (i)}
         <text class="ta-radar-axis" x={label.x.toFixed(1)} y={label.y.toFixed(1)} text-anchor={label.anchor}>
-          {#each label.text as line, n (n)}<tspan x={label.x.toFixed(1)} dy={n === 0 ? 0 : 13}>{line}</tspan>{/each}
+          {#each label.text as line, n (n)}<tspan x={label.x.toFixed(1)} dy={n === 0 ? 0 : 14}>{line}</tspan>{/each}
         </text>
       {/each}
     </svg>
@@ -195,11 +195,11 @@
   .ta-radar-ring--outer { stroke: rgb(var(--ta-muted)); }
   .ta-radar-spoke { stroke: rgb(var(--ta-border)); stroke-width: 1; }
 
-  .ta-radar-axis { fill: rgb(var(--ta-text-dim)); font-size: 11px; font-weight: 500; }
+  .ta-radar-axis { fill: rgb(var(--ta-text-dim)); font-size: 12px; font-weight: 500; }
   /* A halo in the page colour keeps the figures readable over a filled shape. */
   .ta-radar-tick {
     fill: rgb(var(--ta-text-dim));
-    font-size: 10px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
     paint-order: stroke;
     stroke: rgb(var(--ta-bg) / 0.85);

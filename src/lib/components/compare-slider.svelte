@@ -176,7 +176,7 @@
     position: absolute;
     bottom: 0.75rem;
     padding: 0.25rem 0.625rem;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;

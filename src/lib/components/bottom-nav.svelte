@@ -176,7 +176,7 @@
     min-height: 2.75rem;
     padding: 0.25rem 0.125rem;
     font: inherit;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.2;
     color: rgb(var(--ta-text-dim));
@@ -215,12 +215,12 @@
     position: absolute;
     top: -0.125rem;
     left: calc(50% + 0.375rem);
-    min-width: 1rem;
-    height: 1rem;
+    min-width: 1.125rem;
+    height: 1.125rem;
     padding: 0 0.25rem;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    line-height: 1rem;
+    line-height: 1.125rem;
     text-align: center;
     color: rgb(var(--ta-on-accent-2, 255 255 255));
     background: rgb(var(--ta-accent-2-dim, var(--ta-accent-2)));
