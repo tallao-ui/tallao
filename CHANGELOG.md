@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- **ImageCropper:** crops an image to a square (or any `aspect`) and exports it at a fixed size,
+  for an avatar or a custom emoji. Props: `src` (an object URL or data URL, or `null` for an empty
+  frame), `aspect` (1), `outputSize` (128, the width; the height follows `aspect`), `type`
+  (`"image/png"`, `"image/webp"` or `"image/jpeg"`, the last on a white background), `quality`,
+  `round` (a circular mask over the frame; the output stays rectangular), `zoom` (bindable, 1–8),
+  `disabled`, `label`, `instructions`, `zoomLabel`, `zoomText`, `resetLabel`, `emptyLabel`,
+  `class`, `oncrop` and any other attribute on the root. Drag (with pointer capture) pans, the
+  wheel zooms around the cursor, and the pan is clamped so the image always covers the frame. The
+  frame is a focusable `role="application"` named and described by the labels: arrow keys pan
+  (Shift for bigger steps), `+` / `-` zoom, `0` resets; a zoom Slider and a Reset button sit
+  below. The exported `crop()` (reach it with `bind:this`) draws the framed part on a canvas made
+  in that call and resolves `{ blob, dataUrl, width, height }`, or `null` with no image loaded.
+  Nothing touches a canvas on import or on the server. New types `ImageCropResult` and
+  `ImageCropperType`; new label keys `cropArea`, `cropInstructions`, `zoom`, `zoomValue`, `reset`
+  and `noImage`.
+
 - **StatusLight:** a lamp and a word inline, for one state in a sentence or a header: a steady
   dot (`ok`), an amber triangle (`warn`), a red diamond (`down`), a red dot that breathes
   (`live`, still at the "calm" and "reduce" motion levels) and a hollow ring (`unknown`).
