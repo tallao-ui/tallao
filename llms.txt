@@ -1013,6 +1013,7 @@ Props:
 - `copiedLabel?: string` — Notice after copying.
 - `resetAfter?: number` — How long the notice lasts, in ms.
 - `disabled?: boolean`
+- `mono?: boolean` — Monospace text. By default, only when it shows the text itself (no `label`).
 - `class?: string`
 - `onCopy?: (text: string) => void`
 
