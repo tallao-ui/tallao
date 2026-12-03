@@ -750,7 +750,9 @@
   .ta-datatable-sort:hover { color: rgb(var(--ta-text)); }
   .ta-datatable-sort:focus-visible { outline: 2px solid rgb(var(--ta-accent) / 0.6); outline-offset: 2px; border-radius: var(--ta-radius-sm); }
 
-  .ta-datatable-arrow { font-size: var(--ta-text-xs, 0.75rem); opacity: 0.7; }
+  /* The arrow takes the header colour at full strength: at 0.7 it fell to about 4:1 on the
+     header background, under the 4.5:1 a readable mark needs. */
+  .ta-datatable-arrow { font-size: var(--ta-text-xs, 0.75rem); }
 
   /* The row the keyboard is on: an accent bar, and the halo of what is active where the app
      sets --ta-glow. */
@@ -887,6 +889,23 @@
     border: 1px solid rgb(var(--ta-border));
     border-radius: var(--ta-radius-sm);
     outline: none;
+  }
+  /* The select draws the kit's own arrow, as Select does: the native one does not follow the theme. */
+  select.ta-datatable-field {
+    padding-right: 1.5rem;
+    cursor: pointer;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, rgb(var(--ta-text-dim)) 50%),
+      linear-gradient(135deg, rgb(var(--ta-text-dim)) 50%, transparent 50%);
+    background-position:
+      calc(100% - 0.85rem) 50%,
+      calc(100% - 0.55rem) 50%;
+    background-size: 0.3rem 0.3rem;
+    background-repeat: no-repeat;
+  }
+  select.ta-datatable-field :global(option) {
+    background: rgb(var(--ta-surface));
+    color: rgb(var(--ta-text));
   }
   .ta-datatable-field::placeholder { color: rgb(var(--ta-text-dim)); }
   .ta-datatable-field:focus {
