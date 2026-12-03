@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **TemplateTextarea: your handlers are called.** An `oninput`, `onkeydown`, `onclick` or `onblur`
+  passed to it was swallowed by its own handler, and inserting a variable fired no `input`
+  event, so a consumer without `bind:value` never heard the change. Now the component calls
+  yours after its own and dispatches `input` after an insert. A key the variable list takes
+  reaches `onkeydown` with `defaultPrevented` set.
 - **Effects and interaction for futuristic dashboards** (written for KTG Bot; ideas from
   bencho.dev and uberdesigner.ai, every line written from scratch, no new dependency):
   - **Canvas 3D** (canvas 2D with the kit's own projection, no WebGL): DotGlobe (`points`, `arcs`,
