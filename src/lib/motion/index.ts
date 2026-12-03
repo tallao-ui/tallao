@@ -393,6 +393,73 @@ export function tabIndicator(active: () => HTMLElement | string | null | undefin
   };
 }
 
+/** Where `tilt()` listens: over the element itself, or anywhere in the window (a full-page scene). */
+export type TiltArea = "self" | "window";
+
+/**
+ * Depth under the pointer. As a mouse or pen moves, it sets `--ta-tilt-x` and `--ta-tilt-y` on the
+ * element, from -1 to 1 (0 at the centre and at rest), and the class `ta-tilting` while it is live.
+ * The CSS decides what they move, so one pointer can drive a whole room:
+ *
+ *   .card.ta-tilting { transform: perspective(1200px) rotateY(calc(var(--ta-tilt-x) * 4deg)) rotateX(calc(var(--ta-tilt-y) * -3deg)); }
+ *   .layer { translate: calc(var(--ta-tilt-x) * var(--depth) * -16px) calc(var(--ta-tilt-y) * var(--depth) * -12px); }
+ *
+ * Children read the variables too: give a layer a `--depth` and it drifts by it. With `area:
+ * "window"` the pointer anywhere on the page counts (a sign-in page, a hero); the values are then
+ * relative to the window. Touch is left alone (no pointer hovers there), updates run once a frame,
+ * leaving resets to 0, and under reduced motion nothing is set. Ease the result with a CSS
+ * `transition` on whatever the variables move.
+ */
+export function tilt({ area = "self" }: { area?: TiltArea } = {}): Attachment {
+  return (node) => {
+    if (typeof window === "undefined") return;
+    const target: HTMLElement | Window = area === "window" ? window : node;
+    const leave = area === "window" ? "pointerout" : "pointerleave";
+    let frame = 0;
+    let next: { x: number; y: number } | null = null;
+
+    const write = () => {
+      frame = 0;
+      if (!next) return;
+      node.style.setProperty("--ta-tilt-x", next.x.toFixed(3));
+      node.style.setProperty("--ta-tilt-y", next.y.toFixed(3));
+    };
+    const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+    const move = (e: PointerEvent) => {
+      if (e.pointerType === "touch" || prefersReducedMotion()) return;
+      const box = area === "window" ? { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight } : node.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      next = { x: clamp(((e.clientX - box.left) / box.width) * 2 - 1), y: clamp(((e.clientY - box.top) / box.height) * 2 - 1) };
+      node.classList.add("ta-tilting");
+      if (!frame) frame = requestAnimationFrame(write);
+    };
+    const rest = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      next = null;
+      node.style.setProperty("--ta-tilt-x", "0");
+      node.style.setProperty("--ta-tilt-y", "0");
+      node.classList.remove("ta-tilting");
+    };
+    // Over the window, "out" with nothing under the pointer means it left the page.
+    const out = (e: PointerEvent) => {
+      if (area === "self" || !e.relatedTarget) rest();
+    };
+
+    rest();
+    target.addEventListener("pointermove", move as EventListener);
+    target.addEventListener(leave, out as EventListener);
+    return () => {
+      target.removeEventListener("pointermove", move as EventListener);
+      target.removeEventListener(leave, out as EventListener);
+      if (frame) cancelAnimationFrame(frame);
+      node.style.removeProperty("--ta-tilt-x");
+      node.style.removeProperty("--ta-tilt-y");
+      node.classList.remove("ta-tilting");
+    };
+  };
+}
+
 /**
  * Runs a DOM update inside a View Transition (a route change, a list that reorders) when the
  * browser has them and motion is on; otherwise it just runs the update. Resolves when the

@@ -194,7 +194,7 @@ Requires Svelte 5.29 or later.
 | Kind | What there is |
 | --- | --- |
 | Svelte transitions | `fade`, `rise`, `scaleIn` (overlays), `slide` (sheets), `collapse` (height auto), `stagger(i)` for a list, `crossfade()` for an item that changes place |
-| Attachments | `press()`, `shimmer()`, `drawCheck()` (a stroke that draws itself), `rollNumber(value)`, `tabIndicator(active)`, `impact()` (an anime impact frame on a confirm) |
+| Attachments | `press()`, `shimmer()`, `drawCheck()` (a stroke that draws itself), `rollNumber(value)`, `tabIndicator(active)`, `tilt()` (depth under the pointer: `--ta-tilt-x/y` from -1 to 1 for a lean, layers that drift, a light that follows; `area: "window"` for a full-page scene), `impact()` (an anime impact frame on a confirm) |
 | Functions | `shake(node)`, `viewTransition(update)`, `themeTransition(update, { from, style, duration })`, `playImpact(el)`, `prefersReducedMotion()` |
 | Motion level | `motionLevel()`, `setMotionLevel("full" \| "calm" \| "reduce" \| null)`, `ambientMotion()`, and `motion.level` / `motion.ambient` (reactive) |
 
