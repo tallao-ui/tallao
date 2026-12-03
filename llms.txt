@@ -630,6 +630,7 @@ Props:
 - `theme?: Theme` — The current theme; bind it to follow or set it.
 - `storageKey?: string | null` — Where the choice is remembered in localStorage; `null` remembers nothing.
 - `transition?: ThemeTransitionStyle | "none"` — How the new theme appears; `"none"` switches at once.
+- `duration?: number` — How long the reveal lasts, in milliseconds (650 by default; 300–450 feels quick).
 - `variant?: "ghost" | "outline" | "soft" | "secondary"`
 - `size?: "sm" | "icon"`
 - `lightLabel?: string` — Name of the button while the theme is dark.
