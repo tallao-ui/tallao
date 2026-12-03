@@ -2,6 +2,77 @@
 
 ## Unreleased
 
+- **Effects and interaction for futuristic dashboards** (written for KTG Bot; ideas from
+  bencho.dev and uberdesigner.ai, every line written from scratch, no new dependency):
+  - **Canvas 3D** (canvas 2D with the kit's own projection, no WebGL): DotGlobe (`points`, `arcs`,
+    `hub`, `speed`, `tilt`, `density`, `dotShape`, `label`, `pointsLabel`, `arcsLabel`, `keysHint`,
+    `format`, `draggable`; `isLand`, types `GlobeArc`, `GlobeCoord`, `GlobePoint`), ThinkingOrb
+    (`state`, `level`, `size`, `dots`, `status`, `announce`; type `OrbState`), ParticleField
+    (`shape`, `text`, `count`, `radius`, `dotSize`; type `ParticleShape`), AsciiWake (`shape`,
+    `glyphs`, `cell`, `speed`; `ASCII_RAMPS`, types `AsciiGlyphs`, `AsciiShape`) and Metaballs
+    (`loading`, `label`, `count`, `speed`). They draw nothing on the server, pause off screen and
+    in a hidden tab, cap the pixel ratio at 2, draw one still frame under reduced motion, still
+    their ambient loops at "calm" while answering the pointer, and re-read the token colours on a
+    theme change. Labels `globeKeys`, `globePoints`, `globeArcs`, `globeArc`, `globeHub`,
+    `orbIdle`, `orbThinking`, `orbSpeaking`, `orbListening`.
+  - **Surfaces:** EdgeLight (`color`, `intensity`, `radius`, `as`), TiltCard (`max`, `glare`,
+    `perspective`, `as`), GlassBubble (`x`, `y` bindable, `size`, `zoom`, `refraction`, `mirror`,
+    `onmove`), Grain (`opacity`, `scale`, `blend`, `animated`; `GRAIN_TEXTURE`; and the
+    `.ta-grain` / `.ta-grain--animated` classes in `tallao/base.css`) and Confetti (`fire`,
+    `from`, `count`, `colors`, `spread`, `angle`, `velocity`, `duration`, `ondone`).
+  - **Live status:** DynamicIsland (`activities`, `expanded` bindable, `cycle`, `label`,
+    `nextLabel`, `onexpandedchange`; snippets `compact`, `children`, `actions`; type
+    `IslandActivity`; labels `liveActivity`, `activityOf`, `nextActivity`), HubDiagram (`nodes`,
+    `hubLabel`, `hubIcon`, `hub` snippet, `packets`, `ambient`, `packetDuration`, `onselect`,
+    `label`, `size`; method `pulse(nodeId, direction)`; token `--ta-hub-diagram-tone`; types
+    `HubNode`, `HubNodeStatus`, `HubPacket`, `HubPacketDirection`; label `connections`),
+    SegmentCountdown (`until`, `now`, `units`, `label`, `endedLabel`, `locale`, `size`, `onend`;
+    labels `countdownDays`, `countdownHours`, `countdownMinutes`, `countdownSeconds`,
+    `countdownLeft`, `countdownEnded`) and WorldClock (`zones`, `now`, `locale`, `hour12`,
+    `analog`, `layout`, `label`; type `WorldClockZone`; labels `worldClock`, `clockDay`,
+    `clockNight`, `offsetAhead`, `offsetBehind`, `offsetSame`).
+  - **Confirming and choosing:** HoldToConfirm (`duration`, `tone`, `disabled`, `hint`, `icon`
+    snippet, `onconfirm`; label `holdToConfirm`), SlideToConfirm (`label`, `confirmedLabel`,
+    `threshold`, `resetAfter`, `disabled`, `tone`, `handle` snippet, `reset()`, `onconfirm`;
+    labels `slideToConfirm`, `confirmed`), InlineConfirm (`question`, `confirmLabel`,
+    `cancelLabel`, `tone`, `size`, `onconfirm`, `oncancel`; label `areYouSure`), RadialMenu
+    (`label`, `items`, `radius`, `spread`, `startAngle`, `stagger`, `open` bindable,
+    `onOpenChange`; type `RadialMenuItem`), HoverCard (`trigger` snippet, `placement`, `delay`,
+    `closeDelay`, `ariaLabel`, `open` bindable, `onOpenChange`), AvatarGroup (`avatars`, `max`,
+    `total`, `size`, `shape`, `tooltip`, `ariaLabel`, `moreLabel`; type `AvatarGroupPerson`;
+    labels `avatarGroup`, `avatarGroupMore`) and SwipeDeck (`items`, `index` bindable,
+    `leftLabel`, `rightLabel`, `label`, `undoLabel`, `itemLabel`, `peek`; snippets `card`,
+    `empty`; `onswipe`, `onundo`; type `SwipeSide`; labels `swipeDeck`, `swipeUndo`,
+    `swipeRemaining`, `swipeEmpty`).
+  - **Forms:** ColorPicker (`value` bindable, `alpha`, `swatches`, `name`, `disabled`, `inline`,
+    `open`, `ariaLabel`, `areaLabel`, `hueLabel`, `alphaLabel`, `hexLabel`, `swatchesLabel`,
+    `onchange`; `parseHexColor`, type `ColorSwatch`), EmojiPicker (`custom`, `recent` bindable,
+    `maxRecent`, `columns`, `onselect`, `trigger`, `open`, `closeOnSelect`, `ariaLabel`,
+    `searchLabel`; `EMOJI`, types `EmojiItem`, `CustomEmoji`), TemplateTextarea (`value`,
+    `variables`, `trigger`, `close`, `maxSuggestions`, `rows`, `mono`, `disabled`, `ref`,
+    `listLabel`, `oninsert`; type `TemplateVariable`), PasswordStrength (`value`, `minLength`,
+    `userInputs`, `hints`, `maxHints`, `label`; `estimatePassword`, types `PasswordEstimate`,
+    `PasswordReason`), WheelPicker (APG spinbutton: `options`, `value` bindable, `name`,
+    `ariaLabel`, `rows`, `onchange`; type `WheelOption`), TimeWheel (`value` "HH:MM", `hour12`,
+    `minuteStep`, `name`) and DateWheel (`value` ISO date, `locale`, `minYear`, `maxYear`,
+    `name`). Their label keys: `colorPicker`, `colorArea`, `colorAreaValue`, `colorHue`,
+    `colorAlpha`, `colorHex`, `colorSwatches`, the `emoji*` keys, `templateVariables`,
+    `templateExample`, `passwordStrength`, the `strength*` and `password*` hint keys, and the
+    `wheel*` keys.
+  - **Variants:** Switch `variant="liquid"` (the thumb stretches like a droplet, CSS only);
+    ThemeToggle and `themeTransition` gain the `"pour"` style (a liquid clip-path from the click,
+    `pourFrames()`); DotMatrix `scrub` (`columns`, `format`, `onscrub`; the root becomes a slider
+    over the now aria-hidden picture; label `dotMatrixColumn`). Defaults are unchanged.
+  - **`tallao/motion`:** `confetti(options)` (`ConfettiOptions`) and `depthTransition(update,
+    { direction, duration })` (`DepthDirection`, `DepthTransitionOptions`; CSS in
+    `tallao/base.css` under `data-ta-depth-transition`).
+  - **`tallao/sound`** (new entry point): twelve WebAudio-synthesised UI sounds, off by default,
+    the AudioContext created on the first sound after a user gesture; `play`, the `sound()`
+    attachment, `setSoundEnabled`, `soundEnabled`, `setVolume`, `soundVolume`,
+    `setRespectReducedMotion`, `soundSettings`, `closeSound`, `SOUND_NAMES`, types `SoundName`,
+    `PlayOptions`.
+  - Internal: PromptInput's trigger detection moved to `src/lib/internal/trigger.ts`
+    (`findTrigger`), shared with TemplateTextarea; canvas loops share `src/lib/internal/canvas3d.ts`.
 - **`tilt()`** (new, `tallao/motion`): depth under the pointer. As a mouse or pen moves over the
   element (or anywhere in the window, `area: "window"`), it sets `--ta-tilt-x` and `--ta-tilt-y`
   from -1 to 1 and the class `ta-tilting`; the CSS decides what they move (a card that leans, layers

@@ -10,7 +10,8 @@
  *   Attachments             <button {@attach press()}>       press, shimmer, rollNumber,
  *                           <div {@attach tabIndicator(...)}  tabIndicator, drawCheck, impact
  *   Functions               shake(node), viewTransition(update), themeTransition(update, opts),
- *                           playImpact(el), prefersReducedMotion()
+ *                           depthTransition(update, opts), confetti(opts), playImpact(el),
+ *                           prefersReducedMotion()
  *   The motion level        motionLevel(), setMotionLevel(level), ambientMotion(), motion.level
  *                           ("full" | "calm" | "reduce": an effects setting for the person)
  *
@@ -23,6 +24,18 @@
  * - SSR-safe: nothing here touches `window` or `document` when imported or on the server
  *   (transitions and attachments only run in the browser).
  * - No dependency: Svelte's transition contract and the Web Animations API.
+ *
+ * Page-wide transitions run inside a View Transition when the browser has them and motion is on,
+ * and otherwise just run the update:
+ * - `themeTransition` reveals a new theme from a point: "circle", "ink" (a ragged edge), "fade",
+ *   or "pour" (a liquid blob that wobbles out from the point and runs downward like something
+ *   poured; where pseudo-element animations are missing it falls back to the circle).
+ * - `depthTransition` flies the old page back into the screen and brings the new one forward
+ *   (CSS 3D: perspective, translateZ and a blur), or the other way round with
+ *   `direction: "back"`: for a route change that goes deeper or returns. Its CSS lives in
+ *   `tallao/base.css`, scoped by `data-ta-depth-transition` on <html>.
+ * - `confetti()` is not a transition but a one-shot burst on a canvas laid over the page; it
+ *   answers the person, so it plays at "calm" and is skipped under reduced motion.
  */
 import { createSubscriber } from "svelte/reactivity";
 import { crossfade as svelteCrossfade, type CrossfadeParams, type TransitionConfig } from "svelte/transition";
@@ -482,18 +495,21 @@ export async function viewTransition(update: () => void | Promise<void>): Promis
   }
 }
 
-export type ThemeTransitionStyle = "fade" | "circle" | "ink";
+export type ThemeTransitionStyle = "fade" | "circle" | "ink" | "pour";
 
 export interface ThemeTransitionOptions {
   /** Where the reveal starts: a pointer/mouse event, a point, or an element (its centre). Default: viewport centre. */
   from?: MouseEvent | PointerEvent | { x: number; y: number } | Element | null;
-  /** Default "circle" (neutral). "ink": the circle edge broken by a noise mask. */
+  /**
+   * Default "circle" (neutral). "ink": the circle edge broken by a noise mask. "pour": a liquid
+   * blob with a wobbling edge that spreads from the point and runs downward.
+   */
   style?: ThemeTransitionStyle;
   /** ms; default from the tokens' slow scale but a reveal needs longer: default 650. */
   duration?: number;
 }
 
-type ViewTransitionLike = { finished: Promise<void>; skipTransition?: () => void };
+type ViewTransitionLike = { finished: Promise<void>; ready?: Promise<void>; skipTransition?: () => void };
 type DocumentWithVT = Document & { startViewTransition?: (cb: () => void | Promise<void>) => ViewTransitionLike };
 
 const VT_PROPS = ["--ta-vt-x", "--ta-vt-y", "--ta-vt-r", "--ta-vt-duration"] as const;
@@ -549,6 +565,7 @@ export async function themeTransition(update: () => void | Promise<void>, option
   root.setAttribute("data-ta-theme-transition", style);
   const transition = doc.startViewTransition(update);
   runningTheme = transition;
+  if (style === "pour") pour(transition, root, x, y, r, duration);
   try {
     // A skipped reveal still fulfils `finished`; it rejects only when `update` threw, and that
     // error is the caller's, as it is without View Transitions.
@@ -563,4 +580,88 @@ export async function themeTransition(update: () => void | Promise<void>, option
   }
 }
 
+/**
+ * The frames of the "pour" reveal: a polygon around the point whose radius grows past the
+ * farthest corner, with a wobble that settles and a bias downward (the liquid runs down). Every
+ * frame has the same number of points, so the browser interpolates between them.
+ */
+export function pourFrames(x: number, y: number, r: number, { points = 40, frames = 7 } = {}): string[] {
+  const out: string[] = [];
+  for (let k = 0; k < frames; k++) {
+    const t = k / (frames - 1);
+    const grow = r * 1.45 * easeOut(t);
+    const wobble = (1 - t) * 0.16;
+    const coords: string[] = [];
+    for (let i = 0; i < points; i++) {
+      const a = (i / points) * Math.PI * 2;
+      const down = 1 + 0.4 * Math.max(0, Math.sin(a)) * (1 - t * 0.5);
+      const edge = 1 + wobble * (Math.sin(a * 5 + k * 1.3) * 0.6 + Math.sin(a * 3 - k * 0.9) * 0.4);
+      const d = grow * down * edge;
+      coords.push(`${(x + Math.cos(a) * d).toFixed(1)}px ${(y + Math.sin(a) * d).toFixed(1)}px`);
+    }
+    out.push(`polygon(${coords.join(", ")})`);
+  }
+  return out;
+}
+
+/** Plays the pour on the new page's snapshot; the CSS circle stays underneath as the fallback. */
+function pour(transition: ViewTransitionLike, root: HTMLElement, x: number, y: number, r: number, duration: number) {
+  if (typeof root.animate !== "function") return;
+  transition.ready
+    ?.then(() => {
+      root.animate(
+        { clipPath: pourFrames(x, y, r) },
+        { duration, easing: EASE.inOut, fill: "both", pseudoElement: "::view-transition-new(root)" } as KeyframeAnimationOptions
+      );
+    })
+    .catch(() => {});
+}
+
+export type DepthDirection = "forward" | "back";
+
+export interface DepthTransitionOptions {
+  /** "forward" (default): the old page recedes, the new one arrives from the front. "back": the reverse. */
+  direction?: DepthDirection;
+  /** ms; default 420. */
+  duration?: number;
+}
+
+let runningDepth: ViewTransitionLike | undefined;
+
+/**
+ * Runs a page change (a route, a step of a wizard) inside a View Transition where the old page
+ * flies back into the screen, blurring and fading, while the new one comes forward into place:
+ * CSS 3D on the transition's snapshots (`perspective`, `translateZ`, `blur`). The CSS lives in
+ * `tallao/base.css` under `data-ta-depth-transition` on <html>.
+ *
+ *   await depthTransition(() => goto(next), { direction: "forward" });
+ *
+ * Without View Transitions, or under reduced motion, it just runs `update`. Resolves when done.
+ */
+export async function depthTransition(update: () => void | Promise<void>, options: DepthTransitionOptions = {}): Promise<void> {
+  const doc = typeof document === "undefined" ? undefined : (document as DocumentWithVT);
+  if (!doc?.startViewTransition || prefersReducedMotion()) {
+    await update();
+    return;
+  }
+  const { direction = "forward", duration = 420 } = options;
+  runningDepth?.skipTransition?.();
+  const root = doc.documentElement;
+  root.style.setProperty("--ta-vt-duration", `${duration}ms`);
+  root.setAttribute("data-ta-depth-transition", direction);
+  const transition = doc.startViewTransition(update);
+  runningDepth = transition;
+  transition.ready?.catch(() => {});
+  try {
+    await transition.finished;
+  } finally {
+    if (runningDepth === transition) {
+      runningDepth = undefined;
+      root.removeAttribute("data-ta-depth-transition");
+      root.style.removeProperty("--ta-vt-duration");
+    }
+  }
+}
+
 export { impact, playImpact, type ImpactFlavor, type ImpactOptions } from "./impact";
+export { confetti, type ConfettiOptions } from "./confetti";
