@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`ThemeToggle`** takes `duration` (ms, 650 by default): how long the theme reveal lasts, so an
+  app can offer a quicker or a slower switch. It was fixed at 650 ms.
 - **TemplateTextarea: your handlers are called.** An `oninput`, `onkeydown`, `onclick` or `onblur`
   passed to it was swallowed by its own handler, and inserting a variable fired no `input`
   event, so a consumer without `bind:value` never heard the change. Now the component calls
