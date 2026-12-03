@@ -12,6 +12,7 @@ import { findTrigger } from "$lib/internal/trigger";
 
 import { axeViolations } from "../axe";
 import KtgInputs from "../fixtures/KtgInputs.svelte";
+import TemplateHandlers from "../fixtures/TemplateHandlers.svelte";
 
 const formValue = (name: string) => new FormData(screen.getByTestId("form") as HTMLFormElement).get(name);
 
@@ -249,6 +250,29 @@ describe("TemplateTextarea", () => {
     await userEvent.keyboard("co");
     await userEvent.keyboard("{Enter}");
     expect(screen.getByTestId("template").textContent).toBe("{count}");
+  });
+
+  it("calls the handlers passed to it, and an inserted variable fires input", async () => {
+    const seen: string[] = [];
+    const oninput = vi.fn((e: Event) => seen.push((e.currentTarget as HTMLTextAreaElement).value));
+    const onkeydown = vi.fn();
+    const onclick = vi.fn();
+    const onblur = vi.fn();
+    render(TemplateHandlers, { oninput, onkeydown, onclick, onblur });
+    const box = screen.getByRole("textbox", { name: "Message" }) as HTMLTextAreaElement;
+    await userEvent.type(box, "Hi {{u");
+    expect(seen.at(-1)).toBe("Hi {u");
+    expect(onclick).toHaveBeenCalled();
+    await userEvent.keyboard("{Enter}");
+    // The list took the Enter: the consumer still hears it, marked as handled.
+    const enter = onkeydown.mock.calls.map(([e]) => e as KeyboardEvent).find((e) => e.key === "Enter")!;
+    expect(enter.defaultPrevented).toBe(true);
+    await tick();
+    expect(box.value).toBe("Hi {user}");
+    expect(seen.at(-1)).toBe("Hi {user}");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    box.blur();
+    expect(onblur).toHaveBeenCalled();
   });
 
   it("the trigger helper keeps PromptInput's rules and adds the anywhere-in-a-word mode", () => {

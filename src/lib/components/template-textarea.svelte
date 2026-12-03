@@ -14,6 +14,9 @@
     keeps focus, `aria-autocomplete="list"`, `aria-controls` the listbox and
     `aria-activedescendant` the active option; each option reads its name, description and example.
   - Variables are plain text inside the textarea: no highlighting.
+  - Your own `oninput`, `onkeydown`, `onclick` and `onblur` are called after the component's.
+    Inserting a variable fires `input`, so `oninput` hears it as well as `bind:value`. A key the
+    list takes (arrows, Enter, Tab, Escape) reaches `onkeydown` with `defaultPrevented` set.
   - A real <textarea>: inside a Field it is named by the label text alone (useFieldLabel),
     `name` submits it in a plain <form>, and every other attribute goes to it. Same HTML on the
     server; the list needs hydration.
@@ -60,6 +63,12 @@
     class?: string;
     /** A variable was inserted. */
     oninsert?: (variable: TemplateVariable) => void;
+    /** Every change of the text, typed or inserted: an inserted variable fires `input` too. */
+    oninput?: (e: Event & { currentTarget: HTMLTextAreaElement }) => void;
+    /** Every key, also the ones the list takes: those arrive with `defaultPrevented` set. */
+    onkeydown?: (e: KeyboardEvent & { currentTarget: HTMLTextAreaElement }) => void;
+    onclick?: (e: MouseEvent & { currentTarget: HTMLTextAreaElement }) => void;
+    onblur?: (e: FocusEvent & { currentTarget: HTMLTextAreaElement }) => void;
     /** Any other attribute goes to the <textarea> (name, placeholder, maxlength…). */
     [key: string]: unknown;
   }
@@ -78,6 +87,10 @@
     listLabel = L.templateVariables,
     class: className = "",
     oninsert,
+    oninput,
+    onkeydown,
+    onclick,
+    onblur,
     ...rest
   }: Props = $props();
 
@@ -133,6 +146,8 @@
     const caret = start + text.length;
     ref.focus();
     ref.setSelectionRange(caret, caret);
+    // The text changed without a keystroke: tell whoever listens to input (not only bind:value).
+    ref.dispatchEvent(new Event("input", { bubbles: true }));
   }
 
   function onKey(e: KeyboardEvent) {
@@ -165,10 +180,22 @@
     aria-controls={open ? listId : undefined}
     aria-activedescendant={open ? optionId(current) : undefined}
     {...rest}
-    onkeydown={onKey}
-    oninput={detect}
-    onclick={detect}
-    onblur={() => (typing = null)}
+    onkeydown={(e) => {
+      onKey(e);
+      onkeydown?.(e);
+    }}
+    oninput={(e) => {
+      detect();
+      oninput?.(e);
+    }}
+    onclick={(e) => {
+      detect();
+      onclick?.(e);
+    }}
+    onblur={(e) => {
+      typing = null;
+      onblur?.(e);
+    }}
   ></textarea>
 
   {#if open}
