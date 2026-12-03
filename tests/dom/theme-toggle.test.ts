@@ -56,6 +56,26 @@ describe("ThemeToggle", () => {
     expect(root.hasAttribute("data-ta-theme-transition")).toBe(false);
   });
 
+  it("the reveal lasts `duration` milliseconds", async () => {
+    // jsdom has no View Transitions: a stand-in that records the duration the reveal was given.
+    const doc = document as unknown as { startViewTransition?: (update: () => void) => unknown };
+    let during = "";
+    doc.startViewTransition = (update: () => void) => {
+      during = root.style.getPropertyValue("--ta-vt-duration");
+      update();
+      const done = Promise.resolve();
+      return { ready: done, finished: done, updateCallbackDone: done, skipTransition: () => undefined };
+    };
+    try {
+      render(ThemeToggle, { props: { storageKey: null, duration: 320 } });
+      await userEvent.click(screen.getByRole("button", { name: "Switch to light theme" }));
+      expect(during).toBe("320ms");
+      expect(root.dataset.tallaoTheme).toBe("light");
+    } finally {
+      delete doc.startViewTransition;
+    }
+  });
+
   it("explicit labels win over the kit's", () => {
     render(ThemeToggle, { props: { storageKey: null, lightLabel: "Light mode" } });
     expect(screen.getByRole("button", { name: "Light mode" })).toBeTruthy();

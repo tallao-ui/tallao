@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`ThemeToggle`** takes `duration` (ms, 650 by default): how long the theme reveal lasts, so an
+  app can offer a quicker or a slower switch. It was fixed at 650 ms.
 - **Effects and interaction for futuristic dashboards** (written for KTG Bot; ideas from
   bencho.dev and uberdesigner.ai, every line written from scratch, no new dependency):
   - **Canvas 3D** (canvas 2D with the kit's own projection, no WebGL): DotGlobe (`points`, `arcs`,
