@@ -24,6 +24,7 @@ import {
   slide,
   stagger,
   tabIndicator,
+  tilt,
   viewTransition,
 } from "$lib/motion";
 
@@ -293,6 +294,57 @@ describe("attachments and functions", () => {
     tabIndicator(() => active)(bar);
     expect(bar.style.transition).toBe("none");
     expect(bar.style.transform).toBe("translateX(0px)");
+  });
+
+  it("tilt sets --ta-tilt-x/y from the pointer, ignores touch and reduced motion, and rests on leave", () => {
+    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => (cb(0), 1));
+    const pointer = (type: string, x: number, y: number, pointerType = "mouse") => {
+      const e = new MouseEvent(type, { clientX: x, clientY: y, bubbles: true });
+      Object.defineProperty(e, "pointerType", { value: pointerType });
+      return e;
+    };
+    const el = document.createElement("div");
+    el.getBoundingClientRect = () => ({ left: 100, top: 50, width: 200, height: 100, right: 300, bottom: 150, x: 100, y: 50, toJSON() {} });
+    systemReduces(false);
+    const release = tilt()(el) as () => void;
+    expect(el.style.getPropertyValue("--ta-tilt-x")).toBe("0");
+    // The right edge, a quarter down: x 1, y -0.5.
+    el.dispatchEvent(pointer("pointermove", 300, 75));
+    expect(el.style.getPropertyValue("--ta-tilt-x")).toBe("1.000");
+    expect(el.style.getPropertyValue("--ta-tilt-y")).toBe("-0.500");
+    expect(el.classList.contains("ta-tilting")).toBe(true);
+    // Past the edge it stays at 1; touch changes nothing.
+    el.dispatchEvent(pointer("pointermove", 900, 75));
+    expect(el.style.getPropertyValue("--ta-tilt-x")).toBe("1.000");
+    el.dispatchEvent(pointer("pointermove", 100, 150, "touch"));
+    expect(el.style.getPropertyValue("--ta-tilt-x")).toBe("1.000");
+    el.dispatchEvent(pointer("pointerleave", 0, 0));
+    expect(el.style.getPropertyValue("--ta-tilt-x")).toBe("0");
+    expect(el.classList.contains("ta-tilting")).toBe(false);
+    systemReduces(true);
+    el.dispatchEvent(pointer("pointermove", 300, 75));
+    expect(el.style.getPropertyValue("--ta-tilt-x")).toBe("0");
+    release();
+    expect(el.style.getPropertyValue("--ta-tilt-x")).toBe("");
+  });
+
+  it("tilt over the window reads the pointer against the window and rests when it leaves the page", () => {
+    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => (cb(0), 1));
+    systemReduces(false);
+    const el = document.createElement("div");
+    const release = tilt({ area: "window" })(el) as () => void;
+    const at = (x: number, y: number) => new MouseEvent("pointermove", { clientX: x, clientY: y });
+    window.dispatchEvent(at(0, window.innerHeight));
+    expect(el.style.getPropertyValue("--ta-tilt-x")).toBe("-1.000");
+    expect(el.style.getPropertyValue("--ta-tilt-y")).toBe("1.000");
+    // Moving between elements inside the page is not leaving it.
+    window.dispatchEvent(new MouseEvent("pointerout", { relatedTarget: document.body }));
+    expect(el.style.getPropertyValue("--ta-tilt-x")).toBe("-1.000");
+    window.dispatchEvent(new MouseEvent("pointerout", { relatedTarget: null }));
+    expect(el.style.getPropertyValue("--ta-tilt-x")).toBe("0");
+    release();
+    window.dispatchEvent(at(window.innerWidth, 0));
+    expect(el.style.getPropertyValue("--ta-tilt-x")).toBe("");
   });
 
   it("viewTransition runs the update inside a View Transition only when motion is on", async () => {

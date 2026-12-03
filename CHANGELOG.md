@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **`tilt()`** (new, `tallao/motion`): depth under the pointer. As a mouse or pen moves over the
+  element (or anywhere in the window, `area: "window"`), it sets `--ta-tilt-x` and `--ta-tilt-y`
+  from -1 to 1 and the class `ta-tilting`; the CSS decides what they move (a card that leans, layers
+  with a `--depth` that drift, a light that follows). Touch is ignored, it writes once a frame,
+  leaving resets to 0, and under reduced motion nothing is set. In the Motion demo.
 - **Type voice tokens.** Five optional variables let an app calm the kit's type without
   overriding component CSS: `--ta-weight-strong` (every 600), `--ta-weight-bold` (every 700 and
   800), `--ta-label-case` and `--ta-label-tracking` (the 20 small labels drawn in capitals: table
