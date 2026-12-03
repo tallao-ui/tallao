@@ -18,6 +18,8 @@
   - `transition`: "circle" (default), "ink", "fade", "pour" (a liquid blob with a wobbling edge
     that spreads from the button and runs downward; without pseudo-element animations it is the
     circle) or "none".
+  - `duration`: how long the reveal lasts in ms (650 by default), for an app that lets people
+    choose a quicker or a slower switch.
   - Reduced motion (or no View Transitions) switches at once.
 -->
 <script lang="ts" module>
@@ -41,6 +43,8 @@
     storageKey?: string | null;
     /** How the new theme appears; `"none"` switches at once. */
     transition?: ThemeTransitionStyle | "none";
+    /** How long the reveal lasts, in milliseconds (650 by default; 300–450 feels quick). */
+    duration?: number;
     variant?: "ghost" | "outline" | "soft" | "secondary";
     size?: "sm" | "icon";
     /** Name of the button while the theme is dark. */
@@ -57,6 +61,7 @@
     theme = $bindable("dark"),
     storageKey = "tallao-theme",
     transition = "circle",
+    duration = 650,
     variant = "ghost",
     size = "icon",
     lightLabel = L.themeToLight,
@@ -99,7 +104,7 @@
   async function toggle(event: MouseEvent) {
     const next: Theme = theme === "dark" ? "light" : "dark";
     if (transition === "none") apply(next);
-    else await themeTransition(() => apply(next), { from: event, style: transition });
+    else await themeTransition(() => apply(next), { from: event, style: transition, duration });
     onchange?.(next);
   }
 </script>
