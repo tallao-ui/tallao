@@ -143,6 +143,10 @@ Props:
 - `listLabel?: string` — Accessible name of the list; by default "Variables".
 - `class?: string`
 - `oninsert?: (variable: TemplateVariable) => void` — A variable was inserted.
+- `oninput?: (e: Event & { currentTarget: HTMLTextAreaElement }) => void` — Every change of the text, typed or inserted: an inserted variable fires `input` too.
+- `onkeydown?: (e: KeyboardEvent & { currentTarget: HTMLTextAreaElement }) => void` — Every key, also the ones the list takes: those arrive with `defaultPrevented` set.
+- `onclick?: (e: MouseEvent & { currentTarget: HTMLTextAreaElement }) => void`
+- `onblur?: (e: FocusEvent & { currentTarget: HTMLTextAreaElement }) => void`
 
 ### PasswordStrength
 
