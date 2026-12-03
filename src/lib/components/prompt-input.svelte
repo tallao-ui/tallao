@@ -32,6 +32,7 @@
   import { tick } from "svelte";
 
   import { useLabels } from "$lib/i18n";
+  import { findTrigger } from "$lib/internal/trigger";
   import { cn } from "$lib/utils";
 
   import Button from "./button.svelte";
@@ -116,23 +117,13 @@
       typing = null;
       return;
     }
-    const before = value.slice(0, textarea.selectionStart);
-    let start = -1;
-    let index = -1;
-    mentions.forEach((s, i) => {
-      const at = before.lastIndexOf(s.trigger);
-      if (at > start) {
-        start = at;
-        index = i;
-      }
-    });
-    const query = index >= 0 ? before.slice(start + mentions[index].trigger.length) : "";
-    if (index < 0 || (start > 0 && !/\s/.test(before[start - 1])) || /\s/.test(query) || query.length > 50) {
+    const found = findTrigger(value.slice(0, textarea.selectionStart), mentions.map((s) => s.trigger));
+    if (!found) {
       typing = null;
       return;
     }
-    if (typing?.start !== start || typing.index !== index) active = 0;
-    typing = { index, start, query };
+    if (typing?.start !== found.start || typing.index !== found.index) active = 0;
+    typing = found;
   }
 
   async function pick(item: PromptMention) {

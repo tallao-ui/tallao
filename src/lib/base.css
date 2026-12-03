@@ -124,10 +124,98 @@ html[data-ta-theme-transition="fade"]::view-transition-new(root) {
 @keyframes ta-vt-fade-out { to { opacity: 0; } }
 @keyframes ta-vt-fade-in { from { opacity: 0; } }
 
+/* pour: the function animates a wobbling polygon on the new snapshot with the Web Animations API;
+   this circle is what shows where that is missing (it composites under the script's animation). */
+html[data-ta-theme-transition="pour"]::view-transition-new(root) {
+  animation: ta-vt-circle var(--ta-vt-duration, 650ms) var(--ta-ease-in-out, ease-in-out) both;
+}
+
+/* Depth transitions (`depthTransition()` in tallao/motion): `data-ta-depth-transition="forward |
+   back"` on <html> for one View Transition. Forward: the old page recedes into the screen
+   (translateZ back, a blur, a fade) while the new one comes in from just in front of it. Back is
+   the reverse. The black behind the snapshots is the page's own background. */
+html[data-ta-depth-transition]::view-transition-group(root) {
+  animation-duration: var(--ta-vt-duration, 420ms);
+}
+html[data-ta-depth-transition]::view-transition-old(root),
+html[data-ta-depth-transition]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+html[data-ta-depth-transition="forward"]::view-transition-old(root) {
+  animation: ta-vt-depth-recede var(--ta-vt-duration, 420ms) var(--ta-ease-in-out, ease-in-out) both;
+}
+html[data-ta-depth-transition="forward"]::view-transition-new(root) {
+  animation: ta-vt-depth-arrive var(--ta-vt-duration, 420ms) var(--ta-ease-out, ease-out) both;
+}
+html[data-ta-depth-transition="back"]::view-transition-old(root) {
+  animation: ta-vt-depth-approach var(--ta-vt-duration, 420ms) var(--ta-ease-in-out, ease-in-out) both;
+}
+html[data-ta-depth-transition="back"]::view-transition-new(root) {
+  animation: ta-vt-depth-emerge var(--ta-vt-duration, 420ms) var(--ta-ease-out, ease-out) both;
+}
+@keyframes ta-vt-depth-recede {
+  to { transform: perspective(1200px) translateZ(-320px); filter: blur(6px); opacity: 0; }
+}
+@keyframes ta-vt-depth-arrive {
+  from { transform: perspective(1200px) translateZ(180px); filter: blur(8px); opacity: 0; }
+}
+@keyframes ta-vt-depth-approach {
+  to { transform: perspective(1200px) translateZ(180px); filter: blur(8px); opacity: 0; }
+}
+@keyframes ta-vt-depth-emerge {
+  from { transform: perspective(1200px) translateZ(-320px); filter: blur(6px); opacity: 0; }
+}
+
 /* The function never starts a reveal under reduced motion; this keeps a stray one still too. */
 @media (prefers-reduced-motion: reduce) {
   html[data-ta-theme-transition]::view-transition-old(root),
-  html[data-ta-theme-transition]::view-transition-new(root) {
+  html[data-ta-theme-transition]::view-transition-new(root),
+  html[data-ta-depth-transition]::view-transition-old(root),
+  html[data-ta-depth-transition]::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* Film grain on any positioned element (the `Grain` component as a class): a noise overlay drawn
+   by an inline SVG, under the element's own stacking context. `--ta-grain-opacity` (0.08),
+   `--ta-grain-size` (160px tile), `--ta-grain-blend` (overlay); `ta-grain--animated` jitters it,
+   an ambient loop that stands still at "calm" and "reduce". */
+.ta-grain {
+  isolation: isolate;
+}
+.ta-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: var(--ta-grain-size, 160px);
+  opacity: var(--ta-grain-opacity, 0.08);
+  mix-blend-mode: var(--ta-grain-blend, overlay);
+}
+.ta-grain--animated::after {
+  animation: ta-grain-jitter 1s steps(1) infinite;
+}
+@keyframes ta-grain-jitter {
+  0% { background-position: 0 0; }
+  12.5% { background-position: -37px 21px; }
+  25% { background-position: 53px -61px; }
+  37.5% { background-position: -71px -17px; }
+  50% { background-position: 29px 47px; }
+  62.5% { background-position: -13px 73px; }
+  75% { background-position: 67px -29px; }
+  87.5% { background-position: -43px -59px; }
+}
+:root[data-tallao-motion="calm"] .ta-grain--animated::after,
+:root[data-tallao-motion="reduce"] .ta-grain--animated::after {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-tallao-motion="full"]) .ta-grain--animated::after {
     animation: none;
   }
 }
