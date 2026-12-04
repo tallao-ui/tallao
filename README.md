@@ -135,6 +135,7 @@ Requires Svelte 5.29 or later.
 | Sparkline | a trend the size of a word (line, area or columns), an image named with the trend in words |
 | DotMatrix | a trend as columns of dots, like an instrument's LED columns: each lit to where it falls between the period's quietest and busiest value, the latest with a brighter cap; an image named by a sentence; `scrub` adds a column cursor (pointer and arrow keys) with a tooltip and `onscrub`, as a slider |
 | StatusLight | a lamp and a word inline, quiet when all is well and loud when not: a steady dot (`ok`), an amber triangle (`warn`), a red diamond (`down`), a breathing red dot (`live`), a hollow ring (`unknown`); the word from the labels or the children |
+| AgentDesk | an agent drawn at its desk: a character (`look`: bot, headphones, cap, glasses, bun, beanie; `tone` 1-8), a monitor whose glyph and a StatusLight say the `state` (idle, working, waiting, failed, blocked, done, offline), a bubble while waiting; the caption carries the name, the word from the labels (or `stateLabel`), a `note` and children; the drawing is hidden from screen readers and its loops stop at "calm" |
 | KpiCard | a headline figure: value and unit, the change with its direction (▲ ▼) and its meaning (`goodWhen="down"` when falling is good; good and bad differ by shape and are spelled out for screen readers), an optional sparkline and progress to a `target` |
 | Gauge | a value inside a range as a half dial or a ring (`role="meter"`), with an optional `target` tick |
 | BigNumber · IconArray · Timeline · ComparisonBar | infographic pieces: a headline figure that counts up when it scrolls into view (the server renders the final value; no count under reduced motion), a unit chart ("7 of 10", filled against hollow marks), dated events with `<time>`, and two values against each other on one split bar |
@@ -197,9 +198,12 @@ Requires Svelte 5.29 or later.
 | EdgeLight | a wrapper whose border glows toward the pointer (a masked conic and radial ring); `color` (a token or an rgb triplet), `intensity`, `radius`; a static edge on touch, at "calm" and under reduced motion |
 | TiltCard | a card that tilts in 3D toward a fine pointer, with a glare; `max`, `glare`, `perspective`; flat under reduced motion and while focus is inside |
 | GlassBubble | a draggable round lens that magnifies and refracts the content it wraps, with a coloured rim fringe; an SVG backdrop filter in Chromium, a scaled inert copy elsewhere; `x`/`y` bindable, `size`, `zoom`, `refraction`, `mirror` |
+| SpeechBubble | a short line said by something on screen, with a tail toward the speaker (`tail`: bottom, top, left, right, none), a `tone` for the border and an `icon`; `pixel` draws it as pixel art (notched corners, stepped tail, mono font); `bob` floats it (ambient) |
+| PixelSprite | pixel art written as rows of palette keys, one SVG path per colour, crisp at any `scale`; `frames` play as a sprite sheet with CSS `steps()` at `fps`, ambient by default (only at "full"), first frame under reduced motion; decoration unless `label`; `pixelPaths()` and `pixelSize()` exported |
 | Grain | a film-grain overlay (inline SVG feTurbulence), aria-hidden and inert to the pointer; `opacity`, `scale`, `blend`, `animated` (ambient); also the `.ta-grain` class in `tallao/base.css` |
 | Confetti | `<Confetti fire={…}>` around `confetti()` from `tallao/motion`: a canvas burst from the wrapped element whenever `fire` changes; nothing under reduced motion |
 | GameMap (`tallao/map`) | Leaflet with the kit's theme |
+| Stage | a fixed-size scene (`width` × `height` in its own units) scaled to the width it is given; `pixelated` snaps the scale to whole numbers; `zoomable` adds zoom buttons (`tools`: top or bottom corner), Ctrl/⌘ + wheel, drag and keys (+, −, 0, arrows) and never clicks what a drag started on; `overlay` at the page's size; `--ta-stage-scale` on the scene for labels that keep the page's size; a group named by `label` |
 | CodeEditor (`tallao/code`) | CodeMirror 6 with the kit's theme (Markdown, JSON, JS/TS); before it loads, and without JavaScript, it is a `<textarea>` submitted with the form |
 
 ## Motion
@@ -286,6 +290,8 @@ has two utility classes and the charts take two tokens. All of it is opt-in.
 | `--ta-chart-grid-dash`, `--ta-chart-grid-width` | the guide lines of BarChart, LineChart and ScatterChart as dots (`1 5`); the base line stays solid |
 | BarList `segmented` | each bar as a row of LED segments |
 | StatusLight, DotMatrix | a lamp and a word for one state in a line of text; a trend as columns of dots |
+| AgentDesk | who is doing what on a team of agents or people: one desk per member, for an office floor |
+| Stage, PixelSprite, SpeechBubble | the same floor as a pixel-art room: a scene that scales crisply, characters and props drawn as text, and what each one says |
 
 ```svelte
 <a href="/modules/welcome" class="ta-cut ta-lock">…</a>
