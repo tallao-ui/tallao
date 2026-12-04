@@ -55,6 +55,12 @@ not your memory of other kits. Do not invent props, variants or snippets.
   (custom elements) use the kit.
 - **Server-rendered navigation.** NavMenu, MegaMenu and BottomNav are `<details>`-based markup that
   works with no hydration.
+- **Starters and the CLI.** `npx tallao starter <agent|admin|dashboard> <path>` writes one of the
+  compositions below into the app with package imports; `npx tallao component <Name>` prints a
+  component's contract and `npx tallao search <words>` finds one (`--json` on both);
+  `npx tallao init` writes these rules into the app's own agent files. In this repository the
+  starters are generated from the demos: after changing `src/AgentDemo.svelte`,
+  `src/AdminDemo.svelte` or `src/DashboardDemo.svelte`, run `pnpm starters`.
 - **Agent run screens.** `src/AgentDemo.svelte` composes a whole run (context, thinking, tool
   chips, tasks, an approval, the streamed answer, sources, usage) from the kit alone: the page
   owns the run state, the components only draw it.

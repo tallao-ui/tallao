@@ -13,8 +13,15 @@ const run = (name: string, args: Record<string, unknown> = {}) => callTool(name,
 const out = (r: Result) => r.content[0].text;
 
 describe("mcp tools", () => {
-  it("declares the four tools with an input schema", () => {
-    expect((tools as { name: string }[]).map((t) => t.name)).toEqual(["list_components", "search_components", "get_component", "get_setup"]);
+  it("declares the six tools with an input schema", () => {
+    expect((tools as { name: string }[]).map((t) => t.name)).toEqual([
+      "list_components",
+      "search_components",
+      "get_component",
+      "get_setup",
+      "list_starters",
+      "get_starter",
+    ]);
     for (const t of tools as { inputSchema: { type: string } }[]) expect(t.inputSchema.type).toBe("object");
   });
 
@@ -68,6 +75,25 @@ describe("mcp tools", () => {
     expect(Date.now() - t0).toBeLessThan(1000);
     expect(run("get_component", { name: "x".repeat(MAX_INPUT) }).isError).toBe(true);
     expect(out(run("get_component", { name: "x".repeat(MAX_INPUT) }))).toContain("Closest:");
+  });
+
+  it("list_starters and get_starter give the starters and their source", () => {
+    const list = out(run("list_starters"));
+    expect(list).toMatch(/^agent — Agent run screen: /m);
+    expect(list).toMatch(/^dashboard — Public dashboard: /m);
+    const agent = out(run("get_starter", { name: "Agent" }));
+    expect(agent).toContain("# Starter: Agent run screen");
+    expect(agent).toContain("Components: ApprovalCard,");
+    expect(agent).toContain('from "tallao"');
+    expect(agent).toContain("npx tallao starter agent <path>");
+    const bad = run("get_starter", { name: "nope" });
+    expect(bad.isError).toBe(true);
+    expect(out(bad)).toContain("agent, admin, dashboard");
+    expect(run("get_starter", { name: "x".repeat(MAX_INPUT + 1) }).isError).toBe(true);
+  });
+
+  it("search_components matches several words", () => {
+    expect(out(run("search_components", { query: "date range" }))).toMatch(/^DateRangePicker \(date-range-picker\)/);
   });
 
   it("get_setup comes from llms.txt", () => {

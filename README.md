@@ -496,16 +496,32 @@ building an app with it: entry points, the component map by family, the conventi
 follows (runes, tokens, labels, SSR, 44px touch targets), commands, tests and the rules a change
 must keep. Claude Code reads it through [CLAUDE.md](CLAUDE.md).
 
+- **`npx tallao init`** writes the kit's rules for coding agents into the app: a block in
+  `AGENTS.md` (between `<!-- tallao:start -->` and `<!-- tallao:end -->`, so running it again
+  refreshes only that block), and for the agents the project already uses `CLAUDE.md` plus the
+  [`build-with-tallao`](.claude/skills/build-with-tallao/SKILL.md) skill, `.cursor/rules/tallao.mdc`
+  or `GEMINI.md`. `--agent claude,cursor` picks them, `--mcp` also registers the MCP server below
+  in `.mcp.json`, `.cursor/mcp.json` or `.gemini/settings.json`, `--dry-run` only lists the files.
+- **Starters**: whole screens built only from the kit, to copy instead of composing from
+  scratch: `npx tallao starter --list`, then `npx tallao starter agent src/routes/agent/+page.svelte`
+  (`agent`: an agent run; `admin`: list and detail pages; `dashboard`: a public report). They
+  are generated from the demos (`pnpm starters`), so they always build against the version you
+  installed.
+- **Lookups from a terminal**: `npx tallao component Button` (import, usage, props, accessibility),
+  `npx tallao component --list`, `npx tallao search "date range"`. Every command takes `--json`
+  and answers with one object, `{ ok, command, data }` or `{ ok: false, error: { code, message } }`
+  with a stable `code` (`E_UNKNOWN_COMPONENT`, `E_UNKNOWN_STARTER`, `E_EXISTS`, `E_USAGE`…).
 - **MCP server**: `npx tallao mcp` (no dependencies; `pnpm mcp` in a clone) answers an agent's
   questions about the kit over stdio: `list_components`, `search_components`, `get_component`
-  (import line, props, a working example, the accessibility contract) and `get_setup`, from the
-  same data as the docs, which ship in the package. In a client's MCP settings:
+  (import line, props, a working example, the accessibility contract), `get_setup`,
+  `list_starters` and `get_starter`, from the same data as the docs, which ship in the package.
+  In a client's MCP settings:
   `{ "mcpServers": { "tallao": { "command": "npx", "args": ["-y", "tallao", "mcp"] } } }`.
   The same index for agents that read files is `llms.txt`, also exported as `tallao/llms.txt`.
 - [`.claude/settings.json`](.claude/settings.json): shared permissions. The check, test and build
   scripts, commits and pushes on a branch, and opening PRs are allowed; reading `.env` files,
   pushing to `main`, force pushes, merging and publishing are denied.
-- [`.claude/skills/`](.claude/skills): [`new-component`](.claude/skills/new-component/SKILL.md),
+- [`.claude/skills/`](.claude/skills): [`build-with-tallao`](.claude/skills/build-with-tallao/SKILL.md) (ships in the package; `init` installs it), [`new-component`](.claude/skills/new-component/SKILL.md),
   [`fix-component`](.claude/skills/fix-component/SKILL.md) and
   [`release-check`](.claude/skills/release-check/SKILL.md), plain Markdown any agent can follow.
 

@@ -117,6 +117,7 @@
   } from "$lib/components";
   import AdminDemo from "./AdminDemo.svelte";
   import AgentDemo from "./AgentDemo.svelte";
+  import DashboardDemo from "./DashboardDemo.svelte";
   import MotionDemo from "./MotionDemo.svelte";
   import { CodeEditor } from "$lib/code";
   import { GameMap } from "$lib/map";
@@ -474,7 +475,6 @@ export const timeout = 30;
       { patch: "1.2", kaela: 18.4, oskar: 7.2, nyx: 6.4 },
     ],
   };
-  let biMeasure = $state<"win" | "pick">("win");
   const biTrendSeries = [
     { key: "kaela", label: "Kaela" },
     { key: "oskar", label: "Oskar" },
@@ -1055,71 +1055,7 @@ export const timeout = 30;
     <p class="section-note">
       One public report built only from the kit: a patch report for an invented hero game. Every figure is made up.
     </p>
-    <DashboardGrid>
-      <KpiCard label="Matches analysed" value={1240000} delta={8.2} deltaFormat={(n) => `${n > 0 ? "+" : ""}${n}%`} deltaLabel="vs patch 1.1" trend={biDaily} locale="en" />
-      <KpiCard label="Top hero win rate" value={55.9} format={percent} delta={0.7} deltaFormat={signedPoints} deltaLabel="Vex, vs patch 1.1" goodWhen="none" trend={[53.1, 54.0, 54.4, 55.2, 55.9]} />
-      <KpiCard label="Most banned: Kaela" value={41} format={percent} delta={6} deltaFormat={signedPoints} deltaLabel="vs patch 1.1" goodWhen="down" trend={[22, 25, 28, 35, 41]} />
-      <KpiCard label="Heroes within 48–52%" value={61} format={percent} delta={9} deltaFormat={signedPoints} deltaLabel="vs patch 1.1" trend={[48, 50, 49, 52, 61]} target={75} targetLabel="Balance target" />
-
-      <ChartCard title="Pick rate against win rate" description="Top right is strong and popular; bottom right is popular but losing." span={2} source="Ranked matches, Gold and above">
-        <ScatterChart title="Pick rate against win rate, per hero" hideTitle data={biHeroes} xLabel="Pick rate" yLabel="Win rate" yRef={50} showLabels format={percent} height={300} />
-      </ChartCard>
-      <ChartCard title={biMeasure === "win" ? "Win rate by patch" : "Pick rate by patch"} description="Kaela's 1.1 spike and the 1.2 correction." span={2} source="Ranked matches, Gold and above">
-        {#snippet toolbar()}
-          <ToggleGroup
-            ariaLabel="Measure"
-            variant="segmented"
-            required
-            bind:value={biMeasure}
-            options={[{ value: "win", label: "Win rate" }, { value: "pick", label: "Pick rate" }]}
-          />
-        {/snippet}
-        <LineChart
-          title={biMeasure === "win" ? "Win rate by patch" : "Pick rate by patch"}
-          hideTitle
-          data={biTrends[biMeasure]}
-          x="patch"
-          xLabel="Patch"
-          series={biTrendSeries}
-          domain={biMeasure === "win" ? [44, 58] : undefined}
-          format={percent}
-          height={300}
-        />
-      </ChartCard>
-
-      <ChartCard title="Most picked" description="Share of ranked matches.">
-        <BarList ariaLabel="Most picked heroes" data={biTopPicks} ranked limit={6} format={percent} />
-      </ChartCard>
-      <ChartCard title="Tier list shape" description="Heroes per tier after 1.2.">
-        <DonutChart title="Heroes per tier" hideTitle data={biTiers} centerLabel="Heroes" legend="bottom" size={170} locale="en" />
-      </ChartCard>
-      <ChartCard title="Role share by patch" description="Share of all picks, by role." span={2}>
-        <BarChart title="Role share by patch" hideTitle data={biRoleShare} x="patch" xLabel="Patch" series={biRoles} stacked format={percent} height={260} />
-      </ChartCard>
-
-      <ChartCard title="Role matchups" description="Win rate of the row's role against the column's." span={2} note="50% is an even matchup">
-        <Heatmap title="Win rate by role matchup" hideTitle data={biMatchups} cornerLabel="Row vs column" format={percent} />
-      </ChartCard>
-      <ChartCard title="Ranked ladder" description="How far players climbed this season.">
-        <Funnel title="Ranked ladder this season" hideTitle data={biLadder} align="left" locale="en" />
-      </ChartCard>
-      <ChartCard title="Balance" description="Side advantage and the season so far.">
-        <div class="stack">
-          <ComparisonBar ariaLabel="Win rate by side" left={{ label: "Attack", value: 51.6 }} right={{ label: "Defence", value: 48.4 }} format={percent} showShare={false} />
-          <Gauge value={72} label="Season progress" format={percent} size={170} class="demo-center" />
-        </div>
-      </ChartCard>
-
-      <ChartCard title="The patch in one number" span={2}>
-        <div class="demo-infographic">
-          <BigNumber value={1240000} unit="matches" label="analysed since patch 1.2 went live" size="xl" locale="en" />
-          <IconArray value={7} total={10} label="ranked matches had a Kaela pick or ban" shape="person" />
-        </div>
-      </ChartCard>
-      <ChartCard title="How we got here" span={2}>
-        <Timeline items={biPatchEvents} ariaLabel="Patch history" locale="en" />
-      </ChartCard>
-    </DashboardGrid>
+    <DashboardDemo />
   </section>
 
   <!-- ——— AGENT SCREEN ——— -->
@@ -1642,8 +1578,6 @@ export const timeout = 30;
   .stack { display: flex; flex-direction: column; gap: 1rem; }
   /* The dashboard breaks out of the demo's 60rem column: a report wants the width. */
   .section--wide { position: relative; left: 50%; width: max(100%, min(84rem, calc(100vw - 4rem))); transform: translateX(-50%); }
-  .demo-infographic { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; }
-  :global(.demo-center) { align-self: center; }
   .demo-col { display: flex; flex-direction: column; gap: 0.75rem; }
   .context-zone { margin-top: 0.75rem; padding: 1.25rem; text-align: center; color: rgb(var(--ta-text-dim)); border: 1px dashed rgb(var(--ta-border)); border-radius: var(--ta-radius-lg); }
 

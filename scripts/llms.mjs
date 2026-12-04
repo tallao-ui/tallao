@@ -156,7 +156,8 @@ export function generate() {
     "",
     "- Texts are English by default; `setLabels(es)` in the root component switches them, and a label prop on a component wins.",
     "- Popover, Tooltip and DropdownMenu take their trigger as a snippet: `{#snippet trigger(props)}<Button {...props}>…</Button>{/snippet}`.",
-    "- Compositions to copy: `src/AgentDemo.svelte` (an agent run screen), `src/AdminDemo.svelte` (a model list page and a record detail page), the `#dashboard` section of `src/App.svelte` (a public dashboard).",
+    "- Starters to copy: `npx tallao starter agent <path>` (an agent run screen), `admin` (a model list page and a record detail page), `dashboard` (a public dashboard); they are `src/AgentDemo.svelte`, `src/AdminDemo.svelte` and `src/DashboardDemo.svelte` in the repository.",
+    "- From a terminal: `npx tallao component <Name>` (a component's contract), `npx tallao search <words>`, `npx tallao init` (writes these rules into the app's AGENTS.md, CLAUDE.md, Cursor or Gemini files); `--json` on each.",
     "- Motion: `tallao/motion` (fade, rise, scaleIn, slide, collapse, stagger, crossfade, press, shimmer, shake, drawCheck, rollNumber, tabIndicator, impact, playImpact, viewTransition, themeTransition) on the tokens `--ta-duration-fast | base | slow` and `--ta-ease-out | in-out | spring`; all of it stops under reduced motion. A motion level for an effects setting: `setMotionLevel(\"full\" | \"calm\" | \"reduce\")`, reactive `motion.level` / `motion.ambient`; `\"calm\"` keeps the motion that answers the person and stills ambient loops (mark an app's own with the `ta-ambient` class).",
     "",
   ];

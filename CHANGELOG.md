@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+- **The `tallao` command for coding agents** (ideas from Astryx's CLI, written from scratch):
+  - `tallao init` writes the kit's rules into an app: a block in `AGENTS.md` between
+    `<!-- tallao:start -->` and `<!-- tallao:end -->` (rerun to refresh it), and for the agents
+    the project uses (`--agent agents,claude,cursor,gemini` or `all`) `CLAUDE.md` with the
+    `build-with-tallao` skill, `.cursor/rules/tallao.mdc` or `GEMINI.md`. `--mcp` registers the
+    MCP server in `.mcp.json`, `.cursor/mcp.json` or `.gemini/settings.json`, keeping the other
+    servers; `--dry-run` lists the files without writing them.
+  - **Starters**: `tallao starter --list` and `tallao starter <agent|admin|dashboard> <path>`
+    write a whole screen into the app, importing only from `tallao`. They are generated from
+    the demos by `pnpm starters` (`starters/`, shipped in the package) and checked by the tests
+    and `prepack`. The dashboard demo moved out of `src/App.svelte` into
+    `src/DashboardDemo.svelte` for this.
+  - `tallao component <Name>`, `tallao component --list [--family <id>]` and
+    `tallao search <words>` print what the MCP tools print. Every command but `mcp` takes
+    `--json`: one object, `{ ok, command, data }` or `{ ok: false, error: { code, message } }`,
+    with stable codes (`E_USAGE`, `E_UNKNOWN_COMPONENT`, `E_UNKNOWN_FAMILY`, `E_UNKNOWN_STARTER`,
+    `E_EXISTS`, `E_NO_PROJECT`, `E_BAD_JSON`, `E_TOO_LONG`); exit code 1 on an error, 2 on a
+    usage error.
+  - The MCP server adds `list_starters` and `get_starter`.
+  - `search_components` (and `tallao search`) finds a component from words: "date range" gives
+    DateRangePicker, and a query of several words matches a purpose holding all of them.
+  - The `build-with-tallao` skill ships in the package and points to the starters and the CLI.
+
 - **`ThemeToggle`** takes `duration` (ms, 650 by default): how long the theme reveal lasts, so an
   app can offer a quicker or a slower switch. It was fixed at 650 ms.
 - **TemplateTextarea: your handlers are called.** An `oninput`, `onkeydown`, `onclick` or `onblur`
