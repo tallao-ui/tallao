@@ -10,6 +10,12 @@ import { svelteTesting } from "@testing-library/svelte/vite";
 import { defineConfig } from "vitest/config";
 
 const alias = { $lib: path.resolve("./src/lib") };
+// The starters import from the package; in the tests the package is the source.
+const ssrAlias = [
+  { find: /^\$lib/, replacement: path.resolve("./src/lib") },
+  { find: /^tallao$/, replacement: path.resolve("./src/lib/index.ts") },
+  { find: /^tallao\/(motion|code|map|sound)$/, replacement: path.resolve("./src/lib") + "/$1/index.ts" },
+];
 
 export default defineConfig({
   test: {
@@ -29,7 +35,7 @@ export default defineConfig({
       },
       {
         plugins: [svelte()],
-        resolve: { alias },
+        resolve: { alias: ssrAlias },
         test: { name: "ssr", environment: "node", globals: true, include: ["tests/ssr/**/*.test.ts"] },
       },
     ],
