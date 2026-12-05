@@ -112,6 +112,10 @@
     DateRangePicker,
     SankeyChart,
     StatusLight,
+    AgentDesk,
+    PixelSprite,
+    SpeechBubble,
+    Stage,
     DotMatrix,
     SwipeDeck,
     WheelPicker,
@@ -218,6 +222,11 @@
     <p>Trend <Sparkline data={[12, 9, 11, 18]} label="Pick rate" locale="en" /></p>
     <BarList title="Voice minutes" segmented data={[{ label: "Lobby", value: 240 }, { label: "Raid", value: 120 }]} locale="en" />
     <p>Bot <StatusLight status="ok">Online</StatusLight>, stream <StatusLight status="live" size="sm" /></p>
+    <AgentDesk name="Scout" state="waiting" look="headphones" tone={2} note="2 waiting" bubble="2" />
+    <SpeechBubble tone="warning" pixel>2 waiting</SpeechBubble>
+    <Stage width={40} height={20} pixelated zoomable label="Room">
+      <PixelSprite frames={[["ab", "ba"]]} palette={{ a: "#000", b: "#fff" }} label="Checker" />
+    </Stage>
     <DotMatrix data={[120, 98, 0, 143]} label="Messages per day, last 4 days: busiest 143, today 143" />
     <Gauge value={52.4} label="Win rate" target={55} locale="en" />
     <Gauge value={80} label="Completion" variant="ring" locale="en" />

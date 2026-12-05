@@ -316,6 +316,19 @@ export interface Labels {
   statusUnknown: string;
   /** StatusLight's word for something on air or streaming now. */
   statusLive: string;
+  /** AgentDesk: the word for each state of an agent at its desk. */
+  agentDeskIdle: string;
+  agentDeskWorking: string;
+  agentDeskWaiting: string;
+  agentDeskFailed: string;
+  agentDeskBlocked: string;
+  agentDeskDone: string;
+  agentDeskOffline: string;
+  /** Stage: the scene's default name, and its zoom buttons. */
+  stage: string;
+  stageZoomIn: string;
+  stageZoomOut: string;
+  stageFit: string;
   /** Default name of a StatusBar's region. */
   statusBar: string;
   /** SyncStatus: when the data was last read; `{time}` is the relative time ("12 s ago"). */
@@ -670,6 +683,17 @@ export const en: Labels = {
   statusDown: "Down",
   statusUnknown: "Unknown",
   statusLive: "Live",
+  agentDeskIdle: "Idle",
+  agentDeskWorking: "Working",
+  agentDeskWaiting: "Waiting for approval",
+  agentDeskFailed: "Last run failed",
+  agentDeskBlocked: "A write was blocked",
+  agentDeskDone: "Finished",
+  agentDeskOffline: "Switched off",
+  stage: "Scene",
+  stageZoomIn: "Zoom in",
+  stageZoomOut: "Zoom out",
+  stageFit: "Show all of it",
   statusBar: "Status",
   synced: "Synced {time}",
   syncing: "Syncing",
@@ -994,6 +1018,17 @@ export const es: Labels = {
   statusDown: "Caído",
   statusUnknown: "Desconocido",
   statusLive: "En vivo",
+  agentDeskIdle: "Sin tarea",
+  agentDeskWorking: "Trabajando",
+  agentDeskWaiting: "Espera aprobación",
+  agentDeskFailed: "Falló la última ejecución",
+  agentDeskBlocked: "Le bloquearon una escritura",
+  agentDeskDone: "Terminó",
+  agentDeskOffline: "Desactivado",
+  stage: "Escena",
+  stageZoomIn: "Acercar",
+  stageZoomOut: "Alejar",
+  stageFit: "Verla entera",
   statusBar: "Estado",
   synced: "Sincronizado {time}",
   syncing: "Sincronizando",
