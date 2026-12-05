@@ -17,6 +17,7 @@ SSR): `npx tallao component <Name>`, the tallao MCP tool `get_component`, or its
 in `src/lib/components/<name>.svelte`. `npx tallao search "<need>"` finds the component for a
 need. Do not invent props, variants or snippets, and do not hand-roll what the kit has.
 
+For a new screen, `npx tallao build "<what it is>"` names the starter and the components to use.
 Each kind of screen below has a starter: `npx tallao starter <name> <path>` writes it into the
 app (`npx tallao starter --list` lists them; in the kit itself it is the demo named in the
 heading). Copy its order and who owns which state; change the data.
@@ -85,6 +86,9 @@ an `aria-live` region of your own: `StreamingText` already speaks it sentence by
 
 - Texts: the kit's own are English; `setLabels(es)` in the root for Spanish. Your page's texts
   are yours: pass them as props (`title`, `label`, `actionLabel`…).
-- Check it at 390px wide and with the keyboard alone; run the app's type check and tests.
+- Style with the `--ta-*` tokens (`npx tallao tokens`), not raw values, and no loose `<div>`
+  layouts where a kit component does the job.
+- Check it at 390px wide and with the keyboard alone; run `npx tallao doctor` (it fails on a name
+  the kit does not export), the app's type check and tests.
 - If the kit lacks a piece, say so and propose it for the kit (`new-component`) rather than
   building a one-off next to the page.

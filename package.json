@@ -73,6 +73,7 @@
     "scripts/mcp-server.mjs",
     "scripts/mcp-core.mjs",
     "scripts/cli.mjs",
+    "scripts/project.mjs",
     "starters",
     ".claude/skills/build-with-tallao/SKILL.md",
     "docs/gen/components.json",

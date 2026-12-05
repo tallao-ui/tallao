@@ -4,25 +4,39 @@
 
 - **The `tallao` command for coding agents** (ideas from Astryx's CLI, written from scratch):
   - `tallao init` writes the kit's rules into an app: a block in `AGENTS.md` between
-    `<!-- tallao:start -->` and `<!-- tallao:end -->` (rerun to refresh it), and for the agents
-    the project uses (`--agent agents,claude,cursor,gemini` or `all`) `CLAUDE.md` with the
-    `build-with-tallao` skill, `.cursor/rules/tallao.mdc` or `GEMINI.md`. `--mcp` registers the
-    MCP server in `.mcp.json`, `.cursor/mcp.json` or `.gemini/settings.json`, keeping the other
-    servers; `--dry-run` lists the files without writing them.
+    `<!-- tallao:start -->` and `<!-- tallao:end -->` (start from a starter, no loose `<div>`
+    layouts or fixed `style=` values, tokens only, run `doctor`; and the component index), and
+    for the agents the project uses (`--agent agents,claude,cursor,gemini` or `all`) `CLAUDE.md`
+    with the `build-with-tallao` skill (`--skill project|user|none`), `.cursor/rules/tallao.mdc`
+    or `GEMINI.md`. `--mcp` registers the MCP server in `.mcp.json`, `.cursor/mcp.json` or
+    `.gemini/settings.json`, keeping the other servers; `--dry-run` lists the files.
+  - `tallao upgrade` refreshes the files init wrote (never creates new ones) and lists the
+    CHANGELOG versions since the block's version.
+  - `tallao build "<idea>"` suggests the starter and the components for a screen described in
+    words, with the commands to run next.
   - **Starters**: `tallao starter --list` and `tallao starter <agent|admin|dashboard> <path>`
     write a whole screen into the app, importing only from `tallao`. They are generated from
     the demos by `pnpm starters` (`starters/`, shipped in the package) and checked by the tests
     and `prepack`. The dashboard demo moved out of `src/App.svelte` into
     `src/DashboardDemo.svelte` for this.
-  - `tallao component <Name>`, `tallao component --list [--family <id>]` and
-    `tallao search <words>` print what the MCP tools print. Every command but `mcp` takes
-    `--json`: one object, `{ ok, command, data }` or `{ ok: false, error: { code, message } }`,
-    with stable codes (`E_USAGE`, `E_UNKNOWN_COMPONENT`, `E_UNKNOWN_FAMILY`, `E_UNKNOWN_STARTER`,
-    `E_EXISTS`, `E_NO_PROJECT`, `E_BAD_JSON`, `E_TOO_LONG`); exit code 1 on an error, 2 on a
-    usage error.
-  - The MCP server adds `list_starters` and `get_starter`.
-  - `search_components` (and `tallao search`) finds a component from words: "date range" gives
-    DateRangePicker, and a query of several words matches a purpose holding all of them.
+  - `tallao component <Name>`, `tallao component --list [--family <id>]`, `tallao search <words>`
+    (components, their parts, starters and tokens; `--kind`, `--limit`) and `tallao tokens [<words>]`
+    (dark and light values). `--detail brief|compact|full` on each.
+  - `tallao doctor` checks an app (Svelte version, `tokens.css` and `base.css` imported, every
+    name imported from `tallao` exported, the agents' block current) and exits with 1 when a
+    check fails. `tallao swizzle <Name> [<dir>]` copies a component's source and the kit files it
+    imports; `tallao theme list | eject [<file.css>]`.
+  - Every command but `mcp` takes `--json`: one object, `{ apiVersion, type, ok, data, meta }` or
+    `{ apiVersion, type: "error", ok: false, error: { code, message }, meta }`, with stable codes
+    (`E_USAGE`, `E_TOO_LONG`, `E_UNKNOWN_COMPONENT`, `E_UNKNOWN_FAMILY`, `E_UNKNOWN_STARTER`,
+    `E_EXISTS`, `E_NO_PROJECT`, `E_BAD_JSON`, `E_INTERNAL`); exit code 1 on an error, 2 on a usage
+    error. `tallao manifest --json` describes every command, option, response and error code.
+  - The MCP server adds `list_starters`, `get_starter` and one tool per read-only command
+    (`suggest_composition`, `search`, `list_tokens`, `check_project`, `cli_manifest`), and serves
+    Streamable HTTP with `tallao mcp --http [port]` (127.0.0.1:7341 by default; other origins
+    refused).
+  - `search_components` finds a component from words: "date range" gives DateRangePicker, and a
+    query of several words matches a purpose holding all of them.
   - The `build-with-tallao` skill ships in the package and points to the starters and the CLI.
 
 - **`ThemeToggle`** takes `duration` (ms, 650 by default): how long the theme reveal lasts, so an

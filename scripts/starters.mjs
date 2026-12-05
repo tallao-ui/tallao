@@ -25,6 +25,7 @@ export const STARTERS = [
     description:
       "A whole agent run: the request, the context given, reasoning, tool calls, tasks in flight, a human approval, the streamed answer with sources, a next step and usage. The run is simulated with timers: replace them with your agent's events.",
     source: "src/AgentDemo.svelte",
+    keywords: ["agent", "ai", "assistant", "chat", "copilot", "llm", "run", "tool", "approval", "prompt", "stream", "reasoning", "bot"],
   },
   {
     name: "admin",
@@ -32,6 +33,7 @@ export const STARTERS = [
     description:
       "A model list page (PageHeader, FilterBar with saved views, SelectionBar, DataTable, Pagination) and a record detail page (Tabs, fields, DescriptionList, Timeline, DiffView, SaveBar) inside an AppShell. Needs a <Toaster /> in the layout for its toasts.",
     source: "src/AdminDemo.svelte",
+    keywords: ["admin", "crud", "list", "table", "record", "detail", "edit", "form", "users", "posts", "settings", "backoffice", "cms", "filter", "panel", "manage"],
   },
   {
     name: "dashboard",
@@ -39,6 +41,7 @@ export const STARTERS = [
     description:
       "A report on a DashboardGrid: four KpiCards, then a ChartCard per chart (scatter, line with a measure toggle, bar list, donut, stacked bars, heatmap, funnel) and the figures (comparison bar, gauge, big number, icon array, timeline).",
     source: "src/DashboardDemo.svelte",
+    keywords: ["dashboard", "report", "analytics", "kpi", "chart", "metrics", "stats", "bi", "infographic", "graph", "overview", "insights"],
   },
 ];
 
@@ -83,7 +86,7 @@ export function generate(root = ROOT) {
     const code = toStarter(fs.readFileSync(path.join(root, st.source), "utf8"), st);
     const file = `starters/${st.name}.svelte`;
     files[file] = code;
-    index.push({ name: st.name, title: st.title, description: st.description, file, components: componentsOf(code) });
+    index.push({ name: st.name, title: st.title, description: st.description, keywords: st.keywords, file, components: componentsOf(code) });
   }
   files["starters/index.json"] = JSON.stringify(index, null, 2) + "\n";
   return files;
