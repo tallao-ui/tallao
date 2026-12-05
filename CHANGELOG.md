@@ -38,6 +38,39 @@
   - `search_components` finds a component from words: "date range" gives DateRangePicker, and a
     query of several words matches a purpose holding all of them.
   - The `build-with-tallao` skill ships in the package and points to the starters and the CLI.
+  - `tallao doctor` checks motion too, as warnings with file and line: a transition or keyframe
+    animation on width, height, top, left, a margin or a padding (`motion-layout`); a transition
+    or animation timed in raw ms or s instead of `--ta-duration-*` (`motion-duration`; endless
+    ambient loops and the 0.01ms of reduced motion are left alone); `svelte/transition` imported
+    directly instead of `tallao/motion` (`motion-import`).
+
+- **Motion polish** (ideas from transitions.dev, every line written from scratch, nothing from
+  its paid tier):
+  - **Motion tokens** `--ta-motion-distance` (8px), `--ta-motion-blur` (4px) and
+    `--ta-motion-scale` (0.96): how far things travel, the blur they sharpen out of and the scale
+    they grow from. Reduced motion sets them to 0px, 0px and 1.
+  - **`blurSwap`** in `tallao/motion`: one label or icon for another in the same place (inside a
+    `{#key}`), the old one blurring out while the new one sharpens in; `blur` and `scale` default
+    to the tokens.
+  - **`viewTransition(update, { direction: "forward" | "back", duration })`**: a route change
+    that drifts the page toward where the person is going (four times `--ta-motion-distance`,
+    mirrored right to left), CSS in `tallao/base.css` under `data-ta-view-transition`. Without a
+    direction it is the browser's cross-fade, as before.
+  - **Toaster `stacked`** (`visibleToasts`, 3): notifications pile up as cards behind the newest
+    one and fan out into a list while the pointer is over them or focus is inside, with every
+    countdown held meanwhile. Cards past `visibleToasts` wait hidden and inert.
+  - **Tooltips as a group** (`skipDelay`, 300 ms): once one has shown, the next opens at once,
+    without the hover delay or the fade in, until none has been open for `skipDelay` ms.
+    `skipDelay={0}` opts a tooltip out.
+  - **Menus and popovers grow from their trigger**: `anchor()` publishes `--ta-anchor-origin`,
+    the point of the panel facing the trigger; Popover, DropdownMenu, ContextMenu and Combobox
+    scale up from it by `--ta-motion-scale` (they nudged up 2px whichever side they opened on),
+    and Tooltip and HoverCard take the same origin.
+  - **Skeleton with content**: `<Skeleton loading={…}>content</Skeleton>` shows the placeholder
+    while `loading` and cross-fades to the content in the same place, with `aria-busy` on the
+    wrapper. Without content it is the placeholder it was.
+  - **AvatarGroup `proximity`**: the faces near the pointer lift toward it, the nearest most,
+    fading with distance; nothing on touch or under reduced motion.
 
 - **`ThemeToggle`** takes `duration` (ms, 650 by default): how long the theme reveal lasts, so an
   app can offer a quicker or a slower switch. It was fixed at 650 ms.

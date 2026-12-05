@@ -173,6 +173,7 @@
      keeps it painted in the top layer (display and overlay, allow-discrete) while it fades out.
      Reduced motion: no movement, and the duration tokens drop to nothing. */
   .ta-hover-card {
+    transform-origin: var(--ta-anchor-origin, center);
     transition:
       opacity var(--ta-duration-enter, 200ms) var(--ta-ease-enter, ease-out),
       transform var(--ta-duration-enter, 200ms) var(--ta-ease-enter, ease-out),

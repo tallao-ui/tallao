@@ -674,6 +674,7 @@ Props:
 - `text: string`
 - `placement?: Placement`
 - `delay?: number` — Wait before showing on hover, in ms (focus shows it immediately).
+- `skipDelay?: number` — After any tooltip closes, how long (ms) the next one still opens at once, skipping `delay` and the fade in. 0 makes this tooltip always wait its delay.
 - `trigger: import("svelte").Snippet<[TriggerProps]>`
 
 ### DropdownMenu
@@ -839,6 +840,8 @@ Props:
 - `position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center"`
 - `label?: string` — Name of the region.
 - `dismissLabel?: string`
+- `stacked?: boolean` — Piles the notifications behind the newest one; they fan out on hover or focus.
+- `visibleToasts?: number` — With `stacked`: how many show at once (the rest wait, hidden, until older ones leave).
 - `class?: string`
 
 ### Command
@@ -926,7 +929,9 @@ Props:
 A placeholder shaped like the content while it loads.
 
 ```svelte
-<Skeleton />
+<Skeleton loading={!user} height="2.5rem">
+  <UserCard {user} />
+</Skeleton>
 ```
 
 Props:
@@ -934,6 +939,8 @@ Props:
 - `height?: string`
 - `shape?: "rect" | "circle" | "text"`
 - `lines?: number`
+- `loading?: boolean` — With content inside: the placeholder while true, the content once false.
+- `children?: Snippet` — The content the placeholder stands in for.
 - `class?: string`
 
 ### Avatar
@@ -3682,6 +3689,7 @@ Props:
 - `tooltip?: boolean` — Each name in a Tooltip, on hover and on focus.
 - `ariaLabel?: string` — Accessible name of the list; "{total} people" by default.
 - `moreLabel?: string` — Text the "+N" chip is read as: "{n}" and "{total}" are replaced.
+- `proximity?: boolean` — Faces near the pointer lift toward it, more the nearer they are.
 - `class?: string`
 
 ## Components (`tallao/map`)

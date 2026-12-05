@@ -4,12 +4,13 @@
  * A small library of transitions for the cases an application needs, on the kit's motion
  * tokens (`--ta-duration-*`, `--ta-ease-*` in tokens.css). Three kinds of thing:
  *
- *   Svelte transitions      <div transition:rise>            fade, rise, scaleIn, slide, collapse
+ *   Svelte transitions      <div transition:rise>            fade, rise, scaleIn, slide, collapse,
+ *                           {#key v}<span transition:blurSwap>   blurSwap (one label or icon for another)
  *                           <li in:rise={stagger(i)}>        stagger (a delay per index)
  *                           const [send, receive] = crossfade()   an item that moves between lists
  *   Attachments             <button {@attach press()}>       press, shimmer, rollNumber,
  *                           <div {@attach tabIndicator(...)}  tabIndicator, drawCheck, impact
- *   Functions               shake(node), viewTransition(update), themeTransition(update, opts),
+ *   Functions               shake(node), viewTransition(update, { direction }), themeTransition(update, opts),
  *                           depthTransition(update, opts), confetti(opts), playImpact(el),
  *                           prefersReducedMotion()
  *   The motion level        motionLevel(), setMotionLevel(level), ambientMotion(), motion.level
@@ -200,6 +201,42 @@ export function scaleIn(_node: Element, { duration, delay = 0, from = 0.96 }: Mo
     delay,
     ...byDirection(options, duration),
     css: (t) => `opacity: ${t}; transform: scale(${from + (1 - from) * t})`,
+  };
+}
+
+/** A number from a custom property on the element (`--ta-motion-blur: 4px` → 4), or `fallback`. */
+function tokenNumber(node: Element, name: string, fallback: number): number {
+  if (typeof getComputedStyle !== "function") return fallback;
+  const value = Number.parseFloat(getComputedStyle(node).getPropertyValue(name));
+  return Number.isFinite(value) ? value : fallback;
+}
+
+/**
+ * Swaps one thing for another in the same place: the old one blurs out while the new one
+ * sharpens in (a label that changes, "Copy" → "Copied"; an icon that turns into another). Put
+ * it on the element inside a `{#key}` block, in a cell both share so they overlap while they
+ * cross:
+ *
+ *   <span class="swap">{#key copied}<span transition:blurSwap>{copied ? "Copied" : "Copy"}</span>{/key}</span>
+ *   .swap { display: inline-grid } .swap > * { grid-area: 1 / 1 }
+ *
+ * `blur` (px) and `scale` default to `--ta-motion-blur` and `--ta-motion-scale`, so a theme sets
+ * how strong every swap is. The one transition here that animates `filter`: a small blur on a
+ * small element, which the browser composites like a transform.
+ */
+export function blurSwap(
+  node: Element,
+  { duration, delay = 0, blur, scale }: MotionParams & { blur?: number; scale?: number } = {},
+  options?: Direction
+): TransitionConfig {
+  if (prefersReducedMotion()) return still();
+  const b = blur ?? tokenNumber(node, "--ta-motion-blur", 4);
+  const s = scale ?? tokenNumber(node, "--ta-motion-scale", 0.96);
+  return {
+    delay,
+    duration: ms(duration, "base"),
+    easing: leaving(options) ? easeIn : easeOut,
+    css: (t, u) => `opacity: ${t}; filter: blur(${u * b}px); transform: scale(${s + (1 - s) * t})`,
   };
 }
 
@@ -473,18 +510,42 @@ export function tilt({ area = "self" }: { area?: TiltArea } = {}): Attachment {
   };
 }
 
+export interface ViewTransitionOptions {
+  /**
+   * Which way the person is going, for a route change: "forward" (deeper, the next step) slides
+   * the new page in from the inline end and the old one out to the start; "back" the reverse.
+   * Without it the browser's cross-fade runs. The CSS lives in `tallao/base.css`, scoped by
+   * `data-ta-view-transition` on <html>; the distance is `--ta-motion-distance` × 4.
+   */
+  direction?: "forward" | "back";
+  /** ms, for a direction; default 240 (`--ta-duration-move`). */
+  duration?: number;
+}
+
+let runningView: { finished: Promise<void>; ready?: Promise<void>; skipTransition?: () => void } | undefined;
+
 /**
  * Runs a DOM update inside a View Transition (a route change, a list that reorders) when the
  * browser has them and motion is on; otherwise it just runs the update. Resolves when the
  * transition is over.
+ *
+ *   await viewTransition(() => goto(next), { direction: "forward" });
  */
-export async function viewTransition(update: () => void | Promise<void>): Promise<void> {
-  const doc = typeof document === "undefined" ? undefined : (document as Document & { startViewTransition?: (cb: () => void | Promise<void>) => { finished: Promise<void> } });
+export async function viewTransition(update: () => void | Promise<void>, options: ViewTransitionOptions = {}): Promise<void> {
+  const doc = typeof document === "undefined" ? undefined : (document as DocumentWithVT);
   if (!doc?.startViewTransition || prefersReducedMotion()) {
     await update();
     return;
   }
-  const transition = doc.startViewTransition(update) as { finished: Promise<void>; ready?: Promise<void> };
+  const { direction, duration = DURATION.move } = options;
+  const root = doc.documentElement;
+  if (direction) {
+    runningView?.skipTransition?.();
+    root.style.setProperty("--ta-vt-duration", `${duration}ms`);
+    root.setAttribute("data-ta-view-transition", direction);
+  }
+  const transition = doc.startViewTransition(update);
+  if (direction) runningView = transition;
   // A transition that is skipped (a newer one started) rejects `ready` too: not an error here,
   // and not an "Uncaught (in promise)" in the console.
   transition.ready?.catch(() => {});
@@ -492,6 +553,13 @@ export async function viewTransition(update: () => void | Promise<void>): Promis
     await transition.finished;
   } catch {
     // A transition that is skipped (a newer one started) is not an error for the caller.
+  } finally {
+    // A newer directed transition owns the attribute now: leave it to it.
+    if (direction && runningView === transition) {
+      runningView = undefined;
+      root.removeAttribute("data-ta-view-transition");
+      root.style.removeProperty("--ta-vt-duration");
+    }
   }
 }
 

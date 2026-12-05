@@ -141,6 +141,72 @@ function* sourceFiles(dir, depth = 0) {
   }
 }
 
+// ——— motion ———
+
+const LAYOUT_PROPS = /\b(width|height|top|left|right|bottom|inset|margin(?:-[a-z]+)*|padding(?:-[a-z]+)*)\b/;
+const lineAt = (text, index) => text.slice(0, index).split("\n").length;
+
+/** The CSS of a file: the whole of a .css file, the <style> blocks of a .svelte or .astro one (with where each starts). */
+function cssParts(file, src) {
+  if (file.endsWith(".css")) return [{ css: src, at: 0 }];
+  if (!/\.(svelte|astro)$/.test(file)) return [];
+  return [...src.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => ({ css: m[1], at: m.index + m[0].indexOf(">") + 1 }));
+}
+
+/** `var(--x, 120ms)` and its nested fallbacks removed, so only literal values are left. */
+function withoutVars(value) {
+  let out = value;
+  for (let i = 0; i < 5 && /var\(/.test(out); i++) out = out.replace(/var\([^()]*\)/g, "");
+  return out;
+}
+
+/**
+ * Whether a transition or animation value is timed by a literal: more than 1 ms (0.01ms is how
+ * reduced motion switches things off) and not an endless loop (`infinite`: the period of an
+ * ambient animation is not one of the UI's speeds).
+ */
+function rawDuration(value) {
+  if (/\binfinite\b/.test(value)) return false;
+  for (const m of value.matchAll(/(?:^|[\s,])(\d*\.?\d+)(ms|s)\b/g)) {
+    if (Number(m[1]) * (m[2] === "s" ? 1000 : 1) > 1) return true;
+  }
+  return false;
+}
+
+/**
+ * Motion that skips the kit's rules, in one file: `{ rule, line }` for
+ * - "layout": a transition or a keyframe animation that moves width, height, top, left, a
+ *   margin or a padding (layout every frame; animate transform and opacity instead);
+ * - "duration": a transition or animation timed in raw ms or s instead of `--ta-duration-*`
+ *   (it ignores the kit's speeds and reduced motion);
+ * - "import": `svelte/transition` imported directly (tallao/motion has the same transitions on
+ *   the kit's tokens, and they stand still under reduced motion).
+ */
+export function motionFindings(file, src) {
+  const found = [];
+  for (const { css, at } of cssParts(file, src)) {
+    const clean = css.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
+    for (const m of clean.matchAll(/(?:^|[;{\s])(transition(?:-property|-duration)?|animation(?:-duration)?)\s*:\s*([^;{}]+)/g)) {
+      const line = lineAt(src, at + m.index + m[0].indexOf(m[1]));
+      const value = withoutVars(m[2]);
+      if (m[1].startsWith("transition") && m[1] !== "transition-duration" && LAYOUT_PROPS.test(value)) found.push({ rule: "layout", line });
+      if (m[1] !== "transition-property" && rawDuration(value)) found.push({ rule: "duration", line });
+    }
+    for (const m of clean.matchAll(/@keyframes\s+[\w-]+\s*\{/g)) {
+      let depth = 1;
+      let i = m.index + m[0].length;
+      while (i < clean.length && depth) depth += clean[i] === "{" ? 1 : clean[i] === "}" ? -1 : 0, i++;
+      const body = clean.slice(m.index + m[0].length, i);
+      const prop = body.match(/(?:^|[;{\s])(width|height|top|left|right|bottom|margin(?:-[a-z]+)*|padding(?:-[a-z]+)*)\s*:/);
+      if (prop) found.push({ rule: "layout", line: lineAt(src, at + m.index + m[0].length + prop.index) });
+    }
+  }
+  if (/\.(svelte|ts|js|mjs|tsx|jsx|astro)$/.test(file)) {
+    for (const m of src.matchAll(/from\s*["']svelte\/transition["']/g)) found.push({ rule: "import", line: lineAt(src, m.index) });
+  }
+  return found;
+}
+
 /** The lowest major.minor a semver range allows (`^5.29.0` → [5, 29]), or null. */
 export function lowestVersion(range) {
   const m = String(range ?? "").match(/(\d+)(?:\.(\d+|x|\*))?/);
@@ -188,9 +254,11 @@ export function doctor(dir, { root = ROOT, blockVersion }) {
   let tokensCss = false;
   let baseCss = false;
   const unknown = [];
+  const motion = { layout: [], duration: [], import: [] };
   const files = [...sourceFiles(path.join(dir, "src"))];
   for (const f of files) {
     const src = fs.readFileSync(f, "utf8");
+    for (const { rule, line } of motionFindings(f, src)) motion[rule].push(`${rel(dir, f)}:${line}`);
     if (src.includes("tallao/tokens.css")) tokensCss = true;
     if (src.includes("tallao/base.css")) baseCss = true;
     for (const m of src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'](tallao(?:\/(?:motion|code|map|sound))?)["']/g)) {
@@ -207,6 +275,19 @@ export function doctor(dir, { root = ROOT, blockVersion }) {
   }
   if (unknown.length) add("imports", "fail", `Imported but not exported by the kit: ${unknown.slice(0, 10).join("; ")}${unknown.length > 10 ? ` and ${unknown.length - 10} more` : ""}. Check the name with npx tallao search.`);
   else if (files.length) add("imports", "pass", "Every name imported from tallao exists.");
+
+  if (files.length) {
+    const where = (list) => `${list.slice(0, 8).join(", ")}${list.length > 8 ? ` and ${list.length - 8} more` : ""}`;
+    const MOTION = {
+      layout: ["motion-layout", "No transition or animation moves width, height, top, left, a margin or a padding.", "A transition or animation moves layout (width, height, top, left, margin, padding), which lays out the page every frame; animate transform and opacity instead"],
+      duration: ["motion-duration", "Transitions and animations are timed with the --ta-duration-* tokens.", "Timed in raw ms or s instead of var(--ta-duration-*), so it ignores the kit's speeds and reduced motion"],
+      import: ["motion-import", 'Nothing imports "svelte/transition" directly.', 'Imports "svelte/transition" directly; tallao/motion has fade, slide, scaleIn and the rest on the kit\'s tokens, and they stand still under reduced motion'],
+    };
+    for (const [rule, [id, pass, warn]] of Object.entries(MOTION)) {
+      if (motion[rule].length) add(id, "warn", `${warn}: ${where(motion[rule])}.`);
+      else add(id, "pass", pass);
+    }
+  }
 
   const agents = path.join(dir, "AGENTS.md");
   const bv = fs.existsSync(agents) ? blockVersion(fs.readFileSync(agents, "utf8")) : null;

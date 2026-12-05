@@ -458,6 +458,7 @@
      keeps it painted in the top layer (display and overlay, allow-discrete) while it fades out.
      Reduced motion: no movement, and the duration tokens drop to nothing. */
   .ta-combobox-list {
+    transform-origin: var(--ta-anchor-origin, center);
     transition:
       opacity var(--ta-duration-enter, 200ms) var(--ta-ease-enter, ease-out),
       transform var(--ta-duration-enter, 200ms) var(--ta-ease-enter, ease-out),
@@ -466,12 +467,12 @@
   }
   .ta-combobox-list:not(:popover-open) {
     opacity: 0;
-    transform: translateY(-2px) scale(0.98);
+    transform: scale(var(--ta-motion-scale, 0.96));
     transition-duration: var(--ta-duration-exit, 150ms);
     transition-timing-function: var(--ta-ease-exit, ease-in);
   }
   @starting-style {
-    .ta-combobox-list:popover-open { opacity: 0; transform: translateY(-2px) scale(0.98); }
+    .ta-combobox-list:popover-open { opacity: 0; transform: scale(var(--ta-motion-scale, 0.96)); }
   }
   @media (prefers-reduced-motion: reduce) {
     .ta-combobox-list:not(:popover-open) { transform: none; }
