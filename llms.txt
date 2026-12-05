@@ -2133,6 +2133,83 @@ Props:
 - `size?: "sm" | "md"`
 - `class?: string`
 
+### AgentDesk
+
+An agent drawn as a character at a desk, and what it is doing in a word.
+
+```svelte
+<AgentDesk name="…">…</AgentDesk>
+```
+
+Props:
+- `name: string` — The agent's name, the caption's first line.
+- `state?: AgentDeskState`
+- `look?: AgentDeskLook` — Which character draws it.
+- `tone?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8` — Its colour: chart series token 1-8 (`--ta-series-<n>`).
+- `stateLabel?: string` — Replaces the state's word.
+- `note?: string` — A second line under the state ("2 waiting for approval").
+- `bubble?: string` — A few characters in the speech bubble of `waiting` (default "?"). Decorative: say it in `note`.
+- `size?: "sm" | "md" | "lg"`
+- `children?: Snippet` — Anything else under the caption: a sparkline of the last runs, a badge.
+- `class?: string`
+
+### PixelSprite
+
+A small pixel-art drawing written as text, with optional frames.
+
+```svelte
+<PixelSprite {frames} {palette} />
+```
+
+Props:
+- `frames: readonly PixelFrame[]` — The frames, played in order. One frame is a still drawing.
+- `palette: Record<string, string>` — Key → CSS colour.
+- `scale?: number` — CSS pixels per sprite pixel.
+- `fps?: number` — Frames per second of the loop.
+- `playing?: boolean` — false shows the first frame.
+- `ambient?: boolean` — An ambient loop (the default) plays only at the "full" motion level; false plays at "calm" too.
+- `flip?: boolean` — Mirrors the drawing left to right.
+- `label?: string` — Makes it an image with this name; without it the sprite is decoration.
+- `class?: string`
+
+### SpeechBubble
+
+A short line said by something on screen.
+
+```svelte
+<SpeechBubble>…</SpeechBubble>
+```
+
+Props:
+- `tail?: "bottom" | "top" | "left" | "right" | "none"` — Where the speaker is.
+- `tone?: SpeechBubbleTone`
+- `pixel?: boolean` — Pixel-art corners and tail, in the mono font.
+- `size?: "sm" | "md"`
+- `bob?: boolean` — Floats up and down (ambient: only at the "full" motion level).
+- `icon?: Snippet` — Before the words: a glyph of its own shape for the tone.
+- `children: Snippet`
+- `class?: string`
+
+### Stage
+
+A fixed-size scene that fits the width it is given.
+
+```svelte
+<Stage {width} {height}>…</Stage>
+```
+
+Props:
+- `width: number` — The scene's width, in its own units.
+- `height: number` — The scene's height, in its own units.
+- `label?: string` — The group's name (default "Scene").
+- `pixelated?: boolean` — Snap the scale to whole numbers from 1 up, for crisp pixel art.
+- `zoomable?: boolean` — Zoom buttons, Ctrl/⌘ + wheel, drag and keys.
+- `maxZoom?: number` — The most it zooms in, as a multiple of the fitted scale.
+- `tools?: "top" | "bottom"` — Where the zoom buttons sit: the top or the bottom corner at the end of the line.
+- `children: Snippet` — The scene, laid out in its own units.
+- `overlay?: Snippet` — Over the scene, at the page's size.
+- `class?: string`
+
 ### DotMatrix
 
 A trend drawn as columns of dots, like the LED columns of an instrument.

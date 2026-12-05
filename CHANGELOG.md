@@ -72,6 +72,36 @@
   - **AvatarGroup `proximity`**: the faces near the pointer lift toward it, the nearest most,
     fading with distance; nothing on touch or under reduced motion.
 
+- **`AgentDesk`**: an agent drawn as a character at a desk, for an "office" view of a team of
+  agents. Props `name`, `state` (`idle`, `working`, `waiting`, `failed`, `blocked`, `done`,
+  `offline`; type `AgentDeskState`), `look` (`bot`, `headphones`, `cap`, `glasses`, `bun`,
+  `beanie`; type `AgentDeskLook`), `tone` (1-8, a series colour), `stateLabel`, `note`, `bubble`,
+  `size` (`sm`, `md`, `lg`) and children. The state is never colour alone: a StatusLight with its
+  own shape, a glyph on the monitor and a word in the caption. The drawing is `aria-hidden`; the
+  typing, scrolling code and bubble loops run only at the "full" motion level. Labels
+  `agentDeskIdle`, `agentDeskWorking`, `agentDeskWaiting`, `agentDeskFailed`, `agentDeskBlocked`,
+  `agentDeskDone`, `agentDeskOffline`.
+
+- **`Stage`**: a fixed-size scene (`width` × `height` in its own units) that scales to the width
+  it is given. `pixelated` snaps the scale to whole numbers for crisp pixel art; `zoomable` adds
+  zoom in, zoom out and fit buttons (`tools`: `top` or `bottom` corner), Ctrl/⌘ + wheel at the pointer, drag to move a zoomed scene
+  (a drag never presses the button it started on) and keys while focused (+, −, 0, arrows);
+  `maxZoom`, `overlay` (drawn at the page's size) and `label` (the group's name); the scene
+  carries its scale in `--ta-stage-scale`, so a label can keep the page's text size. Labels `stage`,
+  `stageZoomIn`, `stageZoomOut`, `stageFit`.
+
+- **`PixelSprite`**: pixel art written as text: `frames` of rows whose characters are keys of
+  `palette` ("." and spaces are see-through), drawn as one SVG path per colour and crisp at any
+  `scale`. Several frames play as a sprite sheet with CSS `steps()` at `fps`; a loop is ambient by
+  default (only at the "full" motion level), `ambient={false}` plays it at "calm" too, and reduced
+  motion shows the first frame. `flip`, `playing`, and `label` (an image; decoration without it).
+  `pixelPaths()` and `pixelSize()` are exported; type `PixelFrame`.
+
+- **`SpeechBubble`**: a short line with a tail toward its speaker (`tail`: `bottom`, `top`,
+  `left`, `right`, `none`), a `tone` (`neutral`, `info`, `success`, `warning`, `danger`; type
+  `SpeechBubbleTone`) for its border and `icon`, `size` (`sm`, `md`), `pixel` (notched corners, a
+  stepped tail and the mono font, for a PixelSprite scene) and `bob` (an ambient float).
+
 - **`ThemeToggle`** takes `duration` (ms, 650 by default): how long the theme reveal lasts, so an
   app can offer a quicker or a slower switch. It was fixed at 650 ms.
 - **TemplateTextarea: your handlers are called.** An `oninput`, `onkeydown`, `onclick` or `onblur`
