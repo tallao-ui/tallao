@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.5 — 2026-12-05
 
 - **The `tallao` command for coding agents** (ideas from Astryx's CLI, written from scratch):
   - `tallao init` writes the kit's rules into an app: a block in `AGENTS.md` between
