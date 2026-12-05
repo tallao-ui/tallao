@@ -2,6 +2,76 @@
 
 ## Unreleased
 
+- **The `tallao` command for coding agents** (ideas from Astryx's CLI, written from scratch):
+  - `tallao init` writes the kit's rules into an app: a block in `AGENTS.md` between
+    `<!-- tallao:start -->` and `<!-- tallao:end -->` (start from a starter, no loose `<div>`
+    layouts or fixed `style=` values, tokens only, run `doctor`; and the component index), and
+    for the agents the project uses (`--agent agents,claude,cursor,gemini` or `all`) `CLAUDE.md`
+    with the `build-with-tallao` skill (`--skill project|user|none`), `.cursor/rules/tallao.mdc`
+    or `GEMINI.md`. `--mcp` registers the MCP server in `.mcp.json`, `.cursor/mcp.json` or
+    `.gemini/settings.json`, keeping the other servers; `--dry-run` lists the files.
+  - `tallao upgrade` refreshes the files init wrote (never creates new ones) and lists the
+    CHANGELOG versions since the block's version.
+  - `tallao build "<idea>"` suggests the starter and the components for a screen described in
+    words, with the commands to run next.
+  - **Starters**: `tallao starter --list` and `tallao starter <agent|admin|dashboard> <path>`
+    write a whole screen into the app, importing only from `tallao`. They are generated from
+    the demos by `pnpm starters` (`starters/`, shipped in the package) and checked by the tests
+    and `prepack`. The dashboard demo moved out of `src/App.svelte` into
+    `src/DashboardDemo.svelte` for this.
+  - `tallao component <Name>`, `tallao component --list [--family <id>]`, `tallao search <words>`
+    (components, their parts, starters and tokens; `--kind`, `--limit`) and `tallao tokens [<words>]`
+    (dark and light values). `--detail brief|compact|full` on each.
+  - `tallao doctor` checks an app (Svelte version, `tokens.css` and `base.css` imported, every
+    name imported from `tallao` exported, the agents' block current) and exits with 1 when a
+    check fails. `tallao swizzle <Name> [<dir>]` copies a component's source and the kit files it
+    imports; `tallao theme list | eject [<file.css>]`.
+  - Every command but `mcp` takes `--json`: one object, `{ apiVersion, type, ok, data, meta }` or
+    `{ apiVersion, type: "error", ok: false, error: { code, message }, meta }`, with stable codes
+    (`E_USAGE`, `E_TOO_LONG`, `E_UNKNOWN_COMPONENT`, `E_UNKNOWN_FAMILY`, `E_UNKNOWN_STARTER`,
+    `E_EXISTS`, `E_NO_PROJECT`, `E_BAD_JSON`, `E_INTERNAL`); exit code 1 on an error, 2 on a usage
+    error. `tallao manifest --json` describes every command, option, response and error code.
+  - The MCP server adds `list_starters`, `get_starter` and one tool per read-only command
+    (`suggest_composition`, `search`, `list_tokens`, `check_project`, `cli_manifest`), and serves
+    Streamable HTTP with `tallao mcp --http [port]` (127.0.0.1:7341 by default; other origins
+    refused).
+  - `search_components` finds a component from words: "date range" gives DateRangePicker, and a
+    query of several words matches a purpose holding all of them.
+  - The `build-with-tallao` skill ships in the package and points to the starters and the CLI.
+  - `tallao doctor` checks motion too, as warnings with file and line: a transition or keyframe
+    animation on width, height, top, left, a margin or a padding (`motion-layout`); a transition
+    or animation timed in raw ms or s instead of `--ta-duration-*` (`motion-duration`; endless
+    ambient loops and the 0.01ms of reduced motion are left alone); `svelte/transition` imported
+    directly instead of `tallao/motion` (`motion-import`).
+
+- **Motion polish** (ideas from transitions.dev, every line written from scratch, nothing from
+  its paid tier):
+  - **Motion tokens** `--ta-motion-distance` (8px), `--ta-motion-blur` (4px) and
+    `--ta-motion-scale` (0.96): how far things travel, the blur they sharpen out of and the scale
+    they grow from. Reduced motion sets them to 0px, 0px and 1.
+  - **`blurSwap`** in `tallao/motion`: one label or icon for another in the same place (inside a
+    `{#key}`), the old one blurring out while the new one sharpens in; `blur` and `scale` default
+    to the tokens.
+  - **`viewTransition(update, { direction: "forward" | "back", duration })`**: a route change
+    that drifts the page toward where the person is going (four times `--ta-motion-distance`,
+    mirrored right to left), CSS in `tallao/base.css` under `data-ta-view-transition`. Without a
+    direction it is the browser's cross-fade, as before.
+  - **Toaster `stacked`** (`visibleToasts`, 3): notifications pile up as cards behind the newest
+    one and fan out into a list while the pointer is over them or focus is inside, with every
+    countdown held meanwhile. Cards past `visibleToasts` wait hidden and inert.
+  - **Tooltips as a group** (`skipDelay`, 300 ms): once one has shown, the next opens at once,
+    without the hover delay or the fade in, until none has been open for `skipDelay` ms.
+    `skipDelay={0}` opts a tooltip out.
+  - **Menus and popovers grow from their trigger**: `anchor()` publishes `--ta-anchor-origin`,
+    the point of the panel facing the trigger; Popover, DropdownMenu, ContextMenu and Combobox
+    scale up from it by `--ta-motion-scale` (they nudged up 2px whichever side they opened on),
+    and Tooltip and HoverCard take the same origin.
+  - **Skeleton with content**: `<Skeleton loading={…}>content</Skeleton>` shows the placeholder
+    while `loading` and cross-fades to the content in the same place, with `aria-busy` on the
+    wrapper. Without content it is the placeholder it was.
+  - **AvatarGroup `proximity`**: the faces near the pointer lift toward it, the nearest most,
+    fading with distance; nothing on touch or under reduced motion.
+
 - **`AgentDesk`**: an agent drawn as a character at a desk, for an "office" view of a team of
   agents. Props `name`, `state` (`idle`, `working`, `waiting`, `failed`, `blocked`, `done`,
   `offline`; type `AgentDeskState`), `look` (`bot`, `headphones`, `cap`, `glasses`, `bun`,

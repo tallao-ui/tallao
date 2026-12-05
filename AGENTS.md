@@ -30,7 +30,7 @@ pnpm add tallao   # from npm; `pnpm add github:tallao-ui/tallao` builds main thr
 | `tallao` | every component, `toast()` / `toasts`, `setLabels`, `setDefaultLabels`, `useLabels`, `en`, `es`, `cn`, and the public types |
 | `tallao/map` | `GameMap` (optional peers `leaflet`, `sveaflet`) |
 | `tallao/code` | `CodeEditor` (optional peers `@codemirror/*`, `@lezer/highlight`) |
-| `tallao/motion` | transitions (`fade`, `rise`, `scaleIn`, `slide`, `collapse`, `stagger`, `crossfade`), attachments (`press`, `shimmer`, `drawCheck`, `rollNumber`, `tabIndicator`, `tilt`, `impact`) and `shake`, `viewTransition`, `depthTransition`, `themeTransition` (circle, ink, pour, fade), `confetti`, `pourFrames`, `playImpact`, `prefersReducedMotion`, and the motion level (`motionLevel`, `setMotionLevel`, `ambientMotion`, `motion`) |
+| `tallao/motion` | transitions (`fade`, `rise`, `scaleIn`, `slide`, `collapse`, `blurSwap`, `stagger`, `crossfade`), attachments (`press`, `shimmer`, `drawCheck`, `rollNumber`, `tabIndicator`, `tilt`, `impact`) and `shake`, `viewTransition`, `depthTransition`, `themeTransition` (circle, ink, pour, fade), `confetti`, `pourFrames`, `playImpact`, `prefersReducedMotion`, and the motion level (`motionLevel`, `setMotionLevel`, `ambientMotion`, `motion`) |
 | `tallao/tokens.css` | every `--ta-*` variable; dark by default, `data-tallao-theme="light"` on `<html>` for light |
 | `tallao/base.css` | base styles, and the opt-in utility classes `ta-ambient` (a loop that stops below the "full" motion level), `ta-cut` / `ta-cut-sm` (cut corners with corner marks) `ta-lock` (brackets on hover and focus) and `ta-grain` / `ta-grain--animated` (film grain) |
 | `tallao/sound` | WebAudio-synthesised UI sounds: `play`, the `sound` attachment, `setSoundEnabled` (off by default), `soundEnabled`, `setVolume`, `setRespectReducedMotion`, `soundSettings`, `SOUND_NAMES` |
@@ -55,11 +55,21 @@ not your memory of other kits. Do not invent props, variants or snippets.
   (custom elements) use the kit.
 - **Server-rendered navigation.** NavMenu, MegaMenu and BottomNav are `<details>`-based markup that
   works with no hydration.
+- **Starters and the CLI.** `npx tallao starter <agent|admin|dashboard> <path>` writes one of the
+  compositions below into the app with package imports, and `npx tallao build "<idea>"` says
+  which one and which components; `npx tallao component <Name>` prints a component's contract,
+  `npx tallao search <words>` finds components, starters and tokens, `npx tallao doctor` checks
+  an app (exit code 1 on a failure); `npx tallao init` writes these rules into the app's own
+  agent files. `--json` on each; `npx tallao manifest --json` lists them all. In this repository the
+  starters are generated from the demos: after changing `src/AgentDemo.svelte`,
+  `src/AdminDemo.svelte` or `src/DashboardDemo.svelte`, run `pnpm starters`.
 - **Agent run screens.** `src/AgentDemo.svelte` composes a whole run (context, thinking, tool
   chips, tasks, an approval, the streamed answer, sources, usage) from the kit alone: the page
   owns the run state, the components only draw it.
 - **Motion.** Use `tallao/motion` and the tokens `--ta-duration-fast | base | slow` and
-  `--ta-ease-out | in-out | spring`; never a raw duration. Reduced motion is one switch (the
+  `--ta-ease-out | in-out | spring`; never a raw duration (`tallao doctor` warns about one, about
+  a transition on width, height, top or left, and about importing `svelte/transition` directly).
+  Distances come from `--ta-motion-distance | blur | scale`. Reduced motion is one switch (the
   system setting or `data-tallao-motion="reduce"` on `<html>`) that the library and the tokens
   honour. For an effects setting a person picks, `setMotionLevel("full" | "calm" | "reduce")`:
   `"calm"` keeps the motion that answers the person and stills ambient loops; gate a canvas or a

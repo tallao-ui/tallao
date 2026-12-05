@@ -40,6 +40,29 @@ export function pointAnchor(x: number, y: number, context?: Element): VirtualEle
   };
 }
 
+/**
+ * Where the panel grows from: the point of its edge that faces the trigger, in line with the
+ * trigger's centre (kept inside the panel). Panels read it as
+ * `transform-origin: var(--ta-anchor-origin, center)`, so a menu opens out of its button.
+ */
+export function originFrom(
+  trigger: { left: number; top: number; width: number; height: number },
+  x: number,
+  y: number,
+  panel: HTMLElement,
+  side: string
+): string {
+  const w = panel.offsetWidth;
+  const h = panel.offsetHeight;
+  const clamp = (v: number, max: number) => Math.round(Math.min(Math.max(v, 0), max));
+  const along = clamp(trigger.left + trigger.width / 2 - x, w);
+  const across = clamp(trigger.top + trigger.height / 2 - y, h);
+  if (side === "top") return `${along}px 100%`;
+  if (side === "bottom") return `${along}px 0`;
+  if (side === "left") return `100% ${across}px`;
+  return `0 ${across}px`;
+}
+
 /** Shows `panel` anchored to `anchor`; returns the function that hides it and stops tracking it. */
 export function anchor(anchorEl: Element | VirtualElement, panel: HTMLElement, opts: AnchorOptions = {}): () => void {
   if (hasPopoverApi() && panel.hasAttribute("popover")) {
@@ -69,9 +92,11 @@ export function anchor(anchorEl: Element | VirtualElement, panel: HTMLElement, o
   const update = () =>
     computePosition(anchorEl, panel, { strategy: "fixed", placement: opts.placement ?? "bottom-start", middleware }).then(
       ({ x, y, placement }) => {
+        const side = placement.split("-")[0];
         panel.style.left = `${x}px`;
         panel.style.top = `${y}px`;
-        panel.dataset.side = placement.split("-")[0];
+        panel.dataset.side = side;
+        panel.style.setProperty("--ta-anchor-origin", originFrom(anchorEl.getBoundingClientRect(), x, y, panel, side));
       }
     );
 

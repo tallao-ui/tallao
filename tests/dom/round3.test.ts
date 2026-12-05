@@ -404,9 +404,13 @@ describe("exit transitions", () => {
   });
 
   it("the overlays and the toasts have an out transition from tallao/motion", () => {
-    for (const [name, call] of [["dialog", "out:exit"], ["popover", "out:scaleIn"], ["dropdown-menu", "out:scaleIn"], ["context-menu", "out:scaleIn"], ["combobox", "out:scaleIn"], ["date-picker", "out:scaleIn"], ["toaster", "out:rise"]] as const) {
+    for (const [name, call] of [["dialog", "out:exit"], ["popover", "out:scaleIn"], ["dropdown-menu", "out:scaleIn"], ["context-menu", "out:scaleIn"], ["combobox", "out:scaleIn"], ["date-picker", "out:scaleIn"], ["toaster", "out:leave"]] as const) {
       expect(fs.readFileSync(`src/lib/components/${name}.svelte`, "utf8"), name).toContain(call);
     }
+    // The Toaster's `leave` is tallao/motion's rise, or its fade when the toasts are stacked.
+    const toaster = fs.readFileSync("src/lib/components/toaster.svelte", "utf8");
+    expect(toaster).toContain('import { fade, rise } from "$lib/motion"');
+    expect(toaster).toContain("stacked ? fade(node, {}, options) : rise(node, { y: 8 }, options)");
   });
 
   it("a DataTable row that is deleted leaves the table; a table that changes all its rows does not wait", async () => {

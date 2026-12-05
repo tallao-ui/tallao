@@ -18,7 +18,8 @@ Each component's header comment in its source file is the full contract (ARIA pa
 
 - Texts are English by default; `setLabels(es)` in the root component switches them, and a label prop on a component wins.
 - Popover, Tooltip and DropdownMenu take their trigger as a snippet: `{#snippet trigger(props)}<Button {...props}>…</Button>{/snippet}`.
-- Compositions to copy: `src/AgentDemo.svelte` (an agent run screen), `src/AdminDemo.svelte` (a model list page and a record detail page), the `#dashboard` section of `src/App.svelte` (a public dashboard).
+- Starters to copy: `npx tallao starter agent <path>` (an agent run screen), `admin` (a model list page and a record detail page), `dashboard` (a public dashboard); they are `src/AgentDemo.svelte`, `src/AdminDemo.svelte` and `src/DashboardDemo.svelte` in the repository.
+- From a terminal: `npx tallao build "<idea>"` (which starter and components), `npx tallao component <Name>` (a component's contract), `npx tallao search <words>` (components, starters, tokens), `npx tallao tokens`, `npx tallao doctor` (checks the app; exit code 1 on a failure), `npx tallao init` (writes these rules into the app's AGENTS.md, CLAUDE.md, Cursor or Gemini files); `--json` and `--detail brief|compact|full` on each, `npx tallao manifest --json` for all of them.
 - Motion: `tallao/motion` (fade, rise, scaleIn, slide, collapse, stagger, crossfade, press, shimmer, shake, drawCheck, rollNumber, tabIndicator, impact, playImpact, viewTransition, themeTransition) on the tokens `--ta-duration-fast | base | slow` and `--ta-ease-out | in-out | spring`; all of it stops under reduced motion. A motion level for an effects setting: `setMotionLevel("full" | "calm" | "reduce")`, reactive `motion.level` / `motion.ambient`; `"calm"` keeps the motion that answers the person and stills ambient loops (mark an app's own with the `ta-ambient` class).
 
 ## Components (`tallao`)
@@ -673,6 +674,7 @@ Props:
 - `text: string`
 - `placement?: Placement`
 - `delay?: number` — Wait before showing on hover, in ms (focus shows it immediately).
+- `skipDelay?: number` — After any tooltip closes, how long (ms) the next one still opens at once, skipping `delay` and the fade in. 0 makes this tooltip always wait its delay.
 - `trigger: import("svelte").Snippet<[TriggerProps]>`
 
 ### DropdownMenu
@@ -838,6 +840,8 @@ Props:
 - `position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top-center" | "bottom-center"`
 - `label?: string` — Name of the region.
 - `dismissLabel?: string`
+- `stacked?: boolean` — Piles the notifications behind the newest one; they fan out on hover or focus.
+- `visibleToasts?: number` — With `stacked`: how many show at once (the rest wait, hidden, until older ones leave).
 - `class?: string`
 
 ### Command
@@ -925,7 +929,9 @@ Props:
 A placeholder shaped like the content while it loads.
 
 ```svelte
-<Skeleton />
+<Skeleton loading={!user} height="2.5rem">
+  <UserCard {user} />
+</Skeleton>
 ```
 
 Props:
@@ -933,6 +939,8 @@ Props:
 - `height?: string`
 - `shape?: "rect" | "circle" | "text"`
 - `lines?: number`
+- `loading?: boolean` — With content inside: the placeholder while true, the content once false.
+- `children?: Snippet` — The content the placeholder stands in for.
 - `class?: string`
 
 ### Avatar
@@ -3758,6 +3766,7 @@ Props:
 - `tooltip?: boolean` — Each name in a Tooltip, on hover and on focus.
 - `ariaLabel?: string` — Accessible name of the list; "{total} people" by default.
 - `moreLabel?: string` — Text the "+N" chip is read as: "{n}" and "{total}" are replaced.
+- `proximity?: boolean` — Faces near the pointer lift toward it, more the nearer they are.
 - `class?: string`
 
 ## Components (`tallao/map`)

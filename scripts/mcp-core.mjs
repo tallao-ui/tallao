@@ -46,6 +46,22 @@ export const tools = [
     description: "How to install tallao, import its CSS and components, set texts, use motion, and the rules to never invent props.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
+  {
+    name: "list_starters",
+    description:
+      "List the starters: whole screens built only from the kit (an agent run, admin list and detail pages, a dashboard) to copy and adapt instead of composing from scratch.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  },
+  {
+    name: "get_starter",
+    description: "The full source of a starter (a .svelte file importing only from tallao), with the components it uses. Copy it into the app, then change the data.",
+    inputSchema: {
+      type: "object",
+      properties: { name: { type: "string", description: "Starter name from list_starters, e.g. agent, admin, dashboard." } },
+      required: ["name"],
+      additionalProperties: false,
+    },
+  },
 ];
 
 const text = (t, isError) => (isError ? { content: [{ type: "text", text: t }], isError: true } : { content: [{ type: "text", text: t }] });
@@ -101,22 +117,32 @@ function listComponents(args, data) {
   return text(out.join("\n"));
 }
 
-function searchComponents(args, data) {
-  const q = norm(args.query);
-  if (!q) return text("Give a non-empty query.", true);
-  if (q.length > MAX_INPUT) return tooLong("query", q);
+/** Every component that matches `q` (already normalised), best first. */
+export function searchScored(q, data) {
   const scored = [];
+  // "date range" finds DateRangePicker; a query of several words matches a purpose holding all of them.
+  const joined = q.replace(/[\s_-]+/g, "");
+  const words = q.split(/\s+/).filter((w) => w.length > 1);
   for (const c of allEntries(data)) {
     const name = norm(c.name);
+    const purpose = norm(c.purpose);
     let score = 0;
-    if (name === q) score = 5;
-    else if (name.startsWith(q)) score = 4;
-    else if (name.includes(q)) score = 3;
-    else if (norm(c.purpose).includes(q)) score = 2;
+    if (name === q || name === joined) score = 5;
+    else if (name.startsWith(q) || (joined && name.startsWith(joined))) score = 4;
+    else if (name.includes(q) || (joined && name.includes(joined))) score = 3;
+    else if (purpose.includes(q) || (words.length > 1 && words.every((w) => purpose.includes(w)))) score = 2;
     else if ((c.parts ?? []).some((p) => norm(p.name).includes(q))) score = 1;
     if (score) scored.push({ c, score });
   }
   scored.sort((a, b) => b.score - a.score || a.c.name.localeCompare(b.c.name));
+  return scored;
+}
+
+function searchComponents(args, data) {
+  const q = norm(args.query);
+  if (!q) return text("Give a non-empty query.", true);
+  if (q.length > MAX_INPUT) return tooLong("query", q);
+  const scored = searchScored(q, data);
   if (!scored.length) return text(`No component matches "${args.query}". Use list_components to browse every component.`);
   const lines = scored.slice(0, 10).map(({ c }) => `${c.name} (${c.slug}) — ${oneLine(c.purpose)}`);
   const more = scored.length > 10 ? `\n${scored.length - 10} more matches not shown; refine the query.` : "";
@@ -132,7 +158,7 @@ function levenshtein(a, b) {
   return d[a.length][b.length];
 }
 
-function closest(q, data) {
+export function closest(q, data) {
   const names = [];
   for (const c of allEntries(data)) {
     names.push(c.name);
@@ -145,7 +171,7 @@ function closest(q, data) {
     .map((x) => x.n);
 }
 
-function find(q, data) {
+export function find(q, data) {
   const list = allEntries(data);
   const direct = list.find((c) => norm(c.name) === q || c.slug === q);
   if (direct) return { c: direct, part: null };
@@ -167,7 +193,7 @@ function propsTable(props) {
   return ["| Prop | Type | Default | Description |", "| --- | --- | --- | --- |", ...rows].join("\n");
 }
 
-function demoCode(slug, root) {
+export function demoCode(slug, root) {
   const file = path.join(root, "docs", "demos", `${slug}.svelte`);
   if (!fs.existsSync(file)) return null;
   return fs.readFileSync(file, "utf8").replace(/^\s*<!--\s*layout:[^>]*-->\s*\r?\n?/, "").trim();
@@ -213,6 +239,53 @@ function getSetup(root) {
   );
 }
 
+/** starters/index.json: the starters' names, titles, descriptions, files and components. */
+export function loadStarters(root = ROOT) {
+  const file = path.join(root, "starters", "index.json");
+  if (!fs.existsSync(file)) return [];
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
+
+/** One starter with its source, or null. */
+export function findStarter(name, root = ROOT) {
+  const q = norm(name);
+  const st = loadStarters(root).find((s) => s.name === q);
+  if (!st) return null;
+  return { ...st, code: fs.readFileSync(path.join(root, st.file), "utf8") };
+}
+
+function listStarters(root) {
+  const list = loadStarters(root);
+  if (!list.length) return text("No starters found in the package (starters/index.json is missing).", true);
+  return text(
+    [
+      ...list.map((s) => `${s.name} — ${s.title}: ${oneLine(s.description)}`),
+      "",
+      "Get one with get_starter, or write it into the app with `npx tallao starter <name> <path>`.",
+    ].join("\n"),
+  );
+}
+
+function getStarter(args, root) {
+  const q = norm(args.name);
+  if (q.length > MAX_INPUT) return tooLong("name", q);
+  const st = q && findStarter(q, root);
+  if (!st) return text(`Unknown starter "${args.name}". Starters: ${loadStarters(root).map((s) => s.name).join(", ") || "none"}.`, true);
+  return text(
+    [
+      `# Starter: ${st.title}`,
+      oneLine(st.description),
+      "",
+      `Components: ${st.components.join(", ")}`,
+      `Write it into the app: \`npx tallao starter ${st.name} <path>\``,
+      "",
+      "```svelte",
+      st.code.trim(),
+      "```",
+    ].join("\n"),
+  );
+}
+
 /** Runs a tool. `data` is the parsed components.json; `root` is the repository root. */
 export function callTool(name, args, data, root = ROOT) {
   args = args && typeof args === "object" ? args : {};
@@ -226,6 +299,10 @@ export function callTool(name, args, data, root = ROOT) {
         return getComponent(args, data, root);
       case "get_setup":
         return getSetup(root);
+      case "list_starters":
+        return listStarters(root);
+      case "get_starter":
+        return getStarter(args, root);
       default:
         return text(`Unknown tool "${name}".`, true);
     }
