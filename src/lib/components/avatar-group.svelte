@@ -9,6 +9,8 @@
   - `tooltip` shows each name in a Tooltip on hover and on keyboard focus (each face then joins
     the tab order).
   - `size` is Avatar's (sm, md, lg); `shape` too.
+  - `proximity`: the faces near the pointer lift toward it, the nearest most, fading with
+    distance (nothing under reduced motion or on touch).
   - Static markup: it renders the same on the server.
 
     <AvatarGroup max={3} avatars={[{ name: "Ana Ruiz" }, { name: "Bo Chen", src: "/bo.png" }]} />
@@ -24,6 +26,7 @@
 
 <script lang="ts">
   import { useLabels } from "$lib/i18n";
+  import { prefersReducedMotion } from "$lib/motion";
   import { cn } from "$lib/utils";
 
   import Avatar from "./avatar.svelte";
@@ -43,6 +46,8 @@
     ariaLabel?: string;
     /** Text the "+N" chip is read as: "{n}" and "{total}" are replaced. */
     moreLabel?: string;
+    /** Faces near the pointer lift toward it, more the nearer they are. */
+    proximity?: boolean;
     class?: string;
   }
 
@@ -55,6 +60,7 @@
     tooltip = false,
     ariaLabel,
     moreLabel,
+    proximity = false,
     class: className = "",
   }: Props = $props();
 
@@ -64,11 +70,48 @@
   const count = $derived(Math.max(total ?? 0, avatars.length));
   const extra = $derived(count - shown.length);
   const fill = (text: string) => text.replaceAll("{n}", String(extra)).replaceAll("{total}", String(count));
+
+  /**
+   * Sets --ta-lift (0 to 1) on each face from how far its centre is from the pointer: 1 under
+   * it, falling to 0 a face and a half away. One read and one write per frame.
+   */
+  function lift(list: HTMLElement) {
+    let frame = 0;
+    let x = 0;
+    const items = () => Array.from(list.querySelectorAll<HTMLElement>(".ta-avatar-group-item"));
+    const apply = () => {
+      frame = 0;
+      for (const item of items()) {
+        const r = item.getBoundingClientRect();
+        const reach = Math.max(r.width, 1) * 1.5;
+        const near = Math.max(0, 1 - Math.abs(x - (r.left + r.width / 2)) / reach);
+        item.style.setProperty("--ta-lift", near.toFixed(3));
+      }
+    };
+    const move = (e: PointerEvent) => {
+      if (!proximity || e.pointerType === "touch" || prefersReducedMotion()) return;
+      x = e.clientX;
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    const rest = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      for (const item of items()) item.style.removeProperty("--ta-lift");
+    };
+    list.addEventListener("pointermove", move);
+    list.addEventListener("pointerleave", rest);
+    return () => {
+      list.removeEventListener("pointermove", move);
+      list.removeEventListener("pointerleave", rest);
+      rest();
+    };
+  }
 </script>
 
 <div
   role="list"
-  class={cn("ta-avatar-group", `ta-avatar-group--${size}`, `ta-avatar-group--${shape}`, className)}
+  class={cn("ta-avatar-group", `ta-avatar-group--${size}`, `ta-avatar-group--${shape}`, proximity && "ta-avatar-group--proximity", className)}
+  {@attach lift}
   aria-label={ariaLabel ?? L.avatarGroup.replaceAll("{total}", String(count))}
 >
   {#each shown as person, i (i)}
@@ -117,6 +160,10 @@
     box-shadow: 0 0 0 2px rgb(var(--ta-bg));
   }
   .ta-avatar-group--square .ta-avatar-group-item { border-radius: var(--ta-radius); }
+  .ta-avatar-group--proximity .ta-avatar-group-item {
+    transform: translateY(calc(var(--ta-lift, 0) * -0.375rem)) scale(calc(1 + var(--ta-lift, 0) * 0.08));
+    transition: transform var(--ta-duration-fast, 120ms) var(--ta-ease-out, ease-out);
+  }
   .ta-avatar-group-item:hover,
   .ta-avatar-group-item:focus-within { z-index: 1; }
 

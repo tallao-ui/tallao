@@ -306,6 +306,39 @@ describe("tallao cli: doctor, swizzle, theme, upgrade", () => {
     expect(cli(["doctor", "--json"], none).json.data.checks[0]).toMatchObject({ id: "package", status: "fail" });
   });
 
+  it("doctor warns about motion that skips the kit's rules, with file and line, and still passes", () => {
+    const layout = [
+      "<script>",
+      '  import "tallao/tokens.css";',
+      '  import "tallao/base.css";',
+      '  import { fade } from "svelte/transition";',
+      "</script>",
+      "<div transition:fade></div>",
+      "<style>",
+      "  .a { transition: width 200ms ease; }",
+      "  .b { transition: opacity var(--ta-duration-fast, 120ms) var(--ta-ease-out, ease); }",
+      "  .c { animation: spin 2s linear infinite; }",
+      "  @keyframes grow { to { height: 10rem } }",
+      "  @media (prefers-reduced-motion: reduce) { .b { transition-duration: 0.01ms; } }",
+      "</style>",
+      "",
+    ].join("\n");
+    const dir = app(layout);
+    cli(["init"], dir);
+    const r = cli(["doctor", "--json"], dir);
+    expect(r.code).toBe(0);
+    const byId = Object.fromEntries(r.json.data.checks.map((c: { id: string; status: string; message: string }) => [c.id, c]));
+    const file = path.join("src", "routes", "+layout.svelte").replaceAll("\\", "/");
+    expect(byId["motion-layout"].status).toBe("warn");
+    expect(byId["motion-layout"].message.replaceAll("\\", "/")).toContain(`${file}:8`);
+    expect(byId["motion-layout"].message.replaceAll("\\", "/")).toContain(`${file}:11`);
+    expect(byId["motion-duration"].status).toBe("warn");
+    // Only line 8: the tokens with fallbacks, the endless loop and the reduced-motion 0.01ms are fine.
+    expect(byId["motion-duration"].message.replaceAll("\\", "/")).toMatch(new RegExp(`${file.replace(/[.+]/g, "\\$&")}:8\\.$`));
+    expect(byId["motion-import"].status).toBe("warn");
+    expect(byId["motion-import"].message.replaceAll("\\", "/")).toContain(`${file}:4`);
+  });
+
   it("swizzle copies a component with the files it imports", () => {
     const dir = tmp();
     const { json } = cli(["swizzle", "Button", "--json"], dir);

@@ -8,7 +8,18 @@
     <Tooltip text="Copy link">
       {#snippet trigger(props)}<Button {...props} size="icon" ariaLabel="Copy">⧉</Button>{/snippet}
     </Tooltip>
+
+  Tooltips act as a group: once one has shown, moving to the next control shows its tooltip at
+  once, without the hover delay or the fade in, until none has been open for `skipDelay` ms (a
+  toolbar read by sweeping the pointer along it).
 -->
+<script module lang="ts">
+  let openTooltips = 0;
+  let lastClosed = -Infinity;
+  /** Whether a tooltip is open, or closed less than `skip` ms ago. */
+  const warm = (skip: number) => skip > 0 && (openTooltips > 0 || Date.now() - lastClosed < skip);
+</script>
+
 <script lang="ts">
   import { createAttachmentKey } from "svelte/attachments";
 
@@ -22,13 +33,20 @@
     placement?: Placement;
     /** Wait before showing on hover, in ms (focus shows it immediately). */
     delay?: number;
+    /**
+     * After any tooltip closes, how long (ms) the next one still opens at once, skipping `delay`
+     * and the fade in. 0 makes this tooltip always wait its delay.
+     */
+    skipDelay?: number;
     trigger: import("svelte").Snippet<[TriggerProps]>;
   }
 
-  const { text, placement = "top", delay = 400, trigger }: Props = $props();
+  const { text, placement = "top", delay = 400, skipDelay = 300, trigger }: Props = $props();
 
   const id = $props.id();
   let open = $state(false);
+  // Opened while another tooltip was showing (or had just closed): no delay and no fade.
+  let instant = $state(false);
   let triggerEl: HTMLElement | null = $state(null);
   let bubble: HTMLElement | undefined = $state();
   let showTimer: ReturnType<typeof setTimeout> | undefined;
@@ -37,8 +55,21 @@
   function show(wait: number) {
     clearTimeout(hideTimer);
     clearTimeout(showTimer);
-    showTimer = setTimeout(() => (open = true), wait);
+    if (open) return;
+    instant = warm(skipDelay);
+    if (instant) open = true;
+    else showTimer = setTimeout(() => (open = true), wait);
   }
+
+  // Counted while open, for the group above.
+  $effect(() => {
+    if (!open) return;
+    openTooltips++;
+    return () => {
+      openTooltips--;
+      lastClosed = Date.now();
+    };
+  });
 
   // A short grace period so the pointer can move from the trigger to the bubble.
   function hide() {
@@ -86,6 +117,7 @@
   popover="manual"
   class="ta-tooltip"
   class:ta-tooltip--open={open}
+  class:ta-tooltip--instant={instant}
   onpointerenter={() => clearTimeout(hideTimer)}
   onpointerleave={hide}
 >
@@ -120,6 +152,7 @@
      keeps it painted in the top layer (display and overlay, allow-discrete) while it fades out.
      Reduced motion: no movement, and the duration tokens drop to nothing. */
   .ta-tooltip {
+    transform-origin: var(--ta-anchor-origin, center);
     transition:
       opacity var(--ta-duration-fast, 120ms) var(--ta-ease-enter, ease-out),
       transform var(--ta-duration-fast, 120ms) var(--ta-ease-enter, ease-out),
@@ -133,6 +166,10 @@
   }
   @starting-style {
     .ta-tooltip--open { opacity: 0; transform: scale(0.98); }
+  }
+  /* One of a group opened at once: it appears without the fade (it still fades out). */
+  .ta-tooltip--instant.ta-tooltip--open {
+    transition: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .ta-tooltip:not(.ta-tooltip--open) { transform: none; }

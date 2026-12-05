@@ -205,7 +205,8 @@ Requires Svelte 5.29 or later.
 ## Motion
 
 `tallao/motion` is a small transition library on the kit's motion tokens
-(`--ta-duration-fast | base | slow`, `--ta-ease-out | in-out | spring` in `tokens.css`):
+(`--ta-duration-fast | base | slow`, `--ta-ease-out | in-out | spring` in `tokens.css`; and how
+far things move: `--ta-motion-distance`, `--ta-motion-blur`, `--ta-motion-scale`):
 
 ```svelte
 <script>
@@ -219,9 +220,9 @@ Requires Svelte 5.29 or later.
 
 | Kind | What there is |
 | --- | --- |
-| Svelte transitions | `fade`, `rise`, `scaleIn` (overlays), `slide` (sheets), `collapse` (height auto), `stagger(i)` for a list, `crossfade()` for an item that changes place |
+| Svelte transitions | `fade`, `rise`, `scaleIn` (overlays), `slide` (sheets), `collapse` (height auto), `blurSwap` (one label or icon for another, inside a `{#key}`), `stagger(i)` for a list, `crossfade()` for an item that changes place |
 | Attachments | `press()`, `shimmer()`, `drawCheck()` (a stroke that draws itself), `rollNumber(value)`, `tabIndicator(active)`, `tilt()` (depth under the pointer: `--ta-tilt-x/y` from -1 to 1 for a lean, layers that drift, a light that follows; `area: "window"` for a full-page scene), `impact()` (an anime impact frame on a confirm) |
-| Functions | `shake(node)`, `viewTransition(update)`, `depthTransition(update, { direction, duration })` (pages that fly back and forward in 3D), `themeTransition(update, { from, style, duration })` (`circle`, `ink`, `pour`, `fade`), `confetti(options)`, `playImpact(el)`, `prefersReducedMotion()` |
+| Functions | `shake(node)`, `viewTransition(update, { direction })` (`"forward"` or `"back"`: the page drifts the way the person goes), `depthTransition(update, { direction, duration })` (pages that fly back and forward in 3D), `themeTransition(update, { from, style, duration })` (`circle`, `ink`, `pour`, `fade`), `confetti(options)`, `playImpact(el)`, `prefersReducedMotion()` |
 | Motion level | `motionLevel()`, `setMotionLevel("full" \| "calm" \| "reduce" \| null)`, `ambientMotion()`, and `motion.level` / `motion.ambient` (reactive) |
 
 `themeTransition` switches the theme inside a View Transition revealed from the click: a clean
