@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/tallao-ui/tallao/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/tallao-ui/tallao/ci.yml?branch=main&label=CI"></a>
-  <img alt="Version 0.8.0" src="https://img.shields.io/badge/version-0.8.0-orange">
+  <img alt="Version 0.8.5" src="https://img.shields.io/badge/version-0.8.5-orange">
   <img alt="Svelte 5.29 or later" src="https://img.shields.io/badge/svelte-%E2%89%A55.29-ff3e00">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
