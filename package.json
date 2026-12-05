@@ -1,6 +1,6 @@
 {
   "name": "tallao",
-  "version": "0.8.0",
+  "version": "0.8.5",
   "description": "Svelte 5 UI kit for generative interfaces, extracted from the Kitsuden admin",
   "keywords": [
     "svelte",
