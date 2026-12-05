@@ -209,7 +209,8 @@ Requires Svelte 5.29 or later.
 ## Motion
 
 `tallao/motion` is a small transition library on the kit's motion tokens
-(`--ta-duration-fast | base | slow`, `--ta-ease-out | in-out | spring` in `tokens.css`):
+(`--ta-duration-fast | base | slow`, `--ta-ease-out | in-out | spring` in `tokens.css`; and how
+far things move: `--ta-motion-distance`, `--ta-motion-blur`, `--ta-motion-scale`):
 
 ```svelte
 <script>
@@ -223,9 +224,9 @@ Requires Svelte 5.29 or later.
 
 | Kind | What there is |
 | --- | --- |
-| Svelte transitions | `fade`, `rise`, `scaleIn` (overlays), `slide` (sheets), `collapse` (height auto), `stagger(i)` for a list, `crossfade()` for an item that changes place |
+| Svelte transitions | `fade`, `rise`, `scaleIn` (overlays), `slide` (sheets), `collapse` (height auto), `blurSwap` (one label or icon for another, inside a `{#key}`), `stagger(i)` for a list, `crossfade()` for an item that changes place |
 | Attachments | `press()`, `shimmer()`, `drawCheck()` (a stroke that draws itself), `rollNumber(value)`, `tabIndicator(active)`, `tilt()` (depth under the pointer: `--ta-tilt-x/y` from -1 to 1 for a lean, layers that drift, a light that follows; `area: "window"` for a full-page scene), `impact()` (an anime impact frame on a confirm) |
-| Functions | `shake(node)`, `viewTransition(update)`, `depthTransition(update, { direction, duration })` (pages that fly back and forward in 3D), `themeTransition(update, { from, style, duration })` (`circle`, `ink`, `pour`, `fade`), `confetti(options)`, `playImpact(el)`, `prefersReducedMotion()` |
+| Functions | `shake(node)`, `viewTransition(update, { direction })` (`"forward"` or `"back"`: the page drifts the way the person goes), `depthTransition(update, { direction, duration })` (pages that fly back and forward in 3D), `themeTransition(update, { from, style, duration })` (`circle`, `ink`, `pour`, `fade`), `confetti(options)`, `playImpact(el)`, `prefersReducedMotion()` |
 | Motion level | `motionLevel()`, `setMotionLevel("full" \| "calm" \| "reduce" \| null)`, `ambientMotion()`, and `motion.level` / `motion.ambient` (reactive) |
 
 `themeTransition` switches the theme inside a View Transition revealed from the click: a clean
@@ -502,16 +503,48 @@ building an app with it: entry points, the component map by family, the conventi
 follows (runes, tokens, labels, SSR, 44px touch targets), commands, tests and the rules a change
 must keep. Claude Code reads it through [CLAUDE.md](CLAUDE.md).
 
+- **`npx tallao init`** writes the kit's rules for coding agents into the app: a block in
+  `AGENTS.md` (between `<!-- tallao:start -->` and `<!-- tallao:end -->`) with the rules (start
+  from a starter, no loose `<div>` layouts or fixed `style=` values, tokens only, run `doctor`)
+  and the component index; for the agents the project already uses, `CLAUDE.md` plus the
+  [`build-with-tallao`](.claude/skills/build-with-tallao/SKILL.md) skill (`--skill user` puts it
+  in `~/.claude/skills` for every project), `.cursor/rules/tallao.mdc` or `GEMINI.md`.
+  `--agent claude,cursor` picks them, `--mcp` also registers the MCP server below, `--dry-run`
+  only lists the files. After installing a new version, `npx tallao upgrade` refreshes what init
+  wrote and lists the CHANGELOG versions since.
+- **From an idea to a screen**: `npx tallao build "a support chat with approvals"` names the
+  starter to begin from and the components the idea needs; `npx tallao starter agent
+  src/routes/agent/+page.svelte` writes it (`agent`: an agent run; `admin`: list and detail pages;
+  `dashboard`: a public report). Starters are generated from the demos (`pnpm starters`), so they
+  always build against the version you installed.
+- **Lookups**: `npx tallao component Button` (import, usage, props, accessibility),
+  `npx tallao component --list`, `npx tallao search "date range"` (components, starters and
+  tokens in one search), `npx tallao tokens accent`. `--detail brief|compact|full` sets how
+  much each prints.
+- **Keeping the app sound**: `npx tallao doctor` checks the Svelte version, that `tokens.css` and
+  `base.css` are imported, that every name imported from `tallao` exists and that the agents'
+  block is current; it exits with 1 when a check fails, for CI. `npx tallao swizzle Button` copies
+  a component's source into `src/lib/tallao` to change it; `npx tallao theme eject` copies
+  `tokens.css` to change its values.
+- **Made for agents**: every command takes `--json` and answers with one object,
+  `{ apiVersion, type, ok, data, meta }`, or `{ apiVersion, type: "error", ok: false, error: { code, message }, meta }`
+  with a stable `code` (`E_UNKNOWN_COMPONENT`, `E_EXISTS`, `E_USAGE`…); exit code 1 on an error,
+  2 on a usage error. `npx tallao manifest --json` describes every command, option, response and
+  error code.
 - **MCP server**: `npx tallao mcp` (no dependencies; `pnpm mcp` in a clone) answers an agent's
   questions about the kit over stdio: `list_components`, `search_components`, `get_component`
-  (import line, props, a working example, the accessibility contract) and `get_setup`, from the
-  same data as the docs, which ship in the package. In a client's MCP settings:
+  (import line, props, a working example, the accessibility contract), `get_setup`,
+  `list_starters` and `get_starter`, plus one tool per read-only command (`suggest_composition`,
+  `search`, `list_tokens`, `check_project`, `cli_manifest`) that answers the command's JSON.
+  `npx tallao mcp --http` serves the same over Streamable HTTP at `http://127.0.0.1:7341/mcp`
+  (`--http <port>`, `--host <address>`; requests from another origin are refused).
+  In a client's MCP settings:
   `{ "mcpServers": { "tallao": { "command": "npx", "args": ["-y", "tallao", "mcp"] } } }`.
   The same index for agents that read files is `llms.txt`, also exported as `tallao/llms.txt`.
 - [`.claude/settings.json`](.claude/settings.json): shared permissions. The check, test and build
   scripts, commits and pushes on a branch, and opening PRs are allowed; reading `.env` files,
   pushing to `main`, force pushes, merging and publishing are denied.
-- [`.claude/skills/`](.claude/skills): [`new-component`](.claude/skills/new-component/SKILL.md),
+- [`.claude/skills/`](.claude/skills): [`build-with-tallao`](.claude/skills/build-with-tallao/SKILL.md) (ships in the package; `init` installs it), [`new-component`](.claude/skills/new-component/SKILL.md),
   [`fix-component`](.claude/skills/fix-component/SKILL.md) and
   [`release-check`](.claude/skills/release-check/SKILL.md), plain Markdown any agent can follow.
 

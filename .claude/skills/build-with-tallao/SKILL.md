@@ -10,15 +10,19 @@ description: >-
 
 # Build with tallao
 
-Read `llms.txt` at the repository root first: every component with its purpose, props and a
-usage example, generated from the sources. Then open the header comment of each component you
-are going to use (`src/lib/components/<name>.svelte`): it is the contract (ARIA pattern,
-keyboard, SSR). Do not invent props, variants or snippets, and do not hand-roll what the kit has.
+Read tallao's `llms.txt` first (`node_modules/tallao/llms.txt` in an app, the repository root in
+the kit itself): every component with its purpose, props and a usage example, generated from the
+sources. Then read the contract of each component you are going to use (ARIA pattern, keyboard,
+SSR): `npx tallao component <Name>`, the tallao MCP tool `get_component`, or its header comment
+in `src/lib/components/<name>.svelte`. `npx tallao search "<need>"` finds the component for a
+need. Do not invent props, variants or snippets, and do not hand-roll what the kit has.
 
-Each kind of screen below has a working composition in this repository. Copy its order and who
-owns which state; change the data.
+For a new screen, `npx tallao build "<what it is>"` names the starter and the components to use.
+Each kind of screen below has a starter: `npx tallao starter <name> <path>` writes it into the
+app (`npx tallao starter --list` lists them; in the kit itself it is the demo named in the
+heading). Copy its order and who owns which state; change the data.
 
-## 1. An agent run screen — `src/AgentDemo.svelte`
+## 1. An agent run screen — starter `agent` (`src/AgentDemo.svelte`)
 
 | Need | Component |
 | --- | --- |
@@ -38,7 +42,7 @@ Rules: the page owns the run state and passes it down; nothing here fetches. One
 per decision, `status` set by the page once the server answers. Never put the streamed text in
 an `aria-live` region of your own: `StreamingText` already speaks it sentence by sentence.
 
-## 2. An admin list / detail page — `src/AdminDemo.svelte`
+## 2. An admin list / detail page — starter `admin` (`src/AdminDemo.svelte`)
 
 - Frame: `AppShell` with a `Sidebar`, `Breadcrumb`, a command button (`Kbd`) and the user menu.
   Inside a page that already has landmarks (a kon view in the admin): `landmarks={false}`, or no
@@ -53,7 +57,7 @@ an `aria-live` region of your own: `StreamingText` already speaks it sentence by
   `DiffView` for history → `SaveBar` (`dirty`, `saving`, `form`).
 - Destructive actions go through `ConfirmDialog`; results through `toast()`.
 
-## 3. A public dashboard or infographic — the `#dashboard` section of `src/App.svelte`
+## 3. A public dashboard or infographic — starter `dashboard` (`src/DashboardDemo.svelte`)
 
 - Layout: `DashboardGrid` with `KpiCard` on the first row and each chart in a `ChartCard`
   (`title`, `description`, `source`), `span` per item.
@@ -82,6 +86,9 @@ an `aria-live` region of your own: `StreamingText` already speaks it sentence by
 
 - Texts: the kit's own are English; `setLabels(es)` in the root for Spanish. Your page's texts
   are yours: pass them as props (`title`, `label`, `actionLabel`…).
-- Check it at 390px wide and with the keyboard alone; run the app's type check and tests.
+- Style with the `--ta-*` tokens (`npx tallao tokens`), not raw values, and no loose `<div>`
+  layouts where a kit component does the job.
+- Check it at 390px wide and with the keyboard alone; run `npx tallao doctor` (it fails on a name
+  the kit does not export), the app's type check and tests.
 - If the kit lacks a piece, say so and propose it for the kit (`new-component`) rather than
   building a one-off next to the page.

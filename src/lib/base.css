@@ -168,12 +168,52 @@ html[data-ta-depth-transition="back"]::view-transition-new(root) {
   from { transform: perspective(1200px) translateZ(-320px); filter: blur(6px); opacity: 0; }
 }
 
+/* Directed page transitions (`viewTransition(update, { direction })` in tallao/motion):
+   `data-ta-view-transition="forward | back"` on <html>. Forward: the old page drifts toward the
+   inline start and fades while the new one comes in from the end; back is the reverse. A short
+   drift (four times `--ta-motion-distance`), not a full-width slide: the eye follows the
+   direction without the page sweeping across the screen. Right to left mirrors it. */
+html[data-ta-view-transition] {
+  --ta-vt-shift: calc(var(--ta-motion-distance, 8px) * 4);
+}
+html[data-ta-view-transition][dir="rtl"] {
+  --ta-vt-shift: calc(var(--ta-motion-distance, 8px) * -4);
+}
+html[data-ta-view-transition]::view-transition-old(root),
+html[data-ta-view-transition]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+html[data-ta-view-transition="forward"]::view-transition-old(root) {
+  animation: ta-vt-slide-out var(--ta-vt-duration, 240ms) var(--ta-ease-exit, ease-in) both;
+  --ta-vt-to: calc(-1 * var(--ta-vt-shift));
+}
+html[data-ta-view-transition="forward"]::view-transition-new(root) {
+  animation: ta-vt-slide-in var(--ta-vt-duration, 240ms) var(--ta-ease-enter, ease-out) both;
+  --ta-vt-from: var(--ta-vt-shift);
+}
+html[data-ta-view-transition="back"]::view-transition-old(root) {
+  animation: ta-vt-slide-out var(--ta-vt-duration, 240ms) var(--ta-ease-exit, ease-in) both;
+  --ta-vt-to: var(--ta-vt-shift);
+}
+html[data-ta-view-transition="back"]::view-transition-new(root) {
+  animation: ta-vt-slide-in var(--ta-vt-duration, 240ms) var(--ta-ease-enter, ease-out) both;
+  --ta-vt-from: calc(-1 * var(--ta-vt-shift));
+}
+@keyframes ta-vt-slide-out {
+  to { transform: translateX(var(--ta-vt-to)); opacity: 0; }
+}
+@keyframes ta-vt-slide-in {
+  from { transform: translateX(var(--ta-vt-from)); opacity: 0; }
+}
+
 /* The function never starts a reveal under reduced motion; this keeps a stray one still too. */
 @media (prefers-reduced-motion: reduce) {
   html[data-ta-theme-transition]::view-transition-old(root),
   html[data-ta-theme-transition]::view-transition-new(root),
   html[data-ta-depth-transition]::view-transition-old(root),
-  html[data-ta-depth-transition]::view-transition-new(root) {
+  html[data-ta-depth-transition]::view-transition-new(root),
+  html[data-ta-view-transition]::view-transition-old(root),
+  html[data-ta-view-transition]::view-transition-new(root) {
     animation: none;
   }
 }
