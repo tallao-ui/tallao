@@ -4,7 +4,8 @@
 const [cmd] = process.argv.slice(2);
 
 if (cmd === "mcp") {
-  await import("../scripts/mcp-server.mjs");
+  const { main } = await import("../scripts/mcp-server.mjs");
+  main(process.argv.slice(3));
 } else {
   const { run } = await import("../scripts/cli.mjs");
   process.exitCode = run(process.argv.slice(2), {

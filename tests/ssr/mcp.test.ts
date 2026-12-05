@@ -6,6 +6,8 @@ import { spawn } from "node:child_process";
 
 // @ts-expect-error a plain Node script, with no type declarations
 import { MAX_INPUT, callTool, loadData, tools } from "../../scripts/mcp-core.mjs";
+// @ts-expect-error a plain Node script, with no type declarations
+import { createHandler, createHttpServer } from "../../scripts/mcp-server.mjs";
 
 type Result = { content: { type: string; text: string }[]; isError?: boolean };
 const data = loadData();
@@ -134,7 +136,9 @@ describe("mcp server (stdio)", () => {
       expect(byId(1).result.protocolVersion).toBe("2024-11-05");
       expect(byId(1).result.serverInfo.name).toBe("tallao-docs");
       expect(byId(1).result.capabilities).toEqual({ tools: {} });
-      expect(byId(2).result.tools.map((t: { name: string }) => t.name)).toContain("get_setup");
+      expect(byId(2).result.tools.map((t: { name: string }) => t.name)).toEqual(
+        expect.arrayContaining(["get_setup", "get_starter", "suggest_composition", "search", "list_tokens", "check_project", "cli_manifest"]),
+      );
       expect(byId(3).result.content[0].text).toContain("## Props");
       expect(byId(4).error.code).toBe(-32601);
       expect(msgs.find((m) => m.id === null).error.code).toBe(-32700);
@@ -143,4 +147,32 @@ describe("mcp server (stdio)", () => {
       child.kill();
     }
   }, 30_000);
+});
+
+describe("mcp server (http)", () => {
+  it("answers JSON-RPC on POST /mcp, refuses other origins, methods and paths", async () => {
+    const server = createHttpServer(createHandler()) as import("node:http").Server;
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+    const { port } = server.address() as { port: number };
+    const url = `http://127.0.0.1:${port}/mcp`;
+    const post = (body: unknown, headers: Record<string, string> = {}) =>
+      fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...headers }, body: typeof body === "string" ? body : JSON.stringify(body) });
+    try {
+      const init = await post({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } });
+      expect(init.status).toBe(200);
+      expect((await init.json()).result.serverInfo.name).toBe("tallao-docs");
+      expect((await post({ jsonrpc: "2.0", method: "notifications/initialized" })).status).toBe(202);
+      const call = await (await post({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "search", arguments: { query: "toast" } } })).json();
+      expect(JSON.parse(call.result.content[0].text).type).toBe("search");
+      const batch = await (await post([{ jsonrpc: "2.0", id: 3, method: "ping" }, { jsonrpc: "2.0", id: 4, method: "nope" }])).json();
+      expect(batch.map((m: { id: number }) => m.id)).toEqual([3, 4]);
+      expect((await post("{bad")).status).toBe(400);
+      expect((await post({ jsonrpc: "2.0", id: 5, method: "ping" }, { origin: "https://evil.example" })).status).toBe(403);
+      expect((await post({ jsonrpc: "2.0", id: 6, method: "ping" }, { origin: "http://localhost:5173" })).status).toBe(200);
+      expect((await fetch(url)).status).toBe(405);
+      expect((await fetch(`http://127.0.0.1:${port}/other`, { method: "POST" })).status).toBe(404);
+    } finally {
+      await new Promise((r) => server.close(r));
+    }
+  });
 });

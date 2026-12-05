@@ -497,24 +497,40 @@ follows (runes, tokens, labels, SSR, 44px touch targets), commands, tests and th
 must keep. Claude Code reads it through [CLAUDE.md](CLAUDE.md).
 
 - **`npx tallao init`** writes the kit's rules for coding agents into the app: a block in
-  `AGENTS.md` (between `<!-- tallao:start -->` and `<!-- tallao:end -->`, so running it again
-  refreshes only that block), and for the agents the project already uses `CLAUDE.md` plus the
-  [`build-with-tallao`](.claude/skills/build-with-tallao/SKILL.md) skill, `.cursor/rules/tallao.mdc`
-  or `GEMINI.md`. `--agent claude,cursor` picks them, `--mcp` also registers the MCP server below
-  in `.mcp.json`, `.cursor/mcp.json` or `.gemini/settings.json`, `--dry-run` only lists the files.
-- **Starters**: whole screens built only from the kit, to copy instead of composing from
-  scratch: `npx tallao starter --list`, then `npx tallao starter agent src/routes/agent/+page.svelte`
-  (`agent`: an agent run; `admin`: list and detail pages; `dashboard`: a public report). They
-  are generated from the demos (`pnpm starters`), so they always build against the version you
-  installed.
-- **Lookups from a terminal**: `npx tallao component Button` (import, usage, props, accessibility),
-  `npx tallao component --list`, `npx tallao search "date range"`. Every command takes `--json`
-  and answers with one object, `{ ok, command, data }` or `{ ok: false, error: { code, message } }`
-  with a stable `code` (`E_UNKNOWN_COMPONENT`, `E_UNKNOWN_STARTER`, `E_EXISTS`, `E_USAGE`…).
+  `AGENTS.md` (between `<!-- tallao:start -->` and `<!-- tallao:end -->`) with the rules (start
+  from a starter, no loose `<div>` layouts or fixed `style=` values, tokens only, run `doctor`)
+  and the component index; for the agents the project already uses, `CLAUDE.md` plus the
+  [`build-with-tallao`](.claude/skills/build-with-tallao/SKILL.md) skill (`--skill user` puts it
+  in `~/.claude/skills` for every project), `.cursor/rules/tallao.mdc` or `GEMINI.md`.
+  `--agent claude,cursor` picks them, `--mcp` also registers the MCP server below, `--dry-run`
+  only lists the files. After installing a new version, `npx tallao upgrade` refreshes what init
+  wrote and lists the CHANGELOG versions since.
+- **From an idea to a screen**: `npx tallao build "a support chat with approvals"` names the
+  starter to begin from and the components the idea needs; `npx tallao starter agent
+  src/routes/agent/+page.svelte` writes it (`agent`: an agent run; `admin`: list and detail pages;
+  `dashboard`: a public report). Starters are generated from the demos (`pnpm starters`), so they
+  always build against the version you installed.
+- **Lookups**: `npx tallao component Button` (import, usage, props, accessibility),
+  `npx tallao component --list`, `npx tallao search "date range"` (components, starters and
+  tokens in one search), `npx tallao tokens accent`. `--detail brief|compact|full` sets how
+  much each prints.
+- **Keeping the app sound**: `npx tallao doctor` checks the Svelte version, that `tokens.css` and
+  `base.css` are imported, that every name imported from `tallao` exists and that the agents'
+  block is current; it exits with 1 when a check fails, for CI. `npx tallao swizzle Button` copies
+  a component's source into `src/lib/tallao` to change it; `npx tallao theme eject` copies
+  `tokens.css` to change its values.
+- **Made for agents**: every command takes `--json` and answers with one object,
+  `{ apiVersion, type, ok, data, meta }`, or `{ apiVersion, type: "error", ok: false, error: { code, message }, meta }`
+  with a stable `code` (`E_UNKNOWN_COMPONENT`, `E_EXISTS`, `E_USAGE`…); exit code 1 on an error,
+  2 on a usage error. `npx tallao manifest --json` describes every command, option, response and
+  error code.
 - **MCP server**: `npx tallao mcp` (no dependencies; `pnpm mcp` in a clone) answers an agent's
   questions about the kit over stdio: `list_components`, `search_components`, `get_component`
   (import line, props, a working example, the accessibility contract), `get_setup`,
-  `list_starters` and `get_starter`, from the same data as the docs, which ship in the package.
+  `list_starters` and `get_starter`, plus one tool per read-only command (`suggest_composition`,
+  `search`, `list_tokens`, `check_project`, `cli_manifest`) that answers the command's JSON.
+  `npx tallao mcp --http` serves the same over Streamable HTTP at `http://127.0.0.1:7341/mcp`
+  (`--http <port>`, `--host <address>`; requests from another origin are refused).
   In a client's MCP settings:
   `{ "mcpServers": { "tallao": { "command": "npx", "args": ["-y", "tallao", "mcp"] } } }`.
   The same index for agents that read files is `llms.txt`, also exported as `tallao/llms.txt`.
