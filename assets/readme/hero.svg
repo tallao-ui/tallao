@@ -163,5 +163,5 @@
 <text class="s" x="80" y="774" font-size="20" fill="#f1f5f9">Generative UI</text>
 <rect x="57" y="801" width="34" height="22" rx="6" fill="none" stroke="#a8b3c4" stroke-width="2" stroke-dasharray="6 5"/>
 <text class="s" x="102" y="818" font-size="20" fill="#f1f5f9">separate entry point: <tspan class="m" fill="#a8b3c4">tallao/map</tspan>, <tspan class="m" fill="#a8b3c4">tallao/code</tspan></text>
-<text class="m" x="1144" y="818" font-size="20" text-anchor="end" fill="#a8b3c4">MIT · v0.7.0 · Svelte 5</text>
+<text class="m" x="1144" y="818" font-size="20" text-anchor="end" fill="#a8b3c4">MIT · Svelte 5 · SvelteKit</text>
 </svg>
