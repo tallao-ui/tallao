@@ -11,13 +11,52 @@
 
 # tallao ⛏️
 
-A **Svelte 5** UI kit for generative interfaces, extracted from the Kitsuden admin and
-decoupled from Tailwind, stores and APIs. Plain CSS on top of tokens, accessible by keyboard
-and screen reader, and SSR-ready (SvelteKit).
+**The Svelte 5 UI kit for AI and agent interfaces.** More than 160 components for the screens
+an agent works in (prompt input, chat thread, thinking, tool calls, tasks, approvals, sources,
+usage) and for the pages every app needs around them (data tables, filters, forms, dialogs,
+menus, charts, calendars). Plain CSS on `--ta-*` tokens, accessible by keyboard and screen
+reader, server-rendered by SvelteKit. MIT licensed.
+
+It was extracted from the Kitsuden admin and decoupled from Tailwind, stores and APIs, so it
+fits any Svelte 5 or SvelteKit app.
 
 **Docs:** every component live, with the code that makes it, its props and how it works with a
 keyboard and a screen reader: <https://tallao-ui.github.io/tallao/docs/>. They are read from the
 component sources, so they do not drift.
+
+## Why tallao
+
+- **Made for generative UI.** An agent run needs more than a chat bubble. `PromptInput`,
+  `ChatThread`, `Thinking`, `StreamingText`, `ToolCallCard`, `TaskList`, `Steps`,
+  `ApprovalCard`, `Terminal` and `EventFeed` cover each part of it. They sit next to the admin
+  pieces (`AppShell`, `DataTable`, `FilterBar`, `DiffView`, `SaveBar`) and the charts
+  (`BarChart`, `LineChart`, `SankeyChart`, `Heatmap`, `KpiCard`), so one kit builds the whole app.
+- **No Tailwind, no CSS-in-JS.** Two CSS files and `--ta-*` custom properties. You re-theme the
+  kit by setting variables. It also works inside a Shadow DOM through `ThemeScope`.
+- **Accessible by default.** Components follow the WAI-ARIA Authoring Practices: keyboard
+  patterns, focus management and live regions. The tests check them with axe, and under a coarse
+  pointer the touch targets are 44px.
+- **SSR first.** The tests render the components with `svelte/server`, and ids stay stable between
+  server and client. With `name`, a form control submits to a SvelteKit form action without
+  JavaScript.
+- **Ready for coding agents.** The `npx tallao` CLI answers in JSON. An MCP server
+  (`npx tallao mcp`) and `llms.txt` describe every component. `npx tallao init` writes the kit's
+  rules into `AGENTS.md`, `CLAUDE.md`, Cursor or Gemini files, so Claude Code, Cursor and other
+  agents build with the kit instead of guessing.
+- **Install it or copy it.** Install from npm, or copy a component's source into your app, as
+  with shadcn/ui (`npx tallao swizzle Button`).
+
+| Family | Components | Examples |
+|---|---|---|
+| Generative UI | 23 | PromptInput, ChatThread, Thinking, ToolCallCard, TaskList, ApprovalCard, Terminal |
+| Forms | 33 | Field, Combobox, DatePicker, DateRangePicker, TagInput, InputOTP, FileUpload, SchemaForm |
+| Charts and BI | 27 | BarChart, LineChart, DonutChart, SankeyChart, Heatmap, Sparkline, Gauge, KpiCard |
+| Navigation and layout | 21 | Tabs, DocumentTabs, Sidebar, TreeView, NavMenu, SplitPane, Carousel |
+| Effects and interaction | 23 | ParticleField, TiltCard, Confetti, DynamicIsland, HubDiagram |
+| Admin pages | 12 | AppShell, PageHeader, FilterBar, SavedViews, EmptyState, SaveBar, DiffView |
+| Actions and feedback | 11 | Button, Badge, Alert, Progress, Skeleton, Toaster, Avatar |
+| Data | 9 | Table, DataTable, MonthView, DragBoard, SortableList |
+| Overlays and menus | 8 | Dialog, Sheet, Popover, Tooltip, DropdownMenu, Command (⌘K) |
 
 ## Install and first use
 
