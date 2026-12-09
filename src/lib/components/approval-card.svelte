@@ -302,7 +302,7 @@
   .ta-approval-outcome--empty { display: none; }
   .ta-approval-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-left: auto; }
   .ta-approval :global(.ta-approval-keys) { margin-left: 0.125rem; opacity: 0.85; }
-  .ta-approval :global(.ta-approval-keys--on-fill .ta-kbd-key) { color: rgb(var(--ta-on-accent)); background: rgb(var(--ta-on-accent) / 0.16); border-color: rgb(var(--ta-on-accent) / 0.3); }
+  .ta-approval :global(.ta-approval-keys--on-fill .ta-kbd-key) { color: rgb(var(--ta-on-accent)); background: rgb(0 0 0 / 0.22); border-color: rgb(var(--ta-on-accent) / 0.3); } /* a light key on the fill was 4:1 */
   .ta-approval :global(.ta-approval-keys--on-fill .ta-kbd-sep) { color: rgb(var(--ta-on-accent) / 0.8); }
 
   /* A narrow card (a phone, a side panel): the buttons share the row, the hints go. */

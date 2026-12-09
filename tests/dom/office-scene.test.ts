@@ -64,10 +64,13 @@ describe("PixelSprite", () => {
   });
 
   it("stills ambient loops at calm and every loop at reduce", () => {
+    // Each rule names .ta-pixel--play: with .ta-pixel-sheet alone it lost to the rule that starts
+    // the loop and the sprite kept moving. jsdom computes no cascade; `pnpm ux pixel-sprite`
+    // checks it in a browser.
     const css = source("pixel-sprite");
-    expect(css).toMatch(/\[data-tallao-motion="calm"\]\) \.ta-pixel--ambient \.ta-pixel-sheet/);
-    expect(css).toMatch(/\[data-tallao-motion="reduce"\]\) \.ta-pixel-sheet/);
-    expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*{\s*\.ta-pixel-sheet\s*{\s*animation: none/);
+    expect(css).toMatch(/\[data-tallao-motion="calm"\]\) \.ta-pixel--ambient\.ta-pixel--play \.ta-pixel-sheet/);
+    expect(css).toMatch(/\[data-tallao-motion="reduce"\]\) \.ta-pixel--play \.ta-pixel-sheet/);
+    expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*{\s*\.ta-pixel--play \.ta-pixel-sheet\s*{\s*animation: none/);
   });
 });
 

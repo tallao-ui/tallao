@@ -311,7 +311,9 @@
     border: 0;
   }
 
+  /* Six 44px slots and the separator are wider than a 320px phone: on narrow screens a slot gives
+     up width (never under 24px), not its 48px height. */
   @media (pointer: coarse) {
-    .ta-otp-slot { width: 2.75rem; height: 3rem; font-size: 1.25rem; }
+    .ta-otp-slot { width: min(2.75rem, calc((100vw - 7.5rem) / 6)); min-width: 1.5rem; height: 3rem; font-size: 1.25rem; }
   }
 </style>

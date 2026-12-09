@@ -33,3 +33,18 @@ jobs:
       - run: pnpm --filter tallao-kit-check test
         env:
           CI: "1"
+      # tallao-ux: every demo measured in Chromium (axe with contrast, tokens, targets, overflow,
+      # focus, reduced motion, long text). Fails only when a component has more errors than
+      # ux/baseline.json accepts; the report is kept as an artifact.
+      - run: pnpm ux:self-test
+        env:
+          CI: "1"
+      - run: pnpm ux
+        env:
+          CI: "1"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tallao-ux-report
+          path: ux/out/
+          if-no-files-found: ignore

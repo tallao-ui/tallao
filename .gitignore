@@ -11,3 +11,7 @@ public-tallao-logo.png
 src/HyperFramesDemo.svelte
 docs/gen/
 site/docs/
+
+# tallao-ux: reports and shots of the last run (ux/baseline.json and ux/baseline-shots/ are kept)
+ux/out/
+ux-all.log

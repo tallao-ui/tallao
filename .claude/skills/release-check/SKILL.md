@@ -24,6 +24,10 @@ the user asks (and never tag or publish: a human releases).
 4. **Demo.** `pnpm build:demo`
 5. **Real app.** `pnpm kit:check` (needs Chromium:
    `pnpm --filter tallao-kit-check exec playwright install chromium`).
+5b. **Every demo in a browser.** `pnpm ux:self-test`, then `pnpm ux --build` in the background
+   (about 25 minutes): no component may have more errors than `ux/baseline.json` accepts.
+   Report the totals and any visual warning (a demo that looks different from its accepted
+   shot).
 6. **Exports and docs agree.** Every `export { default as X }` in `src/lib/components/index.ts`,
    `src/lib/map/index.ts` and `src/lib/code/index.ts` appears in the README component table (parts
    such as `CardHeader` or `MenuItem` may share their parent's row), and no row names a component

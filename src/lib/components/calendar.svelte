@@ -236,9 +236,10 @@
     border-color: var(--ta-accent-fill, color-mix(in srgb, rgb(var(--ta-accent)) 88%, black));
   }
 
-  /* On touch screens: 44 × 44px days and month arrows. */
+  /* On touch screens: 44 × 44px days and month arrows. Seven 44px days are wider than a 320px
+     phone, so on narrow screens a day gives up width (never under 24px, WCAG 2.5.8), not height. */
   @media (pointer: coarse) {
     .ta-calendar-month { min-width: 2.75rem; min-height: 2.75rem; }
-    .ta-calendar-day { min-width: 2.75rem; min-height: 2.75rem; }
+    .ta-calendar-day { width: min(2.75rem, calc((100vw - 6rem) / 7)); min-width: 1.5rem; min-height: 2.75rem; }
   }
 </style>

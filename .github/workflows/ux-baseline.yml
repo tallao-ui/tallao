@@ -1,0 +1,34 @@
+name: ux baseline
+
+# Run by hand (Actions → ux baseline → Run workflow) to measure every demo on the same Linux
+# Chromium that CI uses and keep the result as an artifact. The committed ux/baseline.json and
+# ux/baseline-shots/ were taken with Edge on Windows: download this artifact, replace them with
+# it, and commit, so CI compares like with like.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  accept:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter tallao-kit-check exec playwright install --with-deps chromium
+      - run: pnpm ux --build --accept
+        env:
+          CI: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tallao-ux-baseline
+          path: |
+            ux/baseline.json
+            ux/baseline-shots/
+            ux/out/report.md

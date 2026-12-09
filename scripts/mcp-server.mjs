@@ -3,7 +3,8 @@
 //   stdio (default): one JSON message per line; stdout carries only JSON-RPC, logs go to stderr.
 //   --http [port] [--host <address>]: Streamable HTTP at POST http://<host>:<port>/mcp, answered as
 //   application/json (no sessions, no server-sent events); 127.0.0.1:7341 by default.
-// The docs tools live in scripts/mcp-core.mjs; the tools made from CLI commands in scripts/cli.mjs.
+// The docs tools live in scripts/mcp-core.mjs; the tools made from CLI commands in scripts/cli.mjs;
+// `ux_check` (a browser run, the one async tool) in scripts/mcp-ux.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -11,17 +12,19 @@ import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 import { callCliTool, cliTools } from "./cli.mjs";
 import { callTool, loadData, tools as docsTools } from "./mcp-core.mjs";
+import { runUxCheck, uxTool } from "./mcp-ux.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VERSIONS = ["2024-11-05", "2025-03-26", "2025-06-18"];
 export const DEFAULT_PORT = 7341;
 const log = (...a) => console.error("[tallao-docs]", ...a);
 
-/** A JSON-RPC handler over the docs data: `handle(msg)` returns the reply, or null for a notification. */
+/** A JSON-RPC handler over the docs data: `handle(msg)` returns the reply, or null for a notification
+    (a promise of the reply for `ux_check`). */
 export function createHandler({ root = ROOT, cwd = process.cwd() } = {}) {
   const data = loadData(root);
   const version = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version;
-  const tools = [...docsTools, ...cliTools()];
+  const tools = [...docsTools, ...cliTools(), uxTool];
   const reply = (id, result) => ({ jsonrpc: "2.0", id, result });
   const fail = (id, code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
   return function handle(msg) {
@@ -45,6 +48,7 @@ export function createHandler({ root = ROOT, cwd = process.cwd() } = {}) {
         return reply(id, { tools });
       case "tools/call": {
         if (!params || typeof params.name !== "string") return fail(id, -32602, "Invalid params: name is required");
+        if (params.name === uxTool.name) return runUxCheck(params.arguments, { cwd, root }).then((r) => reply(id, r));
         const cli = callCliTool(params.name, params.arguments, { cwd, root, data });
         return reply(id, cli ?? callTool(params.name, params.arguments, data, root));
       }
@@ -62,9 +66,9 @@ function parse(line) {
   }
 }
 
-function safe(handle, msg) {
+async function safe(handle, msg) {
   try {
-    return handle(msg);
+    return await handle(msg);
   } catch (e) {
     log(e);
     return { jsonrpc: "2.0", id: msg?.id ?? null, error: { code: -32603, message: "Internal error" } };
@@ -77,7 +81,8 @@ function serveStdio(handle) {
   rl.on("line", (line) => {
     if (!line.trim()) return;
     const { msg, error } = parse(line);
-    send(error ?? safe(handle, msg));
+    if (error) send(error);
+    else void safe(handle, msg).then(send);
   });
   rl.on("close", () => process.exit(0));
 }
@@ -107,11 +112,11 @@ export function createHttpServer(handle) {
         req.destroy();
       } else body += chunk;
     });
-    req.on("end", () => {
+    req.on("end", async () => {
       if (res.writableEnded) return;
       const { msg, error } = parse(body);
       if (error) return json(400, error.error ? error : error);
-      const replies = (Array.isArray(msg) ? msg : [msg]).map((m) => safe(handle, m)).filter(Boolean);
+      const replies = (await Promise.all((Array.isArray(msg) ? msg : [msg]).map((m) => safe(handle, m)))).filter(Boolean);
       if (!replies.length) return json(202);
       json(200, Array.isArray(msg) ? replies : replies[0]);
     });

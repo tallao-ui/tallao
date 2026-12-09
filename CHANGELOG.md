@@ -1,5 +1,59 @@
 # Changelog
 
+## Unreleased
+
+- **`tallao ux`: the kit measured in a real browser** (`ux/inspect.mjs`, `ux/checks.js`). For each
+  component demo in the docs, or each page given with `--url` (`--serve <folder>` for a build),
+  in the installed Edge or Chrome through `playwright-core`:
+  - axe with colour contrast, in dark and light;
+  - colours, radii, fonts and durations that are not `--ta-*` values (skipped on pages that
+    define no tokens; `color-mix()` of tokens counts as the kit's);
+  - touch targets under 44px at 375px (an error when under 24px and crowded, WCAG 2.5.8);
+  - anything wider than a 320px screen outside a scroller, invisible elements included when they
+    make the page scroll sideways (a phone then zooms the whole page out);
+  - a visible focus ring on every Tab stop (when no outline or shadow shows, the element is
+    compared focused and blurred, pixel by pixel: SVG strokes, `::after` and range thumbs count);
+  - animations still running with reduced motion on (an error when they loop);
+  - text cut off with no ellipsis in Spanish with every text 40% longer;
+  - console errors, and a screenshot compared pixel by pixel with the last accepted one.
+
+  `ux/out/report.md` lists each issue with its measured number and where it is. `--accept` saves
+  the error counts in `ux/baseline.json` and the shots in `ux/baseline-shots/`; afterwards the run
+  exits with 1 only when a page gets worse. `pnpm ux:self-test` plants one problem per check and
+  fails if a check misses it. CI runs both. `playwright-core` and `axe-core` are optional peers,
+  needed only for `tallao ux`.
+- **Agents run it before they finish.** The `build-with-tallao` skill and the rules block that
+  `tallao init` writes (Cursor, Codex, Gemini) tell the agent to measure the pages it touched with
+  `tallao ux` and fix every error. The kit's own `new-component` and `fix-component` skills run
+  `pnpm ux <slug>` on the component's demo, and `release-check` runs the whole pass. The README
+  shows the GitHub Actions step for an app, and the manual `ux baseline` workflow takes the
+  baseline on the same Linux Chromium that CI uses.
+- **`ux_check` in the MCP server** (`scripts/mcp-ux.mjs`): an agent without a shell runs
+  `tallao ux` and gets the Markdown report, with a first line saying whether a page got worse
+  than `ux/baseline.json`. Pages on this machine only (localhost, 127.0.0.1, [::1], or site
+  paths with `serve`), folders inside the project, at most 10 URLs and 5 minutes, never
+  `--accept`. The server now awaits async tools on stdio and HTTP.
+- **What its first run found, fixed:**
+  - PixelSprite kept moving with reduced motion on (the system setting and
+    `data-tallao-motion="reduce"`): the rules that stop it were less specific than the one that
+    starts the loop.
+  - Badge `tone="solid"` with `accent` or `purple` kept the soft badge's light text on the dark
+    fill (2.5:1); it now uses `--ta-on-accent`, like the other solid badges.
+  - FlowNode's "running" status, 12px accent text, was 3.3:1 on the card; it uses
+    `--ta-accent-text` like Button.
+  - Calendar (7 days) and InputOTP (6 slots) were wider than a 320px phone on touch screens; there
+    a day or slot now gives up width (never under 24px), keeping its 44px or 48px height.
+  - CodeBlock, CodeDiff and the Carousel track scroll but could not be reached by keyboard: they
+    take focus (with a ring) so the arrow keys scroll them.
+  - GameMap's pins were buttons with no name for a screen reader: they take the marker's title;
+    Leaflet's credit link is underlined.
+  - ApprovalCard: the shortcut keys on the approve button were light keys on the fill (4:1);
+    they are darker keys now.
+  - Docs: the props table's styles were unscoped and reached every demo with a table (Calendar's
+    fourth column was 14rem wide, Table and MonthView got sticky headers and row lines). The
+    AppShell demo's search button no longer has a label that hides its visible text; the
+    CategoryNav and Beam demos and the demo stage fit a 320px screen.
+
 ## 0.8.5 — 2026-12-05
 
 - **The `tallao` command for coding agents** (ideas from Astryx's CLI, written from scratch):

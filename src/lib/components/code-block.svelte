@@ -93,7 +93,10 @@
       </button>
     </span>
   </figcaption>
+  <!-- A long line scrolls sideways: the block takes focus so a keyboard can scroll it too. -->
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <pre
+    tabindex="0"
     class="ta-code-body"
     class:ta-code-body--wrap={wrap}
     style:max-height={maxHeight}
@@ -163,6 +166,7 @@
     background: rgb(var(--ta-elevated));
   }
 
+  .ta-code-body:focus-visible { outline: 2px solid rgb(var(--ta-accent) / 0.6); outline-offset: -2px; }
   .ta-code-copy:focus-visible {
     outline: 2px solid rgb(var(--ta-accent) / 0.6);
     outline-offset: 2px;

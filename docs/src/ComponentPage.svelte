@@ -120,6 +120,7 @@
       {/if}
     </div>
     <div role="tabpanel" id="panel-code" aria-labelledby="tab-code" tabindex="-1" hidden={tab !== "code"}>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       <pre class="code" tabindex="0"><code>{@html highlight(codeShown)}</code></pre>
     </div>
   </section>
@@ -144,6 +145,7 @@
     <section id="usage" class="block">
       <h2>{t.usage}</h2>
       <div class="copy">
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre class="code" tabindex="0"><code>{@html highlight(c.example)}</code></pre>
         <button type="button" class="mini" onclick={() => copy("use", c.example)}>{label("use")}</button>
       </div>
@@ -159,6 +161,7 @@
         {#if d.purpose}<p class="muted">{d.purpose}</p>{/if}
       {/if}
       {#if d.props.length}
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <div class="tbl" role="region" tabindex="0" aria-label={`${d.name} · ${t.props}`}>
           <table>
             <thead>
@@ -198,6 +201,7 @@
             {#each b.items as item}<li>{#each inline(item) as piece}{#if piece.code}<code>{piece.text}</code>{:else}{piece.text}{/if}{/each}</li>{/each}
           </ul>
         {:else}
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
           <pre class="code" tabindex="0"><code>{@html highlight(b.text)}</code></pre>
         {/if}
       {/each}
