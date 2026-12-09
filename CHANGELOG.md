@@ -28,6 +28,11 @@
   `pnpm ux <slug>` on the component's demo, and `release-check` runs the whole pass. The README
   shows the GitHub Actions step for an app, and the manual `ux baseline` workflow takes the
   baseline on the same Linux Chromium that CI uses.
+- **`ux_check` in the MCP server** (`scripts/mcp-ux.mjs`): an agent without a shell runs
+  `tallao ux` and gets the Markdown report, with a first line saying whether a page got worse
+  than `ux/baseline.json`. Pages on this machine only (localhost, 127.0.0.1, [::1], or site
+  paths with `serve`), folders inside the project, at most 10 URLs and 5 minutes, never
+  `--accept`. The server now awaits async tools on stdio and HTTP.
 - **What its first run found, fixed:**
   - PixelSprite kept moving with reduced motion on (the system setting and
     `data-tallao-motion="reduce"`): the rules that stop it were less specific than the one that
