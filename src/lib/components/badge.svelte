@@ -131,6 +131,9 @@
   .ta-badge--solid.ta-badge--accent {
     background: var(--ta-accent-fill, color-mix(in srgb, rgb(var(--ta-accent)) 88%, black));
     border-color: var(--ta-accent-fill, color-mix(in srgb, rgb(var(--ta-accent)) 88%, black));
+    /* the text on the fill, not the soft badge's light accent (2.5:1 on the fill) */
+    color: rgb(var(--ta-on-accent));
+    font-weight: var(--ta-weight-strong, 600);
   }
   .ta-badge--solid:not(.ta-badge--default, .ta-badge--secondary, .ta-badge--purple, .ta-badge--accent) {
     background: rgb(var(--ta-badge-color));

@@ -156,13 +156,15 @@
     }
   }
 
-  /* "calm" stills the ambient loops; "reduce" and the system setting still all of them. */
-  :global([data-tallao-motion="calm"]) .ta-pixel--ambient .ta-pixel-sheet,
-  :global([data-tallao-motion="reduce"]) .ta-pixel-sheet {
+  /* "calm" stills the ambient loops; "reduce" and the system setting still all of them. Each rule
+     names .ta-pixel--play too: with .ta-pixel-sheet alone it was less specific than the rule
+     that starts the loop, and the sprite kept moving with reduced motion on. */
+  :global([data-tallao-motion="calm"]) .ta-pixel--ambient.ta-pixel--play .ta-pixel-sheet,
+  :global([data-tallao-motion="reduce"]) .ta-pixel--play .ta-pixel-sheet {
     animation: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .ta-pixel-sheet {
+    .ta-pixel--play .ta-pixel-sheet {
       animation: none;
     }
   }

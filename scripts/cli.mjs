@@ -159,6 +159,21 @@ export const COMMANDS = [
     data: "{ name, version, apiVersion, envelope, errors, commands }",
   },
   {
+    name: "ux",
+    summary: "Measure pages built on the kit in a real browser: axe with contrast, values that are not --ta-* tokens, 44px touch targets, overflow at 320px, a focus ring on every Tab stop, motion under reduced motion, text 40% longer, and screenshots against the last accepted ones. Writes ux/out/report.md; exit code 1 when a page has more errors than ux/baseline.json accepts. Needs playwright-core and axe-core installed, and Edge, Chrome or Playwright's Chromium.",
+    usage: "tallao ux --url <url> [--url <url>…] [--serve <folder>] [--scope <css>] [--dir <path>] [--accept] [--browser msedge|chrome|chromium]",
+    args: [],
+    options: [
+      { name: "url", value: "url", description: "A page to inspect (repeat it); a path when --serve is given." },
+      { name: "serve", value: "folder", description: "Serve this built folder on 127.0.0.1 and read --url paths from it." },
+      { name: "scope", value: "css", description: "Inspect only what matches this selector (default body)." },
+      { name: "dir", value: "path", description: "Where report, shots and baseline live (default ./ux)." },
+      { name: "accept", description: "Save this run as the baseline." },
+      { name: "browser", value: "name", description: "msedge, chrome or chromium (default: Edge on Windows, Chrome elsewhere, Chromium when CI is set)." },
+    ],
+    data: "ux/out/report.json: { totals: { e, w }, results: { name, url, focusStops, errors, warnings, issues }[] }",
+  },
+  {
     name: "mcp",
     summary: "Start the docs MCP server: on stdio, or over HTTP with --http.",
     usage: "tallao mcp [--http [port]] [--host <address>]",
@@ -179,7 +194,7 @@ Usage:
 ${lines.join("\n")}
   tallao --version | --help
 
-  --json      every command but mcp: one JSON object on stdout ({ apiVersion, type, ok, data, meta })
+  --json      every command but mcp and ux: one JSON object on stdout ({ apiVersion, type, ok, data, meta })
   --detail    brief | compact | full, on build, starter, component, search and tokens
 
 MCP client settings:
@@ -422,7 +437,9 @@ export function agentBlock(data, root = ROOT) {
     "  `style=` attributes with fixed values. The kit honours reduced motion: do not add your own `matchMedia`",
     "  check or raw `svelte/transition` functions.",
     "- The kit's own texts are English; `setLabels(es)` in the root component switches them to Spanish.",
-    "- Before you finish: `npx tallao doctor` (it fails on a name the kit does not export).",
+    "- Before you finish: `npx tallao doctor` (it fails on a name the kit does not export), then measure the pages",
+    "  you touched in a browser: `npx tallao ux --url <page>` (or `--serve build --url /<path>` after a build;",
+    "  needs `playwright-core` and `axe-core` as dev dependencies). Fix every error in `ux/out/report.md`.",
     "- Everything in one read: node_modules/tallao/llms.txt.",
     "",
     "Components by family:",
@@ -717,7 +734,8 @@ export function run(argv, io) {
         return ok("upgrade", { from, to: v, dryRun: Boolean(flags["dry-run"]), files, changes }, lines.join("\n"));
       }
       case "mcp":
-        throw new CliError("E_USAGE", "tallao mcp runs from bin/tallao.mjs.", 2);
+      case "ux":
+        throw new CliError("E_USAGE", `tallao ${cmd} runs from bin/tallao.mjs.`, 2);
       default:
         throw new CliError("E_USAGE", `Unknown command "${cmd}". Run tallao --help.`, 2);
     }

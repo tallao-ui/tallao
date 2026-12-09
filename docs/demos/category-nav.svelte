@@ -11,7 +11,7 @@
   let open = $state<string>("levels");
 </script>
 
-<div style="display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.5rem">
   <CategoryNav
     ariaLabel="Module groups"
     chipsBelow={640}

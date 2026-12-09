@@ -565,6 +565,32 @@ must keep. Claude Code reads it through [CLAUDE.md](CLAUDE.md).
   block is current; it exits with 1 when a check fails, for CI. `npx tallao swizzle Button` copies
   a component's source into `src/lib/tallao` to change it; `npx tallao theme eject` copies
   `tokens.css` to change its values.
+- **Measuring the app in a browser**: `npx tallao ux --url http://localhost:5173/ --url http://localhost:5173/settings`
+  (or `--serve build --url / --url /settings` for a built folder) opens each page in the installed
+  Edge or Chrome and measures it: axe with contrast, values that are not `--ta-*` tokens, 44px
+  touch targets, sideways overflow at 320px, a visible focus ring on every Tab stop, animations
+  left running under reduced motion, text cut off when it runs 40% longer, and a screenshot
+  compared with the last accepted one, in dark and light. It writes `ux/out/report.md`;
+  `--accept` saves the run as `ux/baseline.json`, and after that it exits with 1 only when a page
+  has more errors than accepted, for CI. `--scope main` measures part of the page. It needs
+  `playwright-core` and `axe-core` in the app (`pnpm add -D playwright-core axe-core`).
+  In GitHub Actions, after the app's build step (with `CI` set it uses Playwright's Chromium,
+  and the baseline is best taken there too, so CI compares like with like):
+
+  ```yaml
+  - run: npx playwright-core install --with-deps chromium
+  - run: npx tallao ux --serve build --url / --url /settings
+    env:
+      CI: "1"
+  - if: always()
+    uses: actions/upload-artifact@v4
+    with:
+      name: tallao-ux-report
+      path: ux/out/
+  ```
+
+  For a coding agent, the `build-with-tallao` skill that `npx tallao init` installs already says
+  to run it on the pages it touched before finishing.
 - **Made for agents**: every command takes `--json` and answers with one object,
   `{ apiVersion, type, ok, data, meta }`, or `{ apiVersion, type: "error", ok: false, error: { code, message }, meta }`
   with a stable `code` (`E_UNKNOWN_COMPONENT`, `E_EXISTS`, `E_USAGE`…); exit code 1 on an error,
@@ -595,10 +621,13 @@ pnpm check     # svelte-check
 pnpm package   # builds the package into dist/ and checks it with publint
 pnpm dev       # the demo
 pnpm docs:dev  # the docs (docs/): every component live; pnpm docs:check type-checks every demo
+pnpm ux        # tallao-ux: every demo measured in the browser (ux/out/report.md); pnpm ux button input for some
+pnpm ux:self-test  # each tallao-ux check must catch a problem planted for it
 ```
 
 CI (`.github/workflows/ci.yml`) runs `check`, `test`, `package` and `build:demo` (the demo's
-production build), then `kit-check/` (the same as `pnpm kit:check`), on every push to `main` and
+production build), then `kit-check/` (the same as `pnpm kit:check`) and `pnpm ux` (fails only when
+a component has more errors than `ux/baseline.json` accepts), on every push to `main` and
 every pull request. Setup, what each test enforces and how to add a
 component are in [CONTRIBUTING.md](CONTRIBUTING.md).
 

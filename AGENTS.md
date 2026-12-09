@@ -59,7 +59,8 @@ not your memory of other kits. Do not invent props, variants or snippets.
   compositions below into the app with package imports, and `npx tallao build "<idea>"` says
   which one and which components; `npx tallao component <Name>` prints a component's contract,
   `npx tallao search <words>` finds components, starters and tokens, `npx tallao doctor` checks
-  an app (exit code 1 on a failure); `npx tallao init` writes these rules into the app's own
+  an app (exit code 1 on a failure), `npx tallao ux --url <page>` measures its pages in a real
+  browser (axe with contrast, tokens, targets, overflow, focus, reduced motion, long text); `npx tallao init` writes these rules into the app's own
   agent files. `--json` on each; `npx tallao manifest --json` lists them all. In this repository the
   starters are generated from the demos: after changing `src/AgentDemo.svelte`,
   `src/AdminDemo.svelte` or `src/DashboardDemo.svelte`, run `pnpm starters`.
