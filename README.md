@@ -600,7 +600,9 @@ must keep. Claude Code reads it through [CLAUDE.md](CLAUDE.md).
   questions about the kit over stdio: `list_components`, `search_components`, `get_component`
   (import line, props, a working example, the accessibility contract), `get_setup`,
   `list_starters` and `get_starter`, plus one tool per read-only command (`suggest_composition`,
-  `search`, `list_tokens`, `check_project`, `cli_manifest`) that answers the command's JSON.
+  `search`, `list_tokens`, `check_project`, `cli_manifest`) that answers the command's JSON,
+  and `ux_check`, which runs `tallao ux` on pages of this machine (localhost, or paths of a
+  built folder with `serve`) and returns its report; it never accepts a baseline.
   `npx tallao mcp --http` serves the same over Streamable HTTP at `http://127.0.0.1:7341/mcp`
   (`--http <port>`, `--host <address>`; requests from another origin are refused).
   In a client's MCP settings:

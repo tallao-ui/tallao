@@ -91,7 +91,9 @@ an `aria-live` region of your own: `StreamingText` already speaks it sentence by
 - Check it at 390px wide and with the keyboard alone; run `npx tallao doctor` (it fails on a name
   the kit does not export), the app's type check and tests.
 - Measure the pages you touched in a browser: `npx tallao ux --url http://localhost:5173/<page>`
-  (dev server running), or `--serve build --url /<page>` after a build. It needs
+  (dev server running), or `--serve build --url /<page>` after a build. With the tallao MCP and
+  no shell, the tool `ux_check` does the same (`urls`, optional `serve`, `scope`) and returns
+  the report. It needs
   `playwright-core` and `axe-core` as dev dependencies. Read `ux/out/report.md` and fix every
   error: contrast, a target under 24px, sideways overflow at 320px, a Tab stop with no visible
   ring, motion left on under reduced motion, a console error. Warnings are judgement calls; say
