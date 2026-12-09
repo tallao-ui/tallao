@@ -29,7 +29,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 4rem;
+    gap: clamp(1.5rem, 8vw, 4rem);
     min-height: 15rem;
     padding: 1rem clamp(0.5rem, 3vw, 2.5rem);
   }

@@ -84,7 +84,7 @@
     <S.Map options={{ center, zoom }}>
       <S.TileLayer url={tileUrl} options={{ attribution: finalAttribution }} />
       {#each markers as m}
-        <S.Marker latLng={[m.lat, m.lng]} options={{ icon: icon }}>
+        <S.Marker latLng={[m.lat, m.lng]} options={{ icon: icon, title: m.title, alt: m.title }}>
           <S.Popup>
             <div class="ta-map-popup">
               <strong>{m.title}</strong>
@@ -101,6 +101,8 @@
 </div>
 
 <style>
+  /* Leaflet's credit link is told apart from its text by colour alone (2.55:1): underline it. */
+  :global(.leaflet-container .leaflet-control-attribution a) { text-decoration: underline; }
   /* Leaflet's stylesheets come from the package:
      import "leaflet/dist/leaflet.css" wherever you mount the map. */
 

@@ -35,6 +35,10 @@ description: >-
    ```
    Add `pnpm kit:check` for anything touching SSR, hydration, ids or form submission. Under load,
    rerun a failing file alone before concluding it is broken.
+   Then measure its demo in a browser: `pnpm ux <slug> --build` (the slug is its docs page,
+   `#/c/<slug>`). It must end with 0 errors; read `ux/out/report.md` for the warnings. A changed
+   look shows as a visual warning: if the change is intended, `pnpm ux <slug> --accept` updates
+   that component's baseline and shot, and the PR says so.
 
 Report what changed, the test that proves it, and anything you could not run. Commit, push the
 branch and open a PR only when asked (see "Commits and pull requests" in `AGENTS.md`).
