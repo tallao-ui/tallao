@@ -30,6 +30,7 @@ pnpm add tallao   # from npm; `pnpm add github:tallao-ui/tallao` builds main thr
 | `tallao` | every component, `toast()` / `toasts`, `setLabels`, `setDefaultLabels`, `useLabels`, `en`, `es`, `cn`, and the public types |
 | `tallao/map` | `GameMap` (optional peers `leaflet`, `sveaflet`) |
 | `tallao/code` | `CodeEditor` (optional peers `@codemirror/*`, `@lezer/highlight`) |
+| `tallao/editor` | `BlockEditor` and `parseHTML` (optional peers `prosemirror-*`; `parseHTML` runs in the browser), and `renderHTML`, `splitBlocks`, `plainText`, `safeHref`, `emptyDoc`, `HTML_KIND`, `UNKNOWN_KIND` and the document types, which need no peer and run on a server |
 | `tallao/motion` | transitions (`fade`, `rise`, `scaleIn`, `slide`, `collapse`, `blurSwap`, `stagger`, `crossfade`), attachments (`press`, `shimmer`, `drawCheck`, `rollNumber`, `tabIndicator`, `tilt`, `impact`) and `shake`, `viewTransition`, `depthTransition`, `themeTransition` (circle, ink, pour, fade), `confetti`, `pourFrames`, `playImpact`, `prefersReducedMotion`, and the motion level (`motionLevel`, `setMotionLevel`, `ambientMotion`, `motion`) |
 | `tallao/tokens.css` | every `--ta-*` variable; dark by default, `data-tallao-theme="light"` on `<html>` for light |
 | `tallao/base.css` | base styles, and the opt-in utility classes `ta-ambient` (a loop that stops below the "full" motion level), `ta-cut` / `ta-cut-sm` (cut corners with corner marks) `ta-lock` (brackets on hover and focus) and `ta-grain` / `ta-grain--animated` (film grain) |
@@ -87,7 +88,7 @@ All under `src/lib/components/` (kebab-case file, PascalCase export in `componen
 | Family | Components |
 | --- | --- |
 | Actions and feedback | Button, Badge, Spinner, Alert, Progress, Skeleton, Toaster + `toast()`, CopyButton, Stat, Icon, Avatar |
-| Forms | Input, Textarea, Select, Checkbox, Label, Field, SearchInput, NumberInput, Slider, Switch, Toggle, ToggleGroup, RadioGroup, Rating, InputOTP, Combobox, KeyValueEditor, TagInput, ColorPicker, EmojiPicker, TemplateTextarea, PasswordStrength, WheelPicker, TimeWheel, DateWheel, FileUpload, ImageCropper, Calendar, DatePicker, DateRangePicker, SchemaForm, CodeEditor (`tallao/code`) |
+| Forms | Input, Textarea, Select, Checkbox, Label, Field, SearchInput, NumberInput, Slider, Switch, Toggle, ToggleGroup, RadioGroup, Rating, InputOTP, Combobox, KeyValueEditor, TagInput, ColorPicker, EmojiPicker, TemplateTextarea, PasswordStrength, WheelPicker, TimeWheel, DateWheel, FileUpload, ImageCropper, Calendar, DatePicker, DateRangePicker, SchemaForm, CodeEditor (`tallao/code`), BlockEditor (`tallao/editor`) |
 | Overlays and menus | Dialog, Sheet, ConfirmDialog, Popover, Tooltip, DropdownMenu + MenuItem / MenuSeparator / MenuLabel, ContextMenu, Command |
 | Navigation and layout | Card (+ CardHeader / CardTitle / CardContent / CardFooter), Tabs, Accordion, Breadcrumb, Pagination, Sidebar, TreeView, NavMenu, MegaMenu, BottomNav, SplitPane, Carousel, CardStack, ThemeScope, ThemeToggle |
 | Admin pages | AppShell, StatusBar, PageHeader, FilterBar + FilterChip, SavedViews, EmptyState, SaveBar, DiffView, DescriptionList, Kbd |
@@ -178,7 +179,7 @@ build and Playwright tests on every push to `main` and every pull request.
 - **`llms.txt` is generated:** after adding a component or changing a prop or a header comment,
   run `pnpm llms`; `tests/ssr/llms.test.ts` fails while it is stale.
 - **Dependencies:** heavy libraries stay optional peers behind their own entry point (as
-  `tallao/map` and `tallao/code` do). The only runtime dependency is `@floating-ui/dom`.
+  `tallao/map`, `tallao/code` and `tallao/editor` do). The only runtime dependency is `@floating-ui/dom`.
 - **Language:** code, comments, docs, tests and default texts are in English; Spanish lives only
   in the `es` labels.
 - Never write a token or key into a file, and never commit `dist/`, `demo-dist/` or `.svelte-kit/`.
