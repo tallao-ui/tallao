@@ -19,6 +19,18 @@ export default defineConfig({
       "@codemirror/language",
       "@codemirror/lang-markdown",
       "@lezer/highlight",
+      // The same for ProseMirror, imported when the BlockEditor mounts (/editor).
+      "prosemirror-commands",
+      "prosemirror-dropcursor",
+      "prosemirror-gapcursor",
+      "prosemirror-history",
+      "prosemirror-inputrules",
+      "prosemirror-keymap",
+      "prosemirror-model",
+      "prosemirror-schema-list",
+      "prosemirror-state",
+      "prosemirror-transform",
+      "prosemirror-view",
     ],
   },
 });
