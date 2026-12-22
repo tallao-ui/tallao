@@ -118,6 +118,7 @@
   import AdminDemo from "./AdminDemo.svelte";
   import AgentDemo from "./AgentDemo.svelte";
   import DashboardDemo from "./DashboardDemo.svelte";
+  import EditorDemo from "./EditorDemo.svelte";
   import MotionDemo from "./MotionDemo.svelte";
   import { CodeEditor } from "$lib/code";
   import { GameMap } from "$lib/map";
@@ -1171,6 +1172,16 @@ export const timeout = 30;
       <SchemaForm schema={demoSchema} bind:value={schemaValue} onsubmit={(v) => toast.success("Saved", { description: JSON.stringify(v) })} />
       <CodeEditor bind:value={demoCode} language="markdown" />
     </div>
+  </section>
+
+  <section class="section" id="block-editor">
+    <h2>BlockEditor (tallao/editor)</h2>
+    <p class="section-note">
+      Type <code>/</code> for the insert menu, Markdown shortcuts (<code>## </code>, <code>- </code>, <code>&gt; </code>, <code>---</code>),
+      select text for the toolbar, hover a block for its handle, Alt+Shift+arrows to move a block. The bracket card is a
+      kind the page did not list: it is kept as it is.
+    </p>
+    <EditorDemo />
   </section>
 
   <!-- ——— 0.6 ——— -->

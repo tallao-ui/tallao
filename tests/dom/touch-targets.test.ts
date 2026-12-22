@@ -10,7 +10,7 @@ import path from "node:path";
 
 import { compile } from "svelte/compiler";
 
-const ROOTS = ["src/lib/components", "src/lib/map", "src/lib/code"];
+const ROOTS = ["src/lib/components", "src/lib/map", "src/lib/code", "src/lib/editor"];
 
 /** Components with native controls that are not touch targets of their own (name → reason). */
 const EXEMPT: Record<string, string> = {};

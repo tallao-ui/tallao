@@ -134,6 +134,7 @@ export function generate() {
     { entry: "tallao", list: exportsOf(path.join(COMPONENTS, "index.ts")) },
     { entry: "tallao/map", list: [{ name: "GameMap", file: path.join(ROOT, "src/lib/map/game-map.svelte") }] },
     { entry: "tallao/code", list: [{ name: "CodeEditor", file: path.join(ROOT, "src/lib/code/code-editor.svelte") }] },
+    { entry: "tallao/editor", list: [{ name: "BlockEditor", file: path.join(ROOT, "src/lib/editor/block-editor.svelte") }] },
   ];
   const out = [
     "# tallao",

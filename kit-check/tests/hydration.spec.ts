@@ -165,3 +165,14 @@ test.describe("SchemaForm as the form of a SvelteKit action", () => {
     });
   });
 });
+
+test("BlockEditor: the server HTML turns into the editor with the same text and the page's card", async ({ page }) => {
+  const problems = watch(page);
+  await open(page, "/editor");
+  const box = page.getByRole("textbox", { name: "Rich text editor" });
+  await expect(box).toContainText("Break damage goes up.");
+  await expect(box.locator("h2")).toHaveText("Patch 2.1");
+  await expect(page.getByTestId("card")).toHaveText("Meta");
+  await expect(page.locator(".ta-editor-static")).toHaveCount(0);
+  expect(problems).toEqual([]);
+});

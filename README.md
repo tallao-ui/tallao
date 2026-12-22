@@ -86,6 +86,10 @@ The map lives apart because it pulls in Leaflet: `import { GameMap } from "talla
 (install `leaflet` and `sveaflet`). So does the code editor, because of CodeMirror:
 `import { CodeEditor } from "tallao/code"` (install `@codemirror/state`, `view`,
 `commands`, `language`, `@lezer/highlight` and the `lang-*` package for each language).
+The block editor too, because of ProseMirror: `import { BlockEditor } from "tallao/editor"`
+(install `prosemirror-model`, `state`, `view`, `transform`, `keymap`, `commands`,
+`inputrules`, `history`, `schema-list`, `dropcursor` and `gapcursor`). Its `renderHTML`
+needs none of them, so a server can turn the stored document into HTML.
 
 You can also **copy** a component into your project, as with shadcn: copy
 `src/lib/components/<component>.svelte`, the components it imports, `src/lib/internal/`,
@@ -244,6 +248,7 @@ Requires Svelte 5.29 or later.
 | GameMap (`tallao/map`) | Leaflet with the kit's theme |
 | Stage | a fixed-size scene (`width` × `height` in its own units) scaled to the width it is given; `pixelated` snaps the scale to whole numbers; `zoomable` adds zoom buttons (`tools`: top or bottom corner), Ctrl/⌘ + wheel, drag and keys (+, −, 0, arrows) and never clicks what a drag started on; `overlay` at the page's size; `--ta-stage-scale` on the scene for labels that keep the page's size; a group named by `label` |
 | CodeEditor (`tallao/code`) | CodeMirror 6 with the kit's theme (Markdown, JSON, JS/TS); before it loads, and without JavaScript, it is a `<textarea>` submitted with the form |
+| BlockEditor (`tallao/editor`) | a writing canvas on ProseMirror with the value as JSON: Markdown shortcuts as you type, `/` opens an insert menu (a listbox the text controls), a formatting toolbar over a selection (Alt+F10), a block handle to insert and drag, Alt+Shift+arrows to move a block; the app's own cards (`cards` + the `card` snippet) live in the text as atoms; whatever it does not know (a block, an inline element, a mark) is kept and given back unchanged; `parseHTML()` opens HTML (tables, images and embeds kept as HTML cards, `<sup>`, `<mark>`… kept with their tag); `renderHTML()` gives the HTML on a server and before it loads; `name` submits the JSON with the form |
 
 ## Motion
 

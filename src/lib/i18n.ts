@@ -463,6 +463,36 @@ export interface Labels {
   reset: string;
   /** ImageCropper with no image. */
   noImage: string;
+  /** BlockEditor (tallao/editor): the editable area's name and the hint in an empty line. */
+  blockEditor: string;
+  editorPlaceholder: string;
+  /** BlockEditor's insert menu (opened with `/`): its name, its groups and the built-in blocks. */
+  editorInsertMenu: string;
+  editorGroupText: string;
+  editorGroupCards: string;
+  editorParagraph: string;
+  editorHeading: string;
+  editorSubheading: string;
+  editorBulletList: string;
+  editorOrderedList: string;
+  editorQuote: string;
+  editorCodeBlock: string;
+  editorDivider: string;
+  /** BlockEditor's formatting toolbar over a selection. */
+  editorFormatting: string;
+  editorBold: string;
+  editorItalic: string;
+  editorStrike: string;
+  editorInlineCode: string;
+  editorLink: string;
+  editorLinkPlaceholder: string;
+  editorRemoveLink: string;
+  /** BlockEditor's block handle: insert below, and drag to move (with the keyboard alternative). */
+  editorInsertBelow: string;
+  editorMoveBlock: string;
+  /** BlockEditor's cards: remove one, and a card whose kind the editor was not given. */
+  editorRemoveCard: string;
+  editorUnknownCard: string;
 }
 
 export const en: Labels = {
@@ -798,6 +828,31 @@ export const en: Labels = {
   zoomValue: "{n}%",
   reset: "Reset",
   noImage: "No image",
+  blockEditor: "Rich text editor",
+  editorPlaceholder: "Write, or press / to insert",
+  editorInsertMenu: "Insert",
+  editorGroupText: "Text",
+  editorGroupCards: "Cards",
+  editorParagraph: "Text",
+  editorHeading: "Heading",
+  editorSubheading: "Subheading",
+  editorBulletList: "Bulleted list",
+  editorOrderedList: "Numbered list",
+  editorQuote: "Quote",
+  editorCodeBlock: "Code",
+  editorDivider: "Divider",
+  editorFormatting: "Formatting",
+  editorBold: "Bold",
+  editorItalic: "Italic",
+  editorStrike: "Strikethrough",
+  editorInlineCode: "Inline code",
+  editorLink: "Link",
+  editorLinkPlaceholder: "Paste a link or search",
+  editorRemoveLink: "Remove link",
+  editorInsertBelow: "Insert below",
+  editorMoveBlock: "Drag to move, or Alt+Shift+arrows",
+  editorRemoveCard: "Remove",
+  editorUnknownCard: "This editor has no view for this card. It is kept as it is.",
 };
 
 export const es: Labels = {
@@ -1133,6 +1188,31 @@ export const es: Labels = {
   zoomValue: "{n} %",
   reset: "Restablecer",
   noImage: "Sin imagen",
+  blockEditor: "Editor de texto",
+  editorPlaceholder: "Escribe, o pulsa / para insertar",
+  editorInsertMenu: "Insertar",
+  editorGroupText: "Texto",
+  editorGroupCards: "Tarjetas",
+  editorParagraph: "Texto",
+  editorHeading: "Título",
+  editorSubheading: "Subtítulo",
+  editorBulletList: "Lista",
+  editorOrderedList: "Lista numerada",
+  editorQuote: "Cita",
+  editorCodeBlock: "Código",
+  editorDivider: "Separador",
+  editorFormatting: "Formato",
+  editorBold: "Negrita",
+  editorItalic: "Cursiva",
+  editorStrike: "Tachado",
+  editorInlineCode: "Código en línea",
+  editorLink: "Enlace",
+  editorLinkPlaceholder: "Pega un enlace o busca",
+  editorRemoveLink: "Quitar enlace",
+  editorInsertBelow: "Insertar debajo",
+  editorMoveBlock: "Arrastra para mover, o Alt+Mayús+flechas",
+  editorRemoveCard: "Quitar",
+  editorUnknownCard: "Este editor no tiene vista para esta tarjeta. Se conserva tal cual.",
 };
 
 const KEY = Symbol("tallao-labels");

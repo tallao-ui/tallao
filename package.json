@@ -65,6 +65,11 @@
       "svelte": "./dist/code/index.js",
       "default": "./dist/code/index.js"
     },
+    "./editor": {
+      "types": "./dist/editor/index.d.ts",
+      "svelte": "./dist/editor/index.js",
+      "default": "./dist/editor/index.js"
+    },
     "./motion": {
       "types": "./dist/motion/index.d.ts",
       "svelte": "./dist/motion/index.js",
@@ -133,6 +138,17 @@
     "leaflet": "^1.9.4",
     "sveaflet": "^0.1.5",
     "svelte": "^5.29.0",
+    "prosemirror-commands": "^1",
+    "prosemirror-dropcursor": "^1",
+    "prosemirror-gapcursor": "^1",
+    "prosemirror-history": "^1",
+    "prosemirror-inputrules": "^1",
+    "prosemirror-keymap": "^1",
+    "prosemirror-model": "^1",
+    "prosemirror-schema-list": "^1",
+    "prosemirror-state": "^1",
+    "prosemirror-transform": "^1",
+    "prosemirror-view": "^1",
     "axe-core": "^4.10.0",
     "playwright-core": ">=1.50.0"
   },
@@ -167,6 +183,39 @@
     "@lezer/highlight": {
       "optional": true
     },
+    "prosemirror-commands": {
+      "optional": true
+    },
+    "prosemirror-dropcursor": {
+      "optional": true
+    },
+    "prosemirror-gapcursor": {
+      "optional": true
+    },
+    "prosemirror-history": {
+      "optional": true
+    },
+    "prosemirror-inputrules": {
+      "optional": true
+    },
+    "prosemirror-keymap": {
+      "optional": true
+    },
+    "prosemirror-model": {
+      "optional": true
+    },
+    "prosemirror-schema-list": {
+      "optional": true
+    },
+    "prosemirror-state": {
+      "optional": true
+    },
+    "prosemirror-transform": {
+      "optional": true
+    },
+    "prosemirror-view": {
+      "optional": true
+    },
     "axe-core": {
       "optional": true
     },
@@ -195,6 +244,17 @@
     "happy-dom": "^18.0.1",
     "jsdom": "^26.1.0",
     "leaflet": "^1.9.4",
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-dropcursor": "^1.8.4",
+    "prosemirror-gapcursor": "^1.4.1",
+    "prosemirror-history": "^1.5.3",
+    "prosemirror-inputrules": "^1.7.0",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-schema-list": "^1.6.1",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-transform": "^1.13.0",
+    "prosemirror-view": "^1.44.4",
     "playwright-core": "1.58.2",
     "publint": "^0.3.25",
     "sveaflet": "^0.1.5",
