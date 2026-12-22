@@ -28,7 +28,7 @@
       <Breadcrumb ariaLabel="Trail" items={[{ label: "Content", href: "#" }, { label: "Posts" }]} />
     {/snippet}
     {#snippet command()}
-      <Button variant="secondary" size="sm" ariaLabel="Search or run a command">
+      <Button variant="secondary" size="sm">
         <Icon name="search" size={14} /> Search <Kbd keys={["Mod", "K"]} size="sm" />
       </Button>
     {/snippet}

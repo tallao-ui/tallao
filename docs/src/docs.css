@@ -110,7 +110,7 @@ main { min-width: 0; padding-block: clamp(1.5rem, 3vw, 2.5rem) 5rem; }
 .block { margin-top: clamp(2.25rem, 5vw, 3.5rem); }
 .block > h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; letter-spacing: -0.04em; margin-bottom: 0.9rem; padding-top: 1rem; border-top: 1px solid var(--hair); }
 .muted { color: var(--dim); margin-bottom: 0.9rem; font-size: 0.95rem; }
-.muted code, .prose code, td code, .lead code { font-size: 0.85em; padding: 0.1em 0.35em; background: rgb(var(--ta-text) / 0.07); border-radius: 4px; }
+.muted code, .prose code, .tbl td code, .lead code { font-size: 0.85em; padding: 0.1em 0.35em; background: rgb(var(--ta-text) / 0.07); border-radius: 4px; }
 #preview { margin-top: 2rem; }
 
 .tabs-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; border: 1px solid var(--hair); border-bottom: 0; background: var(--paper); padding: 0 0.5rem 0 0; }
@@ -122,7 +122,7 @@ main { min-width: 0; padding-block: clamp(1.5rem, 3vw, 2.5rem) 5rem; }
 .mini { padding: 0.3rem 0.65rem; font: 500 0.75rem var(--mono); background: rgb(var(--ta-surface) / 0.7); border: 1px solid var(--hair); border-radius: var(--ta-radius-sm); cursor: pointer; }
 .mini:hover { border-color: var(--tone); }
 
-.stage { display: flex; border: 1px solid var(--hair); min-height: 14rem; padding: clamp(1.25rem, 3vw, 2.5rem); background: radial-gradient(rgb(var(--ta-text) / 0.1) 1px, transparent 1.5px) 0 0 / 16px 16px, var(--paper); font-size: 0.875rem; line-height: 1.5; }
+.stage { display: flex; border: 1px solid var(--hair); min-height: 14rem; padding: clamp(0.75rem, 3vw, 2.5rem); background: radial-gradient(rgb(var(--ta-text) / 0.1) 1px, transparent 1.5px) 0 0 / 16px 16px, var(--paper); font-size: 0.875rem; line-height: 1.5; }
 .stage--center { flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.25rem; }
 .stage--stack { flex-direction: column; justify-content: center; align-items: stretch; gap: 1rem; }
 .stage--stack > * { width: 100%; max-width: 30rem; margin-inline: auto; }
@@ -149,15 +149,17 @@ main { min-width: 0; padding-block: clamp(1.5rem, 3vw, 2.5rem) 5rem; }
 /* Props table */
 .part-t { display: flex; align-items: baseline; gap: 0.7rem; margin: 2rem 0 0.3rem; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
 .tbl { overflow-x: auto; border: 1px solid var(--hair); margin-bottom: 1rem; }
-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-thead th { position: sticky; top: 0; padding: 0.55rem 0.85rem; text-align: left; font: 500 0.6875rem var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--dim); background: rgb(var(--ta-surface) / 0.85); border-bottom: 1px solid var(--hair); white-space: nowrap; }
-tbody th, tbody td { padding: 0.65rem 0.85rem; text-align: left; vertical-align: top; border-top: 1px solid var(--hair); font-weight: 400; }
-tbody tr:first-child th, tbody tr:first-child td { border-top: 0; }
-tbody th { white-space: nowrap; }
-tbody th code { font-weight: 600; color: var(--ink); }
-td code.type { color: var(--tone); background: none; padding: 0; white-space: normal; overflow-wrap: anywhere; font-size: 0.8125rem; }
-td:nth-child(3) { white-space: nowrap; }
-td:nth-child(4) { color: var(--dim); min-width: 14rem; }
+/* The props table only: unscoped, these rules reached every demo with a table (a 14rem fourth
+   column in Calendar, sticky headers and row lines in Table and MonthView). */
+.tbl table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.tbl thead th { position: sticky; top: 0; padding: 0.55rem 0.85rem; text-align: left; font: 500 0.6875rem var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--dim); background: rgb(var(--ta-surface) / 0.85); border-bottom: 1px solid var(--hair); white-space: nowrap; }
+.tbl tbody th, .tbl tbody td { padding: 0.65rem 0.85rem; text-align: left; vertical-align: top; border-top: 1px solid var(--hair); font-weight: 400; }
+.tbl tbody tr:first-child th, .tbl tbody tr:first-child td { border-top: 0; }
+.tbl tbody th { white-space: nowrap; }
+.tbl tbody th code { font-weight: 600; color: var(--ink); }
+.tbl td code.type { color: var(--tone); background: none; padding: 0; white-space: normal; overflow-wrap: anywhere; font-size: 0.8125rem; }
+.tbl td:nth-child(3) { white-space: nowrap; }
+.tbl td:nth-child(4) { color: var(--dim); min-width: 14rem; }
 .dash { color: var(--dim); }
 .tag { margin-left: 0.4rem; padding: 0 0.35rem; font: 500 0.625rem/1.6 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); border: 1px solid var(--hair); border-radius: 999px; }
 .tag--req { color: var(--tone2); border-color: var(--tone2); }
