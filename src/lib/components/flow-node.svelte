@@ -303,7 +303,7 @@
     gap: 0.25rem;
     font-size: var(--ta-text-xs, 0.75rem);
     font-weight: var(--ta-weight-strong, 600);
-    color: rgb(var(--ta-accent));
+    color: rgb(var(--ta-accent-text, var(--ta-accent))); /* small text: the accent as text, like Button */
   }
 
   .ta-flow-node-glyph {

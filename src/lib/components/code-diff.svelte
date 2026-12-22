@@ -381,7 +381,9 @@
   {#if added + removed === 0}
     <p class="ta-cd-empty">{emptyText ?? L.noDifferences}</p>
   {:else}
-    <div class="ta-cd-body" style:max-height={maxHeight}>
+    <!-- It scrolls (maxHeight, long lines): focusable so a keyboard can scroll it too. -->
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <div class="ta-cd-body" tabindex="0" style:max-height={maxHeight}>
       {#if split}
         <div class="ta-cd-heads" aria-hidden="true">
           <span>{beforeLabel ?? L.diffBefore}</span>
@@ -605,6 +607,7 @@
     color: rgb(var(--ta-text));
     background: rgb(var(--ta-elevated));
   }
+  .ta-cd-body:focus-visible { outline: 2px solid rgb(var(--ta-accent) / 0.6); outline-offset: -2px; }
   .ta-cd-fold-btn:focus-visible {
     outline: 2px solid rgb(var(--ta-accent) / 0.7);
     outline-offset: -2px;
