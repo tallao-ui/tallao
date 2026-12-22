@@ -2,6 +2,52 @@
 
 ## Unreleased
 
+- **`tallao/editor`: `BlockEditor`**, a writing canvas for articles on ProseMirror (optional
+  peers `prosemirror-model`, `-state`, `-view`, `-transform`, `-keymap`, `-commands`,
+  `-inputrules`, `-history`, `-schema-list`, `-dropcursor`, `-gapcursor`). The value is JSON
+  (`EditorDoc`, bindable): paragraphs, headings (2–3), lists, quotes, code, dividers; bold,
+  italic, strikethrough, inline code and links.
+  - Markdown shortcuts as you type (`## `, `- `, `1. `, `> `, ``` ``` ```, `---`, `**…**`, `*…*`,
+    `~~…~~`, `` `…` ``).
+  - `/` opens an insert menu at the cursor: a listbox the text controls with
+    `aria-activedescendant` (arrows, Home, End, Enter or Tab, Escape), accent-insensitive search
+    on label, kind and `keywords`. `blocks` picks which built-in blocks it offers.
+  - A formatting toolbar over a selection (APG toolbar: Alt+F10, arrows, Escape). Mod+K with text
+    selected asks for a link (`linkSearch` suggests pages); with nothing selected the key is left
+    to the page. Links are limited to web, mail, phone and relative addresses.
+  - A block handle in the margin (+ to insert below, a grip to drag); Alt+Shift+Up/Down moves the
+    block with the keyboard. Tab indents only in lists.
+  - **Cards**: `cards` lists the kinds the menu offers and the `card` snippet draws each one with
+    `{ kind, data, id, selected, editable, update, remove }`. A kind with `menu: false` is drawn
+    but not offered (a card only code inserts). Cards see the page's contexts (`getContext`),
+    though ProseMirror mounts them outside the component tree.
+  - **Nothing it does not know is lost**: a card of a kind not listed, a block, an inline element
+    (shown as its text, locked) or a mark (shown with a dotted underline) from a format the
+    editor does not know is kept at any depth and comes back out unchanged, marks in their
+    original order. A list or quote the schema cannot hold as it is is kept whole, not fixed up.
+  - Server and no-JavaScript: the value renders as HTML until the editor loads; `name` submits
+    it as JSON in a form. `focus()`, `insertCard(kind, data)` and `reveal(index)` are exported;
+    `reveal` selects a top-level block, scrolls to it and returns a card's id.
+  - `parseHTML(html)` (browser; loads ProseMirror on first use) opens an article saved as HTML.
+    Elements it cannot edit (table, figure, image, video, iframe, details, div…) become `HTML_KIND`
+    cards holding their markup; inline `<mark>`, `<sup>`, `<sub>`, `<abbr>`, `<u>`, `<small>`,
+    `<kbd>`, `<samp>`, `<q>`, `<cite>`, `<ins>`, `<dfn>`, `<time>` and `<span class>` are kept as
+    `html` marks with their tag (`id`, `class`, `title`, `lang`, `dir`, `datetime` only). Unsafe
+    links lose the link, not the text. Attributes of the blocks it edits (a `class` on a `<p>`,
+    an `id` on an `<h2>`) are not kept. Markdown: run it through your Markdown renderer first.
+  - Needing no peer: `renderHTML(doc, { card })` (writes `html` marks back; prints an
+    `HTML_KIND` card's markup only through the `card` option, since it is not sanitized here),
+    `splitBlocks` (`HTML_KIND` cards stay in their text run), `plainText`, `safeHref`,
+    `escapeHTML`, `emptyDoc`, `HTML_KIND`, `UNKNOWN_KIND` and the types.
+  - New labels (`en` and `es`): `blockEditor`, `editorPlaceholder`, `editorInsertMenu`,
+    `editorGroupText`, `editorGroupCards`, `editorParagraph`, `editorHeading`,
+    `editorSubheading`, `editorBulletList`, `editorOrderedList`, `editorQuote`,
+    `editorCodeBlock`, `editorDivider`, `editorFormatting`, `editorBold`, `editorItalic`,
+    `editorStrike`, `editorInlineCode`, `editorLink`, `editorLinkPlaceholder`,
+    `editorRemoveLink`, `editorInsertBelow`, `editorMoveBlock`, `editorRemoveCard`,
+    `editorUnknownCard`. An app with its own full `Labels` object (a third language) needs them.
+- **Command**: the Ctrl/⌘+K hotkey leaves a key another field already handled
+  (`defaultPrevented`), so an editor can use Mod+K for links on the same page.
 - **`tallao ux`: the kit measured in a real browser** (`ux/inspect.mjs`, `ux/checks.js`). For each
   component demo in the docs, or each page given with `--url` (`--serve <folder>` for a build),
   in the installed Edge or Chrome through `playwright-core`:
