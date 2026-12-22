@@ -381,6 +381,30 @@
     view?.focus();
   }
 
+  /**
+   * Shows the top-level block at `index` (as in `value.content`): scrolls it to the middle of the
+   * view, puts the cursor at its start (a card is selected whole) and focuses the editor. For a page
+   * that knows which block the reader pointed at, as a preview of the site does. Returns the card's
+   * id for a card, `null` for any other block, `undefined` when there is no block at `index`.
+   */
+  export function reveal(index: number): string | null | undefined {
+    if (!view || !pm || !Number.isInteger(index) || index < 0 || index >= view.state.doc.childCount) return undefined;
+    const { doc } = view.state;
+    let at = 0;
+    for (let i = 0; i < index; i++) at += doc.child(i).nodeSize;
+    const node = doc.child(index);
+    const isCard = node.type.name === "card";
+    const selection = isCard ? pm.NodeSelection.create(doc, at) : pm.TextSelection.near(doc.resolve(at + 1));
+    view.dispatch(view.state.tr.setSelection(selection).scrollIntoView());
+    view.focus();
+    const dom = view.nodeDOM(at);
+    if (dom instanceof HTMLElement) {
+      const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      dom.scrollIntoView?.({ block: "center", behavior: still ? "auto" : "smooth" });
+    }
+    return isCard ? ((node.attrs.id as string | null) ?? null) : null;
+  }
+
   /** Inserts a card at the cursor (replacing an empty line), as the insert menu does. */
   export function insertCard(kind: string, data: unknown = null) {
     if (!view || !pm) return;
