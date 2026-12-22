@@ -183,6 +183,29 @@ describe("BlockEditor", () => {
     expect(screen.getByTestId("card-clip")).toBeTruthy();
   });
 
+  it("reveal() selects a card whole and gives back its id", async () => {
+    const { container } = render(Editor, { value: structuredClone(article), revealAt: 1 });
+    const pm = await ready(container);
+    await userEvent.click(screen.getByRole("button", { name: "Reveal" }));
+    expect(screen.getByTestId("revealed").textContent).toBe("c1");
+    expect(container.querySelector(".ta-editor-card--selected")).toBeTruthy();
+    expect(document.activeElement).toBe(pm);
+  });
+
+  it("reveal() puts the cursor at the start of a text block, and says when there is none", async () => {
+    const first = render(Editor, { value: structuredClone(article), revealAt: 3 });
+    await ready(first.container);
+    await userEvent.click(within(first.container).getByRole("button", { name: "Reveal" }));
+    expect(within(first.container).getByTestId("revealed").textContent).toBe("null");
+    expect(getSelection()!.focusNode?.textContent).toBe("Last");
+    first.unmount();
+
+    const none = render(Editor, { value: structuredClone(article), revealAt: 9 });
+    await ready(none.container);
+    await userEvent.click(within(none.container).getByRole("button", { name: "Reveal" }));
+    expect(within(none.container).getByTestId("revealed").textContent).toBe("undefined");
+  });
+
   it("is not editable when read-only, and the cards know it", async () => {
     const { container } = render(Editor, { value: structuredClone(article), readonly: true });
     const pm = await ready(container);

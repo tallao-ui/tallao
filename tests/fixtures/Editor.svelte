@@ -9,7 +9,8 @@
     value = $bindable<EditorDoc>({ type: "doc", content: [{ type: "paragraph" }] }),
     readonly = false,
     linkSearch,
-  }: { value?: EditorDoc; readonly?: boolean; linkSearch?: (q: string) => LinkSuggestion[] } = $props();
+    revealAt = 0,
+  }: { value?: EditorDoc; readonly?: boolean; linkSearch?: (q: string) => LinkSuggestion[]; revealAt?: number } = $props();
 
   const cards: CardKind[] = [
     { kind: "tier-list", label: "Tier list", description: "A ranked list", keywords: ["ranking"] },
@@ -18,6 +19,7 @@
   ];
   setContext("app", "the page's context");
   let editor: ReturnType<typeof BlockEditor> | undefined = $state();
+  let revealed = $state("");
 </script>
 
 <BlockEditor bind:this={editor} bind:value {cards} {readonly} {linkSearch} name="body">
@@ -30,4 +32,6 @@
   {/snippet}
 </BlockEditor>
 <button type="button" onclick={() => editor?.insertCard("clip", { id: "x" })}>Add clip</button>
+<button type="button" onclick={() => (revealed = String(editor?.reveal(revealAt)))}>Reveal</button>
+<output data-testid="revealed">{revealed}</output>
 <output data-testid="json">{JSON.stringify(value)}</output>
