@@ -228,7 +228,9 @@
       disabled={atEnd || total < 2}
       onclick={() => move(1)}
     ><Icon name="chevron-right" size={18} /></button>
-    <div bind:this={track} id={`${id}-track`} class="ta-carousel-track" onscroll={measure}>
+    <!-- Focusable so the arrow keys scroll it too, not only the buttons (axe: scrollable-region-focusable). -->
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <div bind:this={track} id={`${id}-track`} class="ta-carousel-track" tabindex="0" onscroll={measure}>
       {#each items as item, i (key ? key(item, i) : i)}
         <div
           class={cn("ta-carousel-slide", slideClass)}
@@ -292,6 +294,7 @@
   .ta-carousel-next { right: var(--ta-carousel-nav-offset, 0.5rem); }
   .ta-carousel-rotation { top: 1rem; right: var(--ta-carousel-nav-offset, 0.5rem); width: 1.75rem; height: 1.75rem; transform: none; }
   .ta-carousel-button:hover:not(:disabled) { background: rgb(var(--ta-elevated)); border-color: rgb(var(--ta-muted)); }
+  .ta-carousel-track:focus-visible { outline: 2px solid rgb(var(--ta-accent) / 0.6); outline-offset: 2px; }
   .ta-carousel-button:focus-visible { outline: 2px solid rgb(var(--ta-accent) / 0.6); outline-offset: 2px; }
   .ta-carousel-button:disabled { opacity: 0.35; cursor: not-allowed; }
 

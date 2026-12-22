@@ -47,6 +47,10 @@ already covers the need, extend it instead (use `fix-component`).
    ```
    Add `pnpm kit:check` if it submits in forms or renders on the server in a special way. Fix every
    failure; never add the component to the touch-target `EXEMPT` list without a real reason.
+   Then measure its demo in a browser: `pnpm ux <slug> --build` (the slug is its docs page,
+   `#/c/<slug>`). It must end with 0 errors; read `ux/out/report.md` for the warnings. A changed
+   look shows as a visual warning: if the change is intended, `pnpm ux <slug> --accept` updates
+   that component's baseline and shot, and the PR says so.
 
 Never write a token or key into a file. Commit, push the branch and open a PR only when the user asks (see "Commits and pull requests" in
 `AGENTS.md`).

@@ -89,8 +89,11 @@
     "dist",
     "!dist/**/*.test.*",
     "bin",
+    "ux/checks.js",
+    "ux/inspect.mjs",
     "scripts/mcp-server.mjs",
     "scripts/mcp-core.mjs",
+    "scripts/mcp-ux.mjs",
     "scripts/cli.mjs",
     "scripts/project.mjs",
     "starters",
@@ -119,7 +122,9 @@
     "docs:data": "node scripts/docs-data.mjs",
     "docs:dev": "node scripts/docs-data.mjs && vite --config vite.docs.config.js",
     "docs:build": "node scripts/docs-data.mjs && vite build --config vite.docs.config.js",
-    "docs:check": "node scripts/docs-data.mjs && svelte-check --tsconfig ./docs/tsconfig.json"
+    "docs:check": "node scripts/docs-data.mjs && svelte-check --tsconfig ./docs/tsconfig.json",
+    "ux": "node ux/inspect.mjs",
+    "ux:self-test": "node ux/self-test.mjs"
   },
   "peerDependencies": {
     "@codemirror/commands": "^6",
@@ -143,7 +148,9 @@
     "prosemirror-schema-list": "^1",
     "prosemirror-state": "^1",
     "prosemirror-transform": "^1",
-    "prosemirror-view": "^1"
+    "prosemirror-view": "^1",
+    "axe-core": "^4.10.0",
+    "playwright-core": ">=1.50.0"
   },
   "peerDependenciesMeta": {
     "leaflet": {
@@ -208,6 +215,12 @@
     },
     "prosemirror-view": {
       "optional": true
+    },
+    "axe-core": {
+      "optional": true
+    },
+    "playwright-core": {
+      "optional": true
     }
   },
   "dependencies": {
@@ -242,6 +255,7 @@
     "prosemirror-state": "^1.4.4",
     "prosemirror-transform": "^1.13.0",
     "prosemirror-view": "^1.44.4",
+    "playwright-core": "1.58.2",
     "publint": "^0.3.25",
     "sveaflet": "^0.1.5",
     "svelte": "^5.57.0",
