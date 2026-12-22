@@ -198,6 +198,6 @@
   /* On touch screens: 16px so iOS does not zoom the page on focus, and 44px tall for a finger. */
   @media (pointer: coarse) {
     .ta-number-field { font-size: 1rem; min-height: 2.75rem; }
-    .ta-number-step { width: 2.75rem; }
+    .ta-number-step, .ta-number--sm .ta-number-step { width: 2.75rem; }
   }
 </style>
