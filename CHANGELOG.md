@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- **Storefront components**, for a shop's listing, product page and cart:
+  - `Price` (`value`, `currency`, `locale`, `compareAt`, `from`, `size`): Intl formatting, and a
+    struck price that says what it means to a screen reader.
+  - `ProductCard` (`href`, `title`, `image`, `detail`, `price`, `compareAt`, `from`, `badge`,
+    `soldOut`, `colors`, `level`, `fit`, `actions`): the whole card is one link named by the
+    product; plain HTML, no hydration needed.
+  - `SwatchPicker` (`options`, `value`, `legend`, `size`, `name`, `onchange`): native radios as
+    colour or texture samples; a sold out option stays selectable.
+  - `MediaGallery` (`images`, `label`, `index`, `rail`, `fit`, `thumbLabel`, `empty`, `onchange`):
+    a large photo and its thumbnails as APG tabs.
+  - `CartLine` (`title`, `detail`, `quantity`, `max`, `price`, `note`, `onquantity`, `onremove`):
+    one product in a cart, with controls named after it.
+  - New label keys: `priceFrom`, `priceBefore`, `priceEach`, `soldOut`, `quantityOf`. CartLine
+    reuses `removeItem`.
+- **`NumberInput`**: the small stepper's buttons are 44px wide on touch screens too (they stayed at 28px).
 - **`tallao ux`: the kit measured in a real browser** (`ux/inspect.mjs`, `ux/checks.js`). For each
   component demo in the docs, or each page given with `--url` (`--serve <folder>` for a build),
   in the installed Edge or Chrome through `playwright-core`:

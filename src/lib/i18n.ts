@@ -68,6 +68,16 @@ export interface Labels {
   clear: string;
   decrement: string;
   increment: string;
+  /** Price: before the lowest of several prices ("From $20"). */
+  priceFrom: string;
+  /** Price: what a struck-through amount means, for a screen reader. */
+  priceBefore: string;
+  /** CartLine: after a unit price ("$20 each"). */
+  priceEach: string;
+  /** SwatchPicker and ProductCard: no stock left. */
+  soldOut: string;
+  /** CartLine: name of the quantity field; {item} is the product. */
+  quantityOf: string;
   /** "{n} of {total}" (stars). */
   ratingOf: string;
   /** Name of the carousel when none is given. */
@@ -265,7 +275,7 @@ export interface Labels {
   riskLow: string;
   riskMedium: string;
   riskHigh: string;
-  /** Accessible name of what the model was given, and the button that removes one item: "{item}" is replaced (ContextCards). */
+  /** Accessible name of what the model was given, and the button that removes one item: "{item}" is replaced (ContextCards, CartLine). */
   context: string;
   removeItem: string;
   /** How sure a suggestion is (RecommendationCard). */
@@ -520,6 +530,11 @@ export const en: Labels = {
   clear: "Clear",
   decrement: "Decrease",
   increment: "Increase",
+  priceFrom: "From",
+  priceBefore: "Before",
+  priceEach: "each",
+  soldOut: "Sold out",
+  quantityOf: "Quantity of {item}",
   ratingOf: "{n} of {total}",
   carousel: "Carousel",
   carouselRole: "carousel",
@@ -855,6 +870,11 @@ export const es: Labels = {
   clear: "Borrar",
   decrement: "Restar",
   increment: "Sumar",
+  priceFrom: "Desde",
+  priceBefore: "Antes",
+  priceEach: "c/u",
+  soldOut: "Agotado",
+  quantityOf: "Cantidad de {item}",
   ratingOf: "{n} de {total}",
   carousel: "Carrusel",
   carouselRole: "carrusel",
