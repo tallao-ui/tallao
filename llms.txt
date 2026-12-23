@@ -3929,3 +3929,28 @@ Props:
 - `maxHeight?: string`
 - `class?: string`
 - `onchange?: (value: string) => void`
+
+## Components (`tallao/editor`)
+
+### BlockEditor
+
+A writing canvas for articles, on ProseMirror.
+
+```svelte
+<BlockEditor bind:value cards={[{ kind: "tier-list", label: "Tier list" }]}>
+  {#snippet card(c)}<TierListCard {...c} />{/snippet}
+</BlockEditor>
+```
+
+Props:
+- `value?: EditorDoc` — The document (bindable).
+- `name?: string` — Submits the value as JSON in a <form> through a hidden input.
+- `readonly?: boolean`
+- `placeholder?: string` — The hint in an empty line.
+- `ariaLabel?: string` — The editable area's accessible name.
+- `cards?: CardKind[]` — The cards the insert menu offers. A card in the value whose kind is not here is kept, with a notice.
+- `card?: Snippet<[CardSnippetProps]>` — Draws a card's body: it gets the card's kind, data and id, and `update` / `remove`.
+- `blocks?: BuiltIn[]` — Which built-in blocks the insert menu offers (all by default). Markdown shortcuts still work.
+- `linkSearch?: (query: string) => Promise<LinkSuggestion[]> | LinkSuggestion[]` — Suggests pages while a link is typed (articles, wiki pages…).
+- `class?: string`
+- `onchange?: (value: EditorDoc) => void`

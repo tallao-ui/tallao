@@ -14,7 +14,7 @@ const alias = { $lib: path.resolve("./src/lib") };
 const ssrAlias = [
   { find: /^\$lib/, replacement: path.resolve("./src/lib") },
   { find: /^tallao$/, replacement: path.resolve("./src/lib/index.ts") },
-  { find: /^tallao\/(motion|code|map|sound)$/, replacement: path.resolve("./src/lib") + "/$1/index.ts" },
+  { find: /^tallao\/(motion|code|map|sound|editor)$/, replacement: path.resolve("./src/lib") + "/$1/index.ts" },
 ];
 
 export default defineConfig({

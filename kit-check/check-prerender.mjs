@@ -25,6 +25,10 @@ must(/id="ta-tabs-[^"]+-a"/.test(home), "Tabs has no ids in the server HTML");
 must(home.includes('aria-label="Dismiss"'), "the home page should be in English");
 must(!home.includes("Descartar"), "the Spanish texts of /other leaked into the home page");
 must(other.includes('aria-label="Descartar"'), "/other did not come out in Spanish");
+const editor = html("editor.html");
+must(editor.includes("ta-editor-static") && editor.includes("<h2>Patch 2.1</h2>"), "BlockEditor did not render its value as HTML on the server");
+must(/<input type="hidden" name="body"/.test(editor), "BlockEditor has no hidden input in the server HTML");
+must(!editor.includes("ProseMirror"), "ProseMirror ran on the server");
 must(!home.includes("toast-from-the-server") && !other.includes("toast-from-the-server"), "a server toast() ended up in the HTML");
 
 if (failures.length) {
