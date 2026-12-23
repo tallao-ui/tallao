@@ -710,5 +710,6 @@ export function parseHTMLValue(html: string): EditorDoc {
   return valueFromDoc(doc);
 }
 
+export { markdownSlice, replaceSelectedText, selectedText } from "./selection";
 export { EditorState, Fragment, NodeSelection, Selection, TextSelection, toggleMark };
 export type { EditorView, NodeType, PMNode, Transaction };

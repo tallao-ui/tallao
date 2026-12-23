@@ -2,7 +2,7 @@
 <script lang="ts">
   import { setContext } from "svelte";
 
-  import { BlockEditor, type CardKind, type EditorDoc, type LinkSuggestion } from "$lib/editor";
+  import { BlockEditor, type CardKind, type EditorDoc, type LinkSuggestion, type SelectionTool } from "$lib/editor";
   import CardContext from "./CardContext.svelte";
 
   let {
@@ -10,7 +10,8 @@
     readonly = false,
     linkSearch,
     revealAt = 0,
-  }: { value?: EditorDoc; readonly?: boolean; linkSearch?: (q: string) => LinkSuggestion[]; revealAt?: number } = $props();
+    tools = false,
+  }: { value?: EditorDoc; readonly?: boolean; linkSearch?: (q: string) => LinkSuggestion[]; revealAt?: number; tools?: boolean } = $props();
 
   const cards: CardKind[] = [
     { kind: "tier-list", label: "Tier list", description: "A ranked list", keywords: ["ranking"] },
@@ -20,9 +21,21 @@
   setContext("app", "the page's context");
   let editor: ReturnType<typeof BlockEditor> | undefined = $state();
   let revealed = $state("");
+  let read = $state("");
+  // An app's tool: shows what it read, and adds «!» to it.
+  const selectionTools: SelectionTool[] = [
+    {
+      key: "shout",
+      label: "Shout",
+      run: (s) => {
+        read = s.markdown;
+        editor?.replaceSelection(s, `${s.markdown}!`);
+      },
+    },
+  ];
 </script>
 
-<BlockEditor bind:this={editor} bind:value {cards} {readonly} {linkSearch} name="body">
+<BlockEditor bind:this={editor} bind:value {cards} {readonly} {linkSearch} selectionTools={tools ? selectionTools : []} name="body">
   {#snippet card(c)}
     <div data-testid="card-{c.kind}">
       {#if c.data}<span>Picked {(c.data as { id: string }).id}</span>{/if}
@@ -34,4 +47,5 @@
 <button type="button" onclick={() => editor?.insertCard("clip", { id: "x" })}>Add clip</button>
 <button type="button" onclick={() => (revealed = String(editor?.reveal(revealAt)))}>Reveal</button>
 <output data-testid="revealed">{revealed}</output>
+<output data-testid="read">{read}</output>
 <output data-testid="json">{JSON.stringify(value)}</output>

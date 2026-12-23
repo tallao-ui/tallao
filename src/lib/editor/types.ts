@@ -75,6 +75,31 @@ export interface LinkSuggestion {
   description?: string;
 }
 
+/**
+ * What is selected in a BlockEditor (`selection()`), for an app that rewrites it: as plain text
+ * and as Markdown (`**bold**`, `*italic*`, `~~strike~~`, `` `code` ``, `[text](href)`, a blank
+ * line between paragraphs). Hand it back to `replaceSelection` with the new Markdown.
+ */
+export interface SelectedText {
+  text: string;
+  markdown: string;
+  /** Where it was in the document when it was read. */
+  from: number;
+  to: number;
+  /** How many paragraphs or headings it touches. */
+  blocks: number;
+}
+
+/** A button the app adds to the selection toolbar (`selectionTools`). */
+export interface SelectionTool {
+  key: string;
+  /** Its accessible name; also its text when it has no `icon`. */
+  label: string;
+  /** An SVG path in a 24×24 box, drawn like the toolbar's own icons. */
+  icon?: string;
+  run: (selected: SelectedText) => void;
+}
+
 /** A run of the document: text between cards, or one card. See `splitBlocks`. */
 export type EditorRun = { type: "text"; content: EditorNode[] } | ({ type: "card" } & CardAttrs);
 
