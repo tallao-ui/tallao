@@ -194,6 +194,8 @@
   }
 
   function onHotkey(e: KeyboardEvent) {
+    // A field that already used the key (an editor asking for a link) keeps it.
+    if (e.defaultPrevented) return;
     if (hotkey && !inline && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       open = !open;
