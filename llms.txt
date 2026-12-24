@@ -3769,6 +3769,125 @@ Props:
 - `proximity?: boolean` — Faces near the pointer lift toward it, more the nearer they are.
 - `class?: string`
 
+### Price
+
+An amount of money in a shop.
+
+```svelte
+<Price value={49.9} currency="USD" locale="es-PA" compareAt={59.9} />
+```
+
+Props:
+- `value: number` — Amount in the currency's main unit (49.9, not cents).
+- `currency: string` — ISO 4217 code.
+- `locale?: string` — BCP 47 locale of the format.
+- `compareAt?: number | null` — Price before the discount: struck through when higher than `value`.
+- `from?: boolean` — The lowest of several prices: adds "From".
+- `size?: "sm" | "md" | "lg"`
+- `fromLabel?: string`
+- `beforeLabel?: string`
+- `class?: string`
+
+### SwatchPicker
+
+Choose one colour or finish of a product from round samples.
+
+```svelte
+<SwatchPicker legend="Color" bind:value options={[
+  { value: "black", label: "Black", color: "#1c1c1e" },
+  { value: "sand", label: "Sand", color: "#d8cbb3", disabled: true },
+]} />
+```
+
+Props:
+- `options: SwatchOption[]`
+- `value?: string`
+- `legend: string` — Name of the group ("Color").
+- `hideLegend?: boolean`
+- `name?: string`
+- `size?: "sm" | "md"`
+- `disabled?: boolean`
+- `required?: boolean`
+- `soldOutLabel?: string`
+- `class?: string`
+- `onchange?: (value: string) => void`
+
+### MediaGallery
+
+The photos of a product.
+
+```svelte
+<MediaGallery label="Photos of Mini X" images={[{ src: "/a.png", alt: "Front" }, { src: "/b.png", alt: "Back" }]} />
+```
+
+Props:
+- `images: MediaImage[]`
+- `label: string` — Name of the gallery ("Photos of Mini X").
+- `index?: number` — Position of the photo shown.
+- `rail?: "end" | "bottom"`
+- `fit?: "contain" | "cover"`
+- `thumbLabel?: (image: MediaImage, n: number, total: number) => string` — Name of each thumbnail; gets the image, its number and the total.
+- `class?: string`
+- `empty?: Snippet`
+- `onchange?: (index: number) => void`
+
+### ProductCard
+
+A product in a listing.
+
+```svelte
+<ProductCard href="/products/mini-x" title="Mini X" image="/mini-x.png" detail="12 h battery"
+  price={29.99} currency="USD" locale="en" />
+```
+
+Props:
+- `href: string`
+- `title: string`
+- `image?: string`
+- `imageAlt?: string`
+- `eager?: boolean` — The first cards of a page load at once; the rest, as they come into view.
+- `detail?: string` — One line under the name: the figure that decides ("49 g", "60 W").
+- `price: number`
+- `currency: string`
+- `locale?: string`
+- `compareAt?: number | null`
+- `from?: boolean` — The price is the lowest of its variants.
+- `badge?: string`
+- `soldOut?: boolean`
+- `soldOutLabel?: string`
+- `colors?: ProductCardColor[]`
+- `level?: 2 | 3 | 4 | 5 | 6`
+- `fit?: "contain" | "cover"`
+- `class?: string`
+- `actions?: Snippet`
+
+### CartLine
+
+One product in a cart.
+
+```svelte
+<CartLine title="…" {quantity} {price} currency="…" />
+```
+
+Props:
+- `title: string`
+- `href?: string`
+- `image?: string`
+- `detail?: string` — Chosen variant ("Black, 65%").
+- `quantity: number`
+- `max?: number` — Most units that can be ordered.
+- `price: number` — Unit price.
+- `currency: string`
+- `locale?: string`
+- `note?: string` — A line about this product: a limit, a price that changed.
+- `disabled?: boolean`
+- `onquantity?: (quantity: number) => void`
+- `onremove?: () => void`
+- `quantityLabel?: string`
+- `removeLabel?: string`
+- `eachLabel?: string`
+- `class?: string`
+
 ## Components (`tallao/map`)
 
 ### GameMap
