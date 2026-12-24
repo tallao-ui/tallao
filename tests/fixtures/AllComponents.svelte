@@ -3,6 +3,11 @@
   import {
     Alert,
     FlowNode,
+    CartLine,
+    MediaGallery,
+    Price,
+    ProductCard,
+    SwatchPicker,
     CategoryNav,
     GlassPanel,
     ThemeToggle,
@@ -393,5 +398,10 @@
     <AvatarGroup max={2} avatars={[{ name: "Ana Ruiz" }, { name: "Bo Chen" }, { name: "Cleo Diaz" }]} />
     <ImageCropper src="data:image/png;base64,iVBORw0KGgo=" round />
     <ImageCropper src={null} />
+    <Price value={49.9} currency="USD" compareAt={59.9} from />
+    <SwatchPicker legend="Finish" value="sand" options={[{ value: "sand", label: "Sand", color: "#d8cbb3" }, { value: "ink", label: "Ink", color: "#1c1c1e", soldOut: true }]} />
+    <MediaGallery label="Photos of Mini X" images={[{ src: "/a.png", alt: "Front" }, { src: "/b.png", alt: "Back" }]} />
+    <ProductCard href="#mini-x" title="Mini X" image="/a.png" detail="12 h battery" price={29.99} currency="USD" colors={[{ label: "Black", color: "#1c1c1e" }]} />
+    <CartLine title="Mini X" detail="Black" quantity={2} price={29.99} currency="USD" onremove={() => {}} />
   </main>
 </ThemeScope>
