@@ -56,6 +56,7 @@ component sources, so they do not drift.
 | Admin pages | 12 | AppShell, PageHeader, FilterBar, SavedViews, EmptyState, SaveBar, DiffView |
 | Actions and feedback | 11 | Button, Badge, Alert, Progress, Skeleton, Toaster, Avatar |
 | Data | 9 | Table, DataTable, MonthView, DragBoard, SortableList |
+| Storefront | 5 | ProductCard, Price, SwatchPicker, MediaGallery, CartLine |
 | Overlays and menus | 8 | Dialog, Sheet, Popover, Tooltip, DropdownMenu, Command (⌘K) |
 
 ## Install and first use
@@ -245,6 +246,11 @@ Requires Svelte 5.29 or later.
 | PixelSprite | pixel art written as rows of palette keys, one SVG path per colour, crisp at any `scale`; `frames` play as a sprite sheet with CSS `steps()` at `fps`, ambient by default (only at "full"), first frame under reduced motion; decoration unless `label`; `pixelPaths()` and `pixelSize()` exported |
 | Grain | a film-grain overlay (inline SVG feTurbulence), aria-hidden and inert to the pointer; `opacity`, `scale`, `blend`, `animated` (ambient); also the `.ta-grain` class in `tallao/base.css` |
 | Confetti | `<Confetti fire={…}>` around `confetti()` from `tallao/motion`: a canvas burst from the wrapped element whenever `fire` changes; nothing under reduced motion |
+| Price | an amount in its `currency` and `locale` with tabular figures; `compareAt` strikes the previous price and says "Before" to a screen reader; `from` for the lowest of several |
+| ProductCard | a product in a listing: photo, name, one `detail` line, Price, `badge`, `soldOut`, `colors`; one stretched link named by the product, the name a heading (`level`), `actions` above the link; no hydration needed |
+| SwatchPicker | native radios drawn as colour or texture samples, the chosen name in words, `soldOut` options crossed but selectable; submits with `name` |
+| MediaGallery | a product's photos: a large one and a rail of thumbnails (`rail`: end or bottom) as APG tabs; the rail becomes a row when the gallery is narrow; `index` bindable |
+| CartLine | one product in a cart: photo, variant, quantity stepper up to `max`, line total and remove, with controls named after the product; the page owns the state |
 | GameMap (`tallao/map`) | Leaflet with the kit's theme |
 | Stage | a fixed-size scene (`width` × `height` in its own units) scaled to the width it is given; `pixelated` snaps the scale to whole numbers; `zoomable` adds zoom buttons (`tools`: top or bottom corner), Ctrl/⌘ + wheel, drag and keys (+, −, 0, arrows) and never clicks what a drag started on; `overlay` at the page's size; `--ta-stage-scale` on the scene for labels that keep the page's size; a group named by `label` |
 | CodeEditor (`tallao/code`) | CodeMirror 6 with the kit's theme (Markdown, JSON, JS/TS); before it loads, and without JavaScript, it is a `<textarea>` submitted with the form |
