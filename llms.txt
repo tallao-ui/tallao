@@ -3952,5 +3952,6 @@ Props:
 - `card?: Snippet<[CardSnippetProps]>` — Draws a card's body: it gets the card's kind, data and id, and `update` / `remove`.
 - `blocks?: BuiltIn[]` — Which built-in blocks the insert menu offers (all by default). Markdown shortcuts still work.
 - `linkSearch?: (query: string) => Promise<LinkSuggestion[]> | LinkSuggestion[]` — Suggests pages while a link is typed (articles, wiki pages…).
+- `selectionTools?: SelectionTool[]` — The app's buttons in the selection toolbar; each is offered only on a selection of plain text.
 - `class?: string`
 - `onchange?: (value: EditorDoc) => void`

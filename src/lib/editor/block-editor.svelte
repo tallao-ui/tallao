@@ -11,6 +11,9 @@
   - Selecting text shows a formatting toolbar (APG toolbar: Alt+F10 reaches it from the text,
     arrows move inside it, Escape goes back). With text selected, Mod+K asks for a link; with
     none, Mod+K is left to the page (a command palette). `linkSearch` suggests pages.
+  - `selectionTools` adds the app's own buttons to that toolbar (rewrite with AI, translate…):
+    each gets the selection as text and Markdown, and `replaceSelection` puts the new text back
+    as one undo step. `selection()` reads it at any time.
   - Hovering a block shows a handle: + inserts below, and the grip drags the block. With the
     keyboard, Alt+Shift+Up/Down moves the block the cursor is in.
   - Tab indents only inside a list; anywhere else it leaves the editor, as in any field.
@@ -34,7 +37,7 @@
 
   import CardView from "./card-view.svelte";
   import { renderHTML } from "./html";
-  import { emptyDoc, type CardKind, type CardSnippetProps, type EditorDoc, type LinkSuggestion } from "./types";
+  import { emptyDoc, type CardKind, type CardSnippetProps, type EditorDoc, type LinkSuggestion, type SelectedText, type SelectionTool } from "./types";
 
   type Setup = typeof import("./setup");
   type View = import("prosemirror-view").EditorView;
@@ -59,6 +62,8 @@
     blocks?: BuiltIn[];
     /** Suggests pages while a link is typed (articles, wiki pages…). */
     linkSearch?: (query: string) => Promise<LinkSuggestion[]> | LinkSuggestion[];
+    /** The app's buttons in the selection toolbar; each is offered only on a selection of plain text. */
+    selectionTools?: SelectionTool[];
     class?: string;
     onchange?: (value: EditorDoc) => void;
   }
@@ -74,6 +79,7 @@
     card,
     blocks,
     linkSearch,
+    selectionTools = [],
     class: className = "",
     onchange,
   }: Props = $props();
@@ -99,6 +105,8 @@
   let slashQuery = $state("");
   let slashIndex = $state(0);
   let selectionOpen = $state(false);
+  /** The selection is plain text the app's tools can rewrite. */
+  let selectionText = $state(false);
   let marks = $state({ strong: false, em: false, strike: false, code: false, link: false, heading: false });
   let linkMode = $state(false);
   let linkValue = $state("");
@@ -210,6 +218,7 @@
     const sel = state.selection;
     const inCode = sel.$from.parent.type.spec.code === true;
     selectionOpen = !sel.empty && sel instanceof pm.TextSelection && !inCode;
+    selectionText = selectionOpen && selectionTools.length > 0 && pm.selectedText(state) !== null;
     const M = pm.schema.marks;
     marks = {
       strong: pm.markActive(state, M.strong),
@@ -403,6 +412,32 @@
       dom.scrollIntoView?.({ block: "center", behavior: still ? "auto" : "smooth" });
     }
     return isCard ? ((node.attrs.id as string | null) ?? null) : null;
+  }
+
+  /**
+   * What is selected, as text and as Markdown (links and inline marks kept); null when nothing is,
+   * or when the selection holds a card, a code block or anything else that is not plain text.
+   */
+  export function selection(): SelectedText | null {
+    if (!view || !pm) return null;
+    return pm.selectedText(view.state);
+  }
+
+  /**
+   * Puts `markdown` where `selected` was read, as one undo step: the first and last paragraphs join
+   * the text around them. Returns false, and changes nothing, when that text is no longer there.
+   */
+  export function replaceSelection(selected: SelectedText, markdown: string): boolean {
+    if (!view || !pm || readonly) return false;
+    const tr = pm.replaceSelectedText(view.state, selected, markdown);
+    if (!tr) return false;
+    view.dispatch(tr);
+    return true;
+  }
+
+  function runTool(tool: SelectionTool) {
+    const selected = selection();
+    if (selected) tool.run(selected);
   }
 
   /** Inserts a card at the cursor (replacing an empty line), as the insert menu does. */
@@ -936,6 +971,23 @@
         >
           <svg viewBox="0 0 24 24"><path d={GLYPHS.link} /></svg>
         </button>
+        {#if selectionText}
+          <span class="ta-editor-tool-sep" role="separator"></span>
+          {#each selectionTools as tool (tool.key)}
+            <button
+              type="button"
+              data-ta-tool
+              class={cn("ta-editor-tool", !tool.icon && "ta-editor-tool-text")}
+              tabindex="-1"
+              aria-label={tool.label}
+              title={tool.label}
+              onmousedown={(e) => e.preventDefault()}
+              onclick={() => runTool(tool)}
+            >
+              {#if tool.icon}<svg viewBox="0 0 24 24"><path d={tool.icon} /></svg>{:else}{tool.label}{/if}
+            </button>
+          {/each}
+        {/if}
       {/if}
     </div>
   {/if}
@@ -1141,6 +1193,7 @@
   .ta-editor-tool:hover { background: rgb(var(--ta-elevated)); }
   .ta-editor-tool[aria-pressed="true"] { background: rgb(var(--ta-accent) / 0.18); color: rgb(var(--ta-accent-hover)); }
   .ta-editor-tool:focus-visible { outline: 2px solid rgb(var(--ta-accent)); outline-offset: 1px; }
+  .ta-editor-tool-text { width: auto; padding: 0 0.5rem; font: inherit; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
   .ta-editor-tool-sep { width: 1px; height: 1.25rem; margin: 0 0.25rem; background: rgb(var(--ta-border)); }
 
   .ta-editor-link { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; width: min(20rem, calc(100vw - 2rem)); }

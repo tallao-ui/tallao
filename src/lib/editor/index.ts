@@ -26,4 +26,6 @@ export {
   type EditorNode,
   type EditorRun,
   type LinkSuggestion,
+  type SelectedText,
+  type SelectionTool,
 } from "./types";

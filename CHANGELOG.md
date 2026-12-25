@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **`BlockEditor`: the selection for an app that rewrites it.** `selection()` returns what is
+  selected as text and as Markdown (`**bold**`, `*italic*`, `~~strike~~`, `` `code` ``,
+  `[text](href)`, a blank line between paragraphs), or `null` when it holds a card, a code block
+  or anything else that is not plain text. `replaceSelection(selected, markdown)` puts the new
+  text back as one undo step, the first and last paragraphs joining the text around it; it
+  refuses (`false`) when that text changed since it was read, and drops unsafe links.
+  `selectionTools` adds the app's buttons to the selection toolbar (AI, a translator…), offered
+  only on plain text. Types `SelectedText` and `SelectionTool`.
 - **`tallao/editor`: `BlockEditor`**, a writing canvas for articles on ProseMirror (optional
   peers `prosemirror-model`, `-state`, `-view`, `-transform`, `-keymap`, `-commands`,
   `-inputrules`, `-history`, `-schema-list`, `-dropcursor`, `-gapcursor`). The value is JSON
